@@ -11,3 +11,4 @@ lambda/kpi_builder/sql/
 __pycache__/
 *.pyc
 analytics/output/
+dashboard/data/

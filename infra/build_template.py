@@ -100,6 +100,57 @@ def build() -> dict:
                     "IgnorePublicAcls": True, "RestrictPublicBuckets": True},
             },
         },
+        # Dashboard: private bucket served only through CloudFront (Origin Access Control).
+        "SiteOriginAccessControl": {
+            "Type": "AWS::CloudFront::OriginAccessControl",
+            "Properties": {"OriginAccessControlConfig": {
+                "Name": {"Fn::Sub": "${ProjectName}-site-oac"},
+                "OriginAccessControlOriginType": "s3",
+                "SigningBehavior": "always", "SigningProtocol": "sigv4"}},
+        },
+        "SiteDistribution": {
+            "Type": "AWS::CloudFront::Distribution",
+            "Properties": {"DistributionConfig": {
+                "Comment": {"Fn::Sub": "${ProjectName} dashboard"},
+                "Enabled": True,
+                "DefaultRootObject": "index.html",
+                "HttpVersion": "http2and3",
+                "PriceClass": "PriceClass_200",  # includes Middle East edge locations
+                "Origins": [{
+                    "Id": "site",
+                    "DomainName": {"Fn::GetAtt": ["SiteBucket", "RegionalDomainName"]},
+                    "OriginAccessControlId": {"Fn::GetAtt": ["SiteOriginAccessControl", "Id"]},
+                    "S3OriginConfig": {"OriginAccessIdentity": ""},
+                }],
+                "DefaultCacheBehavior": {
+                    "TargetOriginId": "site", "ViewerProtocolPolicy": "redirect-to-https", "Compress": True,
+                    "CachePolicyId": "658327ea-f89d-4fab-a63d-7e88639e58f6",           # Managed-CachingOptimized
+                    "ResponseHeadersPolicyId": "67f7725c-6f97-4210-82d7-5512b31e9d03",  # Managed-SecurityHeadersPolicy
+                },
+                "CacheBehaviors": [{
+                    # KPI JSON is rewritten daily by the Lambda: never serve a stale copy
+                    "PathPattern": "data/*",
+                    "TargetOriginId": "site", "ViewerProtocolPolicy": "redirect-to-https", "Compress": True,
+                    "CachePolicyId": "4135ea2d-6df8-44a3-9df3-4b5a84be39ad",           # Managed-CachingDisabled
+                    "ResponseHeadersPolicyId": "67f7725c-6f97-4210-82d7-5512b31e9d03",
+                }],
+            }},
+        },
+        "SiteBucketPolicy": {
+            "Type": "AWS::S3::BucketPolicy",
+            "Properties": {
+                "Bucket": {"Ref": "SiteBucket"},
+                "PolicyDocument": {"Version": "2012-10-17", "Statement": [{
+                    "Sid": "AllowCloudFrontRead",
+                    "Effect": "Allow",
+                    "Principal": {"Service": "cloudfront.amazonaws.com"},
+                    "Action": "s3:GetObject",
+                    "Resource": {"Fn::Sub": "${SiteBucket.Arn}/*"},
+                    "Condition": {"StringEquals": {"AWS:SourceArn": {
+                        "Fn::Sub": "arn:aws:cloudfront::${AWS::AccountId}:distribution/${SiteDistribution}"}}},
+                }]},
+            },
+        },
         "GlueDatabase": {
             "Type": "AWS::Glue::Database",
             "Properties": {
@@ -175,13 +226,15 @@ def build() -> dict:
     return {
         "AWSTemplateFormatVersion": "2010-09-09",
         "Transform": "AWS::Serverless-2016-10-31",
-        "Description": "Delivery Apps Analytics on AWS - S3 data lake, Glue catalog, Athena, Lambda KPI builder",
+        "Description": "Delivery Apps Analytics on AWS - S3 data lake, Glue catalog, Athena, Lambda KPI builder, CloudFront dashboard",
         "Parameters": {"ProjectName": {"Type": "String", "Default": "delivery-analytics",
                                        "AllowedPattern": "[a-z0-9-]+"}},
         "Resources": resources,
         "Outputs": {
             "DataBucketName": {"Value": {"Ref": "DataBucket"}},
             "SiteBucketName": {"Value": {"Ref": "SiteBucket"}},
+            "DashboardUrl": {"Value": {"Fn::Sub": "https://${SiteDistribution.DomainName}/"}},
+            "DistributionId": {"Value": {"Ref": "SiteDistribution"}},
             "AthenaWorkGroupName": {"Value": {"Ref": "AthenaWorkGroup"}},
             "GlueDatabaseName": {"Value": {"Ref": "GlueDatabase"}},
             "KpiBuilderFunctionName": {"Value": {"Ref": "KpiBuilderFunction"}},
