@@ -34,7 +34,7 @@ flowchart LR
 |---|---|---|
 | Storage | S3, Parquet partitioned by `year/month` | Cheap and columnar. Athena reads only the columns and months it needs. |
 | Catalog | Glue tables with **partition projection** | No crawlers or `MSCK REPAIR`; new months are queryable as soon as they land. |
-| Query | Athena workgroup with a 1 GB per-query cutoff | Pay per scan. The full refresh scans about **7 MB**. |
+| Query | Athena workgroup with a 1 GB per-query cutoff | Pay per scan. The full refresh scans about **26 MB**. |
 | Compute | Lambda (Python) on an EventBridge schedule | Runs all 13 SQL models in parallel and publishes small JSON files. |
 | Delivery | S3 (private) + CloudFront with OAC | The bucket is never public. KPI JSON is not cached; static files are. |
 | IaC | One AWS SAM template | `infra/build_template.py` builds it from the real Parquet schemas, so Glue never drifts from the data. |
