@@ -54,8 +54,8 @@ print("4) National day 23 Sep orders:", (o.business_date == "2026-09-23").sum(),
       "vs avg Wed in Sep:", int(o[pd.to_datetime(o.business_date).dt.weekday.eq(2) & o.business_date.str.startswith("2026-09")]
                                   .groupby("business_date").size().mean()))
 
-print("\n5) Keeta contract renewal 1 Dec (Central)")
-k = d[(d.platform == "Keeta") & (d.branch != "Khobar")].assign(after=lambda x: x.business_date >= "2026-12-01")
+print("\n5) Keeta contract renewal 1 Nov (Central)")
+k = d[(d.platform == "Keeta") & (d.branch != "Khobar")].assign(after=lambda x: x.business_date >= "2026-10-01")
 kk = k.groupby("after").agg(net=("net_sales", "sum"), com=("commission_amount", "sum"), fee=("delivery_contribution", "sum"))
 kk["comm_pct"] = (kk.com / kk.net * 100).round(1); kk["fee_pct"] = (kk.fee / kk.net * 100).round(1)
 kk["total_pct"] = kk.comm_pct + kk.fee_pct
@@ -79,8 +79,8 @@ mg = d.merge(pos, on="platform_order_no", suffixes=("", "_pos"))
 mg["diff"] = (mg.gross_sales - mg.pos_gross_total).round(2)
 print("orders with amount mismatch:", (mg["diff"] != 0).sum(), "| total diff SAR:", round(mg["diff"].sum(), 2))
 
-print("\n9) Malqa early closing from 1 Nov - offline minutes/day")
-a = av[av.branch == "Malqa"].assign(after=lambda x: x.business_date >= "2026-11-01")
+print("\n9) Malqa early closing from 1 Oct - offline minutes/day")
+a = av[av.branch == "Malqa"].assign(after=lambda x: x.business_date >= "2026-10-01")
 print(a.groupby("after").offline_minutes.mean().round(1))
 
 print("\n10) Jahez new-customer share by month")
@@ -88,7 +88,7 @@ jn = o[o.platform == "Jahez"].groupby(o.business_date.str[:7]).is_new_customer.m
 print(jn.to_dict())
 
 print("\n11) HungerStation cart->checkout conversion")
-hs = f[f.platform == "HungerStation"].assign(win=lambda x: x.business_date.between("2026-12-08", "2026-12-21"))
+hs = f[f.platform == "HungerStation"].assign(win=lambda x: x.business_date.between("2026-11-02", "2026-11-15"))
 hh = hs.groupby("win")[["add_to_cart", "checkouts"]].sum()
 print((hh.checkouts / hh.add_to_cart).round(3))
 

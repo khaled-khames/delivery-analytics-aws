@@ -1,7 +1,7 @@
 # Data dictionary
 
 Synthetic data for a **fictional** multi-brand restaurant group selling through
-the main Saudi food-delivery apps (Jul–Dec 2026). No real company data is used —
+the main Saudi food-delivery apps (Jun–Nov 2026). No real company data is used —
 but the mechanics come from real day-to-day operations: basket-value delivery
 tiers, subscriber programs, cloud (shadow) brands, contract renewals,
 compensation cycles, appeals, POS reconciliation and settlement checks.
@@ -16,7 +16,7 @@ Facts are partitioned as `table/year=YYYY/month=MM/table.parquet` by `business_d
 | Crust & Co. | Pizza | 5 branches |
 | Smash House | Burgers | 5 branches |
 | Saj Street | Shawarma & Saj | **Cloud brand** cooked inside the other brands' kitchens — refused by Keeta |
-| Mezza Lane | Levantine | **Acquired 1 Nov 2026**, onboarded on the apps one by one |
+| Mezza Lane | Levantine | **Acquired 1 Oct 2026**, onboarded on the apps one by one |
 
 Branches: Olaya, Malqa, Narjis, Rawdah, Aziziyah (Riyadh), Khobar (Eastern region — cheaper delivery tiers), Sulaimaniyah (Mezza Lane's own kitchen).
 
@@ -76,17 +76,17 @@ Branch-caused compensations that were not recovered, charged to an employee: `em
 | 2 | **White Friday promo** Smash House on Keeta, 19–22 Nov: orders ×3–4 with 30% discounts | orders |
 | 3 | **Branch outage** Narjis, 14 Sep: closed all day | orders, availability |
 | 4 | **National Day** 23 Sep: ~+20–45% demand | orders |
-| 5 | **Contract renewal** on Keeta, 1 Dec: commission 17% → 15% but every delivery tier +1 SAR (Eastern +3) — the real saving is much smaller than it looks | orders, dims/contracts |
+| 5 | **Contract renewal** on Keeta, 1 Nov: commission 17% → 15% but every delivery tier +1 SAR (Eastern +3) — the real saving is much smaller than it looks | orders, dims/contracts |
 | 6 | **Drink add-on**: ~28% of orders add a drink; about a third of those jump to a higher delivery tier because of it | orders, order_items |
 | 7 | **Integration outage** Aziziyah, 27 Oct 18:00–23:00: orders on the apps missing from the POS | orders vs pos_orders |
 | 8 | **Price change not applied in POS**: Chicken Ranch (L) raised on HungerStation from 15 Aug, POS kept the old price | orders vs pos_orders |
-| 9 | **Early closing**: Malqa goes offline ~1 hour before its declared closing time from 1 Nov | availability, orders by hour |
-| 10 | **New-customer decline** on Jahez from Sep: share of new customers 24% → 9% while orders hold up (returning customers carry the channel) | orders, funnel |
-| 11 | **Checkout drop** on HungerStation 8–21 Dec: cart → checkout conversion 58% → 45% | funnel |
-| 12 | **Acquisition onboarding**: Mezza Lane live on Ninja 5 Nov, Keeta 12 Nov, HungerStation 20 Nov, Jahez 3 Dec; The Chefz pending (linking-fee dispute) | orders, dims/listings |
+| 9 | **Early closing**: Malqa goes offline ~1 hour before its declared closing time from 1 Oct | availability, orders by hour |
+| 10 | **New-customer decline** on Jahez from Aug: share of new customers 24% → 9% while orders hold up (returning customers carry the channel) | orders, funnel |
+| 11 | **Checkout drop** on HungerStation 2–15 Nov: cart → checkout conversion 58% → 45% | funnel |
+| 12 | **Acquisition onboarding**: Mezza Lane live on Ninja 5 Oct, Keeta 12 Oct, HungerStation 20 Oct, Jahez 3 Nov; The Chefz pending (linking-fee dispute) | orders, dims/listings |
 | 13 | **Cloud brand refused**: Saj Street not listed on Keeta | dims/listings |
 | 14 | **Settlement short-paid**: The Chefz, Oct, Crust & Co. — SAR 2,350 unexplained deduction | settlements |
-| 15 | **Settlement paid late**: Jahez periods starting in Nov paid 12 days late | settlements |
+| 15 | **Settlement paid late**: Jahez periods starting in Oct paid 12 days late | settlements |
 | 16 | Different **appeal** approval rates and recovery rules per app; branch-fault compensations become **staff deductions** | orders, staff_deductions |
 | 17 | Payday effect (27th), Thursday/Friday peaks, lunch & dinner peaks, event orders on Thursdays | orders |
 

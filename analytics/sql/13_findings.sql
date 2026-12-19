@@ -3,7 +3,7 @@
 WITH
 d AS (SELECT * FROM orders WHERE status = 'delivered' AND NOT is_event_order),
 
--- 1) Keeta renewal on 1 Dec: commission 17% -> 15%, every delivery tier +1 SAR (+3 in the Eastern region)
+-- 1) Keeta renewal on 1 Nov: commission 17% -> 15%, every delivery tier +1 SAR (+3 in the Eastern region)
 keeta AS (
   SELECT
     sum(net_sales * 0.17 - commission_amount)                       AS commission_saved,
@@ -11,15 +11,15 @@ keeta AS (
     sum(CASE WHEN city = 'Khobar' THEN net_sales * 0.17 - commission_amount ELSE 0 END)
       - sum(CASE WHEN city = 'Khobar' THEN 3 ELSE 0 END)            AS eastern_net,
     sum(net_sales)                                                  AS keeta_sales
-  FROM d WHERE platform = 'Keeta' AND business_date >= '2026-12-01'
+  FROM d WHERE platform = 'Keeta' AND business_date >= '2026-11-01'
 ),
 
--- 2) Malqa closes ~1 hour early from 1 Nov: late-night (23:00-02:59) orders disappear
+-- 2) Malqa closes ~1 hour early from 1 Oct: late-night (23:00-02:59) orders disappear
 malqa_base AS (
   SELECT
     sum(CASE WHEN substr(created_at, 12, 2) IN ('23','00','01','02') THEN 1 ELSE 0 END) * 1.0 / count(*) AS late_share,
     avg(CASE WHEN substr(created_at, 12, 2) IN ('23','00','01','02') THEN net_sales END)               AS late_aov
-  FROM d WHERE branch = 'Malqa' AND business_date < '2026-11-01'
+  FROM d WHERE branch = 'Malqa' AND business_date < '2026-10-01'
 ),
 malqa_after AS (
   SELECT
@@ -27,7 +27,7 @@ malqa_after AS (
     sum(CASE WHEN substr(created_at, 12, 2) IN ('23','00','01','02') THEN 1 ELSE 0 END)                AS late_orders,
     sum(CASE WHEN substr(created_at, 12, 2) IN ('23','00','01','02') THEN 0 ELSE 1 END)                AS other_orders,
     sum(CASE WHEN substr(created_at, 12, 2) IN ('23','00','01','02') THEN 1 ELSE 0 END) * 1.0 / count(*) AS late_share
-  FROM d WHERE branch = 'Malqa' AND business_date >= '2026-11-01'
+  FROM d WHERE branch = 'Malqa' AND business_date >= '2026-10-01'
 ),
 malqa AS (
   SELECT a.days, b.late_share AS share_before, a.late_share AS share_after,
@@ -55,16 +55,16 @@ rawdah AS (
   FROM rawdah_p i CROSS JOIN rawdah_p b WHERE i.p = 'incident' AND b.p = 'base'
 ),
 
--- 4) HungerStation checkout conversion drop (two weeks in December)
+-- 4) HungerStation checkout conversion drop (two weeks in November)
 hs_f AS (
   SELECT
-    CASE WHEN business_date BETWEEN '2026-12-08' AND '2026-12-21' THEN 'drop'
-         WHEN business_date BETWEEN '2026-11-01' AND '2026-11-30' THEN 'base' END AS p,
+    CASE WHEN business_date BETWEEN '2026-11-02' AND '2026-11-15' THEN 'drop'
+         WHEN business_date BETWEEN '2026-10-01' AND '2026-10-31' THEN 'base' END AS p,
     sum(add_to_cart) AS carts, sum(checkouts) AS checkouts
   FROM funnel_daily WHERE platform = 'HungerStation'
   GROUP BY 1
 ),
-hs_aov AS (SELECT avg(net_sales) AS aov FROM d WHERE platform = 'HungerStation' AND business_date >= '2026-12-01'),
+hs_aov AS (SELECT avg(net_sales) AS aov FROM d WHERE platform = 'HungerStation' AND business_date >= '2026-11-01'),
 hs AS (
   SELECT x.checkouts * 1.0 / x.carts AS conv_drop, b.checkouts * 1.0 / b.carts AS conv_base,
          x.carts * (b.checkouts * 1.0 / b.carts) - x.checkouts AS lost_orders,
@@ -115,10 +115,10 @@ appeals AS (
 -- 8) Jahez is no longer bringing new customers
 jahez AS (
   SELECT
-    sum(CASE WHEN business_date <  '2026-08-01' AND is_new_customer THEN 1 ELSE 0 END) * 1.0
-      / nullif(sum(CASE WHEN business_date <  '2026-08-01' THEN 1 ELSE 0 END), 0) AS share_jul,
-    sum(CASE WHEN business_date >= '2026-12-01' AND is_new_customer THEN 1 ELSE 0 END) * 1.0
-      / nullif(sum(CASE WHEN business_date >= '2026-12-01' THEN 1 ELSE 0 END), 0) AS share_dec
+    sum(CASE WHEN business_date <  '2026-07-01' AND is_new_customer THEN 1 ELSE 0 END) * 1.0
+      / nullif(sum(CASE WHEN business_date <  '2026-07-01' THEN 1 ELSE 0 END), 0) AS share_first,
+    sum(CASE WHEN business_date >= '2026-11-01' AND is_new_customer THEN 1 ELSE 0 END) * 1.0
+      / nullif(sum(CASE WHEN business_date >= '2026-11-01' THEN 1 ELSE 0 END), 0) AS share_last
   FROM d WHERE platform = 'Jahez'
 )
 
@@ -153,5 +153,5 @@ UNION ALL SELECT 'appeals',       'unappealed_cases', unappealed_cases FROM appe
 UNION ALL SELECT 'appeals',       'unappealed_amount', round(unappealed_amount, 2) FROM appeals
 UNION ALL SELECT 'appeals',       'win_rate',         round(win_rate * 100, 1) FROM appeals
 UNION ALL SELECT 'appeals',       'recovery_ratio',   round(recovery_ratio * 100, 1) FROM appeals
-UNION ALL SELECT 'new_customers', 'share_jul',        round(share_jul * 100, 1) FROM jahez
-UNION ALL SELECT 'new_customers', 'share_dec',        round(share_dec * 100, 1) FROM jahez
+UNION ALL SELECT 'new_customers', 'share_first',      round(share_first * 100, 1) FROM jahez
+UNION ALL SELECT 'new_customers', 'share_last',       round(share_last * 100, 1) FROM jahez

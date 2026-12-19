@@ -26,11 +26,11 @@ const T = {
     vsPrev: (p) => `vs previous month (${p})`, noPrev: 'first month in data',
     s_sales: 'Sales', n_sales: 'Months are compared on daily averages, so a 30-day month is never “worse” than a 31-day one. Net sales are after all discounts.',
     c_daily: 'Daily net sales (SAR) and 7-day average', c_platform_month: 'Avg daily net sales by app (SAR)',
-    ev: ['14 Sep · Narjis branch outage: zero orders', '23 Sep · National Day peak', '27 Oct · POS integration down at Aziziyah', '19–22 Nov · White Friday promo, Smash House on Keeta', '1 Dec · Keeta contract renewed'],
+    ev: ['14 Sep · Narjis branch outage: zero orders', '23 Sep · National Day peak', '27 Oct · POS integration down at Aziziyah', '1 Nov · Keeta contract renewed', '19–22 Nov · White Friday promo, Smash House on Keeta'],
     s_cost: 'What each app really costs', n_cost: 'Commission is only part of the bill. Delivery contribution, subscriber (free-delivery) fees, restaurant-funded discounts and compensations are added, all as a percentage of net sales after discount.',
     capCost: (m) => `Cost breakdown by app, ${m} (% of net sales)`, c_cost_trend: 'Total cost % by month',
     commission: 'Commission', delivery: 'Delivery', subscriber: 'Subscriber fee', discount: 'Restaurant-funded discount', comp: 'Compensations', total: 'Total',
-    fKeeta: (a, b) => `<b>Finding:</b> Keeta's renewal on 1 Dec cut commission from 17% to 15%, but added +1 SAR to every delivery tier (+3 SAR in the Eastern region). Total cost moved from ${a}% (Nov) to ${b}% (Dec): the headline cut is mostly given back through delivery fees.`,
+    fKeeta: (a, b) => `<b>Finding:</b> Keeta's renewal on 1 Nov cut commission from 17% to 15%, but added +1 SAR to every delivery tier (+3 SAR in the Eastern region). Total cost moved from ${a}% (Oct) to ${b}% (Nov): the headline cut is mostly given back through delivery fees.`,
     s_sim: 'Simulator: is the drink add-on worth it?', n_sim: 'On tier-based apps the delivery fee the restaurant pays rises with basket value. A cheap drink can push a basket over a threshold (35 / 45 / 60 / 75 SAR) and the whole order moves to a more expensive tier. Only Keeta uses tiers in this dataset.',
     sim_month: 'Month', sim_price: 'Drink price vs current menu', sim_comm: 'Commission rate',
     sim_hint: '0% = drinks given free as a promotion. Assumes the same orders would still cross the threshold.',
@@ -67,11 +67,11 @@ const T = {
     vsPrev: (p) => `مقارنةً بالشهر السابق (${p})`, noPrev: 'أول شهر في البيانات',
     s_sales: 'المبيعات', n_sales: 'تُقارَن الأشهر بالمتوسط اليومي، حتى لا يبدو شهر من 30 يومًا أسوأ من شهر من 31 يومًا. صافي المبيعات بعد جميع الخصومات.',
     c_daily: 'صافي المبيعات اليومي (ريال) ومتوسط 7 أيام', c_platform_month: 'متوسط صافي المبيعات اليومي حسب التطبيق (ريال)',
-    ev: ['14 سبتمبر · توقف فرع النرجس: صفر طلبات', '23 سبتمبر · ذروة اليوم الوطني', '27 أكتوبر · تعطل الربط مع نظام الكاشير في العزيزية', '19–22 نوفمبر · عرض الجمعة البيضاء لسماش هاوس على كيتا', '1 ديسمبر · تجديد عقد كيتا'],
+    ev: ['14 سبتمبر · توقف فرع النرجس: صفر طلبات', '23 سبتمبر · ذروة اليوم الوطني', '27 أكتوبر · تعطل الربط مع نظام الكاشير في العزيزية', '1 نوفمبر · تجديد عقد كيتا', '19–22 نوفمبر · عرض الجمعة البيضاء لسماش هاوس على كيتا'],
     s_cost: 'التكلفة الحقيقية لكل تطبيق', n_cost: 'العمولة جزء من الفاتورة فقط؛ تُضاف مساهمة التوصيل، ورسوم المشتركين (التوصيل المجاني)، والخصومات التي يتحملها المطعم، والتعويضات. وكلها نسبة من صافي المبيعات بعد الخصم.',
     capCost: (m) => `تفصيل التكلفة حسب التطبيق، ${m} (% من صافي المبيعات)`, c_cost_trend: 'إجمالي التكلفة % حسب الشهر',
     commission: 'العمولة', delivery: 'التوصيل', subscriber: 'رسوم المشتركين', discount: 'خصم على المطعم', comp: 'التعويضات', total: 'الإجمالي',
-    fKeeta: (a, b) => `<b>الملاحظة:</b> خفّض تجديد عقد كيتا في 1 ديسمبر العمولة من 17% إلى 15%، لكنه أضاف ريالًا لكل شريحة توصيل (و3 ريالات في المنطقة الشرقية). انتقل إجمالي التكلفة من ${a}% (نوفمبر) إلى ${b}% (ديسمبر)؛ أي إن معظم التخفيض استُرِدّ عبر رسوم التوصيل.`,
+    fKeeta: (a, b) => `<b>الملاحظة:</b> خفّض تجديد عقد كيتا في 1 نوفمبر العمولة من 17% إلى 15%، لكنه أضاف ريالًا لكل شريحة توصيل (و3 ريالات في المنطقة الشرقية). انتقل إجمالي التكلفة من ${a}% (أكتوبر) إلى ${b}% (نوفمبر)؛ أي إن معظم التخفيض استُرِدّ عبر رسوم التوصيل.`,
     s_sim: 'محاكي: هل يستحق المشروب الإضافي؟', n_sim: 'في التطبيقات التي تعتمد شرائح التوصيل، ترتفع رسوم التوصيل على المطعم مع قيمة السلة. قد يدفع مشروب رخيص السلة فوق حدٍّ (35 / 45 / 60 / 75 ريالًا) فينتقل الطلب كله إلى شريحة أغلى. كيتا هو التطبيق الوحيد بالشرائح في هذه البيانات.',
     sim_month: 'الشهر', sim_price: 'سعر المشروب مقارنةً بسعر القائمة', sim_comm: 'نسبة العمولة',
     sim_hint: '0% يعني تقديم المشروب مجانًا ضمن عرض. يفترض المحاكي أن الطلبات نفسها ستتجاوز الحد.',
@@ -228,7 +228,7 @@ function renderCosts() {
     options: { scales: { y: { ticks: { callback: (v) => v + '%' } }, x: { grid: { display: false } } } }
   });
   const k = (mm) => (D.platform_costs.find((r) => r.month === mm && r.platform === 'Keeta') || {}).total_cost_pct;
-  el('fKeeta').innerHTML = k('2026-11') != null && k('2026-12') != null ? t('fKeeta')(fmt(k('2026-11'), 1), fmt(k('2026-12'), 1)) : '';
+  el('fKeeta').innerHTML = k('2026-10') != null && k('2026-11') != null ? t('fKeeta')(fmt(k('2026-10'), 1), fmt(k('2026-11'), 1)) : '';
 }
 
 /* ---------- Compensations ---------- */

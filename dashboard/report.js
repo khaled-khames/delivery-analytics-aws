@@ -15,7 +15,7 @@ const pct = (v) => `${S.fmt(v, 1)}%`;
 const T = {
   en: {
     title: (v) => `${v} slipped through in six months. The monthly sales report never showed it.`,
-    sub: 'A fictional restaurant group, built from real delivery-app operations: 4 brands, 7 branches, 5 apps and about 122,000 orders from July to December 2026. Sales looked steady every month, while money leaked out in places a monthly total cannot show.',
+    sub: 'A fictional restaurant group, built from real delivery-app operations: 4 brands, 7 branches, 5 apps and about 122,000 orders from June to November 2026. Sales looked steady every month, while money leaked out in places a monthly total cannot show.',
     capTopline: 'What management saw: average daily net sales, by month (SAR)',
     capLeak: 'What the weekly checks found',
     total: 'Total',
@@ -28,7 +28,7 @@ const T = {
   },
   ar: {
     title: (v) => `${v} تسرّبت خلال ستة أشهر، ولم يظهر منها شيء في تقرير المبيعات الشهري.`,
-    sub: 'مجموعة مطاعم افتراضية مبنية على تشغيل حقيقي لتطبيقات التوصيل: 4 علامات و7 فروع و5 تطبيقات ونحو 122 ألف طلب من يوليو إلى ديسمبر 2026. بدت المبيعات مستقرة كل شهر، في حين كانت الأموال تتسرّب من مواضع لا يكشفها الإجمالي الشهري.',
+    sub: 'مجموعة مطاعم افتراضية مبنية على تشغيل حقيقي لتطبيقات التوصيل: 4 علامات و7 فروع و5 تطبيقات ونحو 122 ألف طلب من يونيو إلى نوفمبر 2026. بدت المبيعات مستقرة كل شهر، في حين كانت الأموال تتسرّب من مواضع لا يكشفها الإجمالي الشهري.',
     capTopline: 'ما رأته الإدارة: متوسط صافي المبيعات اليومي حسب الشهر (ريال)',
     capLeak: 'ما كشفته الفحوصات الأسبوعية',
     total: 'الإجمالي',
@@ -47,7 +47,7 @@ const STORIES = [
   {
     id: 'checkout', leak: () => F('checkout_drop', 'lost_sales'), model: '04_funnel_weekly · 13_findings',
     en: () => ({
-      tag: 'HungerStation · 8–21 Dec', leakName: 'HungerStation checkout drop',
+      tag: 'HungerStation · 2–15 Nov', leakName: 'HungerStation checkout drop',
       h: 'For two weeks, almost a quarter of HungerStation customers stopped at checkout.',
       cost: `${S.sar(F('checkout_drop', 'lost_sales'))} in lost sales, about ${S.fmt(F('checkout_drop', 'lost_orders'))} orders`,
       what: `Visits, menu views and add-to-cart stayed normal. Only the last step broke: cart-to-checkout fell from ${pct(F('checkout_drop', 'conv_base'))} to ${pct(F('checkout_drop', 'conv_drop'))}. Orders fell, but total sales hid it because the other apps kept going.`,
@@ -55,7 +55,7 @@ const STORIES = [
       cap: 'Cart → checkout conversion by week (%). HungerStation in red, other apps in grey.'
     }),
     ar: () => ({
-      tag: 'هنقرستيشن · 8–21 ديسمبر', leakName: 'انخفاض إتمام الطلب في هنقرستيشن',
+      tag: 'هنقرستيشن · 2–15 نوفمبر', leakName: 'انخفاض إتمام الطلب في هنقرستيشن',
       h: 'لمدة أسبوعين، توقّف نحو ربع عملاء هنقرستيشن عند خطوة الدفع.',
       cost: `${S.sar(F('checkout_drop', 'lost_sales'))} مبيعات ضائعة، أي نحو ${S.fmt(F('checkout_drop', 'lost_orders'))} طلب`,
       what: `بقيت الزيارات ومشاهدة القائمة والإضافة إلى السلة طبيعية، وتعطلت الخطوة الأخيرة وحدها: انخفض التحويل من السلة إلى الدفع من ${pct(F('checkout_drop', 'conv_base'))} إلى ${pct(F('checkout_drop', 'conv_drop'))}. قلّت الطلبات، لكن إجمالي المبيعات أخفى ذلك لأن بقية التطبيقات استمرت.`,
@@ -66,7 +66,7 @@ const STORIES = [
       const rows = D.funnel_weekly || [];
       const weeks = uniq(rows.map((r) => r.week_start)).sort().slice(0, -1);
       const plats = ['Keeta', 'Jahez', 'Ninja', 'The Chefz', 'HungerStation'];
-      const iFrom = weeks.indexOf('2026-12-07'), iTo = weeks.indexOf('2026-12-14');
+      const iFrom = weeks.indexOf('2026-11-02'), iTo = weeks.indexOf('2026-11-09');
       S.chart(id, {
         type: 'line',
         data: { labels: weeks.map(S.day), datasets: plats.map((p) => ({
@@ -81,18 +81,18 @@ const STORIES = [
   {
     id: 'closing', leak: () => F('early_closing', 'lost_sales'), model: '08_availability · 13_findings',
     en: () => ({
-      tag: 'Malqa branch · since 1 Nov', leakName: 'Malqa closing early',
+      tag: 'Malqa branch · since 1 Oct', leakName: 'Malqa closing early',
       h: 'Malqa started closing an hour early. Nobody decided that.',
       cost: `${S.sar(F('early_closing', 'lost_sales'))} in late-night sales lost in ${S.fmt(F('early_closing', 'days'))} days`,
-      what: `From 1 November the branch went offline on the apps about an hour before its published hours, every night. Its share of orders after 11 pm fell from ${pct(F('early_closing', 'share_before'))} to ${pct(F('early_closing', 'share_after'))}, while every other branch held steady. Daily sales barely moved, so nobody noticed.`,
+      what: `From 1 October the branch went offline on the apps about an hour before its published hours, every night. Its share of orders after 11 pm fell from ${pct(F('early_closing', 'share_before'))} to ${pct(F('early_closing', 'share_after'))}, while every other branch held steady. Daily sales barely moved, so nobody noticed.`,
       todo: 'Compare each store’s offline minutes with its declared hours every day, for every app. An alert after two late-night closures turns a two-month leak into a two-day one. Then ask why: staffing, a shift change or stock.',
       cap: 'Average offline minutes per store per day. Malqa in red, other branches in grey.'
     }),
     ar: () => ({
-      tag: 'فرع الملقا · منذ 1 نوفمبر', leakName: 'إغلاق الملقا المبكر',
+      tag: 'فرع الملقا · منذ 1 أكتوبر', leakName: 'إغلاق الملقا المبكر',
       h: 'بدأ فرع الملقا يغلق قبل موعده بساعة، دون أن يقرر أحد ذلك.',
       cost: `${S.sar(F('early_closing', 'lost_sales'))} من مبيعات آخر الليل ضاعت خلال ${S.fmt(F('early_closing', 'days'))} يومًا`,
-      what: `منذ 1 نوفمبر صار الفرع يغلق على التطبيقات قبل مواعيده المعلنة بنحو ساعة كل ليلة. انخفضت حصة طلباته بعد الحادية عشرة ليلًا من ${pct(F('early_closing', 'share_before'))} إلى ${pct(F('early_closing', 'share_after'))}، في حين بقيت بقية الفروع ثابتة. لم تتغير المبيعات اليومية كثيرًا، فلم ينتبه أحد.`,
+      what: `منذ 1 أكتوبر صار الفرع يغلق على التطبيقات قبل مواعيده المعلنة بنحو ساعة كل ليلة. انخفضت حصة طلباته بعد الحادية عشرة ليلًا من ${pct(F('early_closing', 'share_before'))} إلى ${pct(F('early_closing', 'share_after'))}، في حين بقيت بقية الفروع ثابتة. لم تتغير المبيعات اليومية كثيرًا، فلم ينتبه أحد.`,
       todo: 'قارن دقائق إغلاق كل متجر بمواعيده المعلنة يوميًا ولكل تطبيق. تنبيهٌ بعد إغلاقين مبكرين يحوّل تسربًا مدته شهران إلى يومين. ثم ابحث عن السبب: نقص في الموظفين، أو تغيير في الورديات، أو نفاد مخزون.',
       cap: 'متوسط دقائق الإغلاق لكل متجر يوميًا. الملقا بالأحمر وبقية الفروع بالرمادي.'
     }),
@@ -107,14 +107,14 @@ const STORIES = [
           borderColor: b === 'Malqa' ? LOSS : MUTED, backgroundColor: b === 'Malqa' ? LOSS : MUTED,
           borderWidth: b === 'Malqa' ? 2.5 : 1.5, pointRadius: b === 'Malqa' ? 3 : 0, tension: 0 })) },
         options: { scales: { x: { grid: { display: false } }, y: { min: 0, ticks: { callback: (v) => S.fmt(v) } } },
-          plugins: { legend: { display: false }, bands: { items: [{ from: 4, to: 5, pad: true, label: S.lang === 'ar' ? 'بعد 1 نوفمبر' : 'after 1 Nov', mid: true }] } } }
+          plugins: { legend: { display: false }, bands: { items: [{ from: 4, to: 5, pad: true, label: S.lang === 'ar' ? 'بعد 1 أكتوبر' : 'after 1 Oct', mid: true }] } } }
       });
     }
   },
   {
     id: 'appeals', leak: () => F('appeals', 'unappealed_amount'), model: '03_compensations · 13_findings',
     en: () => ({
-      tag: 'All apps · Jul–Dec', leakName: 'Compensations never appealed',
+      tag: 'All apps · Jun–Nov', leakName: 'Compensations never appealed',
       h: 'Riders and the apps caused the problem. The restaurant paid, and never appealed.',
       cost: `${S.sar(F('appeals', 'unappealed_amount'))} in ${S.fmt(F('appeals', 'unappealed_cases'))} cases nobody disputed`,
       what: `When an order is late or spilled, the app refunds the customer and deducts it from the restaurant, whoever was at fault. Appeals on rider- and app-caused cases won ${pct(F('appeals', 'win_rate'))} of the time and returned most of the money. These cases were never sent.`,
@@ -122,7 +122,7 @@ const STORIES = [
       cap: 'Compensation cases where the branch was not at fault, by result of the appeal'
     }),
     ar: () => ({
-      tag: 'جميع التطبيقات · يوليو–ديسمبر', leakName: 'تعويضات لم يُعترض عليها',
+      tag: 'جميع التطبيقات · يونيو–نوفمبر', leakName: 'تعويضات لم يُعترض عليها',
       h: 'تسبب المندوب أو التطبيق في المشكلة، فدفع المطعم ولم يعترض.',
       cost: `${S.sar(F('appeals', 'unappealed_amount'))} في ${S.fmt(F('appeals', 'unappealed_cases'))} حالة لم يعترض عليها أحد`,
       what: `حين يتأخر الطلب أو ينسكب، يعوّض التطبيق العميل ويخصم المبلغ من المطعم أيًّا كان المتسبب. نجحت الاعتراضات على حالات المندوب والتطبيق في ${pct(F('appeals', 'win_rate'))} من المرات واستُرد معظم المبلغ، لكن هذه الحالات لم تُرسل أصلًا.`,
@@ -149,7 +149,7 @@ const STORIES = [
   {
     id: 'settle', leak: () => F('settlements', 'short_paid'), model: '07_settlements',
     en: () => ({
-      tag: 'The Chefz & Jahez · Oct–Dec', leakName: 'Short settlement (The Chefz)',
+      tag: 'The Chefz & Jahez · Oct–Nov', leakName: 'Short settlement (The Chefz)',
       h: 'One app paid less than its own statement. Another paid twelve days late.',
       cost: `${S.sar(F('settlements', 'short_paid'), 2)} short, and ${S.sar(F('settlements', 'paid_late_amount'))} paid ${S.fmt(F('settlements', 'max_days_late'))} days late`,
       what: 'The Chefz transferred less than its October statement with no explanation. Jahez paid two settlement cycles twelve days after the due date. Neither is visible unless every transfer is matched to the order data it should pay for.',
@@ -157,7 +157,7 @@ const STORIES = [
       cap: 'Settlement cycles with a problem'
     }),
     ar: () => ({
-      tag: 'ذا شفز وجاهز · أكتوبر–ديسمبر', leakName: 'نقص في تسوية ذا شفز',
+      tag: 'ذا شفز وجاهز · أكتوبر–نوفمبر', leakName: 'نقص في تسوية ذا شفز',
       h: 'دفع أحد التطبيقات أقل مما في كشفه، ودفع آخر متأخرًا اثني عشر يومًا.',
       cost: `نقص ${S.sar(F('settlements', 'short_paid'), 2)}، و${S.sar(F('settlements', 'paid_late_amount'))} دُفعت متأخرة ${S.fmt(F('settlements', 'max_days_late'))} يومًا`,
       what: 'حوّل ذا شفز مبلغًا أقل من كشف شهر أكتوبر دون توضيح، ودفع جاهز دورتين من التسويات بعد موعد الاستحقاق باثني عشر يومًا. لا يظهر أيٌّ من ذلك ما لم تُطابَق كل حوالة ببيانات الطلبات التي يُفترض أن تغطيها.',
@@ -212,22 +212,22 @@ const STORIES = [
   {
     id: 'keeta', leak: null, model: '02_platform_costs · 13_findings',
     en: () => ({
-      tag: 'Keeta contract · from 1 Dec',
+      tag: 'Keeta contract · from 1 Nov',
       h: 'The renewal cut commission by two points. Delivery fees took almost all of it back.',
       cost: `Saving looked like ${S.sar(F('keeta_renewal', 'commission_saved'))} a month. It is ${S.sar(F('keeta_renewal', 'net_saving'))}. In the Eastern region it costs ${S.sar(-F('keeta_renewal', 'eastern_net'))} more.`,
       neutral: true,
       what: 'Commission went from 17% to 15%, but every delivery tier rose by 1 riyal per order, and by 3 riyals in the Eastern region. At this group’s order sizes, the extra delivery fees cancel most of the commission cut. In Khobar the new contract costs more than the old one.',
       todo: 'Price every contract change on your own last month of orders before signing: commission, delivery tiers, subscriber fees and who pays for discounts. Negotiate the delivery tiers, not only the headline commission, and region by region.',
-      cap: 'Effect of the new Keeta contract on December’s orders (SAR)'
+      cap: 'Effect of the new Keeta contract on November’s orders (SAR)'
     }),
     ar: () => ({
-      tag: 'عقد كيتا · من 1 ديسمبر',
+      tag: 'عقد كيتا · من 1 نوفمبر',
       h: 'خفّض التجديد العمولة نقطتين، واستردّت رسوم التوصيل معظمهما.',
       cost: `بدا التوفير ${S.sar(F('keeta_renewal', 'commission_saved'))} شهريًا، وهو في الحقيقة ${S.sar(F('keeta_renewal', 'net_saving'))}. وفي المنطقة الشرقية يكلّف العقد الجديد ${S.sar(-F('keeta_renewal', 'eastern_net'))} إضافية.`,
       neutral: true,
       what: 'انخفضت العمولة من 17% إلى 15%، لكن كل شريحة توصيل ارتفعت ريالًا واحدًا للطلب، و3 ريالات في المنطقة الشرقية. وبأحجام طلبات هذه المجموعة، تلغي رسوم التوصيل الإضافية معظم تخفيض العمولة، بل إن العقد الجديد في الخبر أغلى من القديم.',
       todo: 'سعّر أي تعديل في العقد على طلبات الشهر الماضي قبل التوقيع: العمولة، وشرائح التوصيل، ورسوم المشتركين، ومن يتحمل الخصومات. وفاوض على شرائح التوصيل لا على العمولة المعلنة وحدها، ولكل منطقة على حدة.',
-      cap: 'أثر عقد كيتا الجديد على طلبات ديسمبر (ريال)'
+      cap: 'أثر عقد كيتا الجديد على طلبات نوفمبر (ريال)'
     }),
     chart: (id) => {
       const L = S.lang === 'ar' ? ['العمولة الموفَّرة', 'رسوم توصيل إضافية', 'صافي التوفير'] : ['Commission saved', 'Extra delivery fees', 'Net saving'];
@@ -244,18 +244,18 @@ const STORIES = [
   {
     id: 'newcust', leak: null, model: '05_customers_monthly',
     en: () => ({
-      tag: 'Jahez · Sep–Dec',
+      tag: 'Jahez · Aug–Nov',
       h: 'Jahez still sells, but it has almost stopped bringing new customers.',
-      cost: `New customers fell from ${pct(F('new_customers', 'share_jul'))} of Jahez orders to ${pct(F('new_customers', 'share_dec'))}.`,
+      cost: `New customers fell from ${pct(F('new_customers', 'share_first'))} of Jahez orders to ${pct(F('new_customers', 'share_last'))}.`,
       neutral: true,
       what: 'Orders held up because existing customers kept ordering, so sales did not warn anyone. But a channel that stops recruiting slowly shrinks as regulars drift away. The other apps stayed near 24%.',
       todo: 'Track new-customer share per app every month. When one app falls, ask the account manager about visibility, ranking and search placement, and test a new-customer-only offer on that app before raising general discounts.',
       cap: 'New-customer share of orders by month (%). Jahez in red, other apps in grey.'
     }),
     ar: () => ({
-      tag: 'جاهز · سبتمبر–ديسمبر',
+      tag: 'جاهز · أغسطس–نوفمبر',
       h: 'ما زال جاهز يبيع، لكنه كاد يتوقف عن جلب عملاء جدد.',
-      cost: `انخفضت حصة العملاء الجدد من ${pct(F('new_customers', 'share_jul'))} من طلبات جاهز إلى ${pct(F('new_customers', 'share_dec'))}.`,
+      cost: `انخفضت حصة العملاء الجدد من ${pct(F('new_customers', 'share_first'))} من طلبات جاهز إلى ${pct(F('new_customers', 'share_last'))}.`,
       neutral: true,
       what: 'صمدت الطلبات لأن العملاء الحاليين استمروا في الطلب، فلم تُنذر المبيعات أحدًا. لكن القناة التي تتوقف عن جذب عملاء جدد تنكمش تدريجيًا مع ابتعاد العملاء المعتادين. وبقيت التطبيقات الأخرى قرب 24%.',
       todo: 'تابع حصة العملاء الجدد لكل تطبيق شهريًا. وإذا انخفضت في تطبيق، فاسأل مدير الحساب عن الظهور والترتيب ونتائج البحث، وجرّب عرضًا للعملاء الجدد فقط في ذلك التطبيق قبل رفع الخصومات العامة.',
@@ -278,7 +278,7 @@ const STORIES = [
   {
     id: 'pos', leak: null, model: '06_pos_reconciliation · 13_findings',
     en: () => ({
-      tag: 'POS reconciliation · Aug–Dec',
+      tag: 'POS reconciliation · Aug–Nov',
       h: `The POS and the apps disagreed on ${S.fmt(F('pos', 'missing_orders') + F('pos', 'mismatched_orders'))} orders.`,
       cost: `${S.fmt(F('pos', 'missing_orders'))} orders (${S.sar(F('pos', 'missing_value'))}) never reached the POS, and ${S.fmt(F('pos', 'mismatched_orders'))} orders were recorded at the wrong price (${S.sar(F('pos', 'price_gap'))}).`,
       neutral: true,
@@ -287,7 +287,7 @@ const STORIES = [
       cap: 'Orders missing in the POS vs. price gaps, by month (SAR)'
     }),
     ar: () => ({
-      tag: 'مطابقة الكاشير · أغسطس–ديسمبر',
+      tag: 'مطابقة الكاشير · أغسطس–نوفمبر',
       h: `اختلف نظام الكاشير والتطبيقات في ${S.fmt(F('pos', 'missing_orders') + F('pos', 'mismatched_orders'))} طلبًا.`,
       cost: `${S.fmt(F('pos', 'missing_orders'))} طلبًا (${S.sar(F('pos', 'missing_value'))}) لم تصل إلى الكاشير، و${S.fmt(F('pos', 'mismatched_orders'))} طلبًا سُجلت بسعر خاطئ (${S.sar(F('pos', 'price_gap'))}).`,
       neutral: true,

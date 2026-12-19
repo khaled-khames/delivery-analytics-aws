@@ -12,8 +12,8 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from datetime import date
 
-PERIOD_START = date(2026, 7, 1)
-PERIOD_END = date(2026, 12, 31)
+PERIOD_START = date(2026, 6, 1)
+PERIOD_END = date(2026, 11, 30)
 
 # ---------------------------------------------------------------------------
 # Brands
@@ -34,7 +34,7 @@ BRANDS = [
     Brand("Smash House", "Burgers", False, 38),
     Brand("Saj Street", "Shawarma & Saj", True, 50),
     # acquired mid-period, onboarded on the apps one by one
-    Brand("Mezza Lane", "Levantine", False, 34, acquired_on=date(2026, 11, 1)),
+    Brand("Mezza Lane", "Levantine", False, 34, acquired_on=date(2026, 10, 1)),
 ]
 BRAND_BY_NAME = {b.name: b for b in BRANDS}
 
@@ -120,11 +120,11 @@ PLATFORMS = [
         [Contract(date(2026, 1, 1), 0.22, 0.22, {}, flat_delivery_fee=3.0)],
     ),
     Platform(
-        # contract renewed on 1 Dec: lower commission, but every delivery tier +1 SAR
+        # contract renewed on 1 Nov: lower commission, but every delivery tier +1 SAR
         "Keeta", 0.18, 0.30, 0.45, 0.5, None, 0.0, 0.0, 7, 3, 0.55, "full", False,
         [
             Contract(date(2026, 1, 1), 0.17, 0.17, {"Central": TIERS_STANDARD, "Eastern": TIERS_EASTERN}),
-            Contract(date(2026, 12, 1), 0.15, 0.15,
+            Contract(date(2026, 11, 1), 0.15, 0.15,
                      {"Central": _shift(TIERS_STANDARD, 1.0), "Eastern": _shift(TIERS_EASTERN, 3.0)}),
         ],
     ),
@@ -152,10 +152,10 @@ for _b in BRANDS:
         LISTINGS[(_b.name, _p.name)] = date(2025, 1, 1)
 LISTINGS[("Saj Street", "Keeta")] = None
 LISTINGS.update({
-    ("Mezza Lane", "Ninja"): date(2026, 11, 5),
-    ("Mezza Lane", "Keeta"): date(2026, 11, 12),
-    ("Mezza Lane", "HungerStation"): date(2026, 11, 20),
-    ("Mezza Lane", "Jahez"): date(2026, 12, 3),
+    ("Mezza Lane", "Ninja"): date(2026, 10, 5),
+    ("Mezza Lane", "Keeta"): date(2026, 10, 12),
+    ("Mezza Lane", "HungerStation"): date(2026, 10, 20),
+    ("Mezza Lane", "Jahez"): date(2026, 11, 3),
     ("Mezza Lane", "The Chefz"): None,
 })
 
@@ -233,12 +233,12 @@ SCENARIOS = {
     "national_day": {"day": date(2026, 9, 23), "uplift": 1.45},
     "integration_outage": {"branch": "Aziziyah", "day": date(2026, 10, 27),
                            "from_hour": 18, "to_hour": 23},
-    "early_closing": {"branch": "Malqa", "start": date(2026, 11, 1), "minutes_early": 60},
-    "new_customer_decline": {"platform": "Jahez", "start": date(2026, 9, 1)},
-    "checkout_drop": {"platform": "HungerStation", "start": date(2026, 12, 8),
-                      "end": date(2026, 12, 21), "conversion_factor": 0.78},
+    "early_closing": {"branch": "Malqa", "start": date(2026, 10, 1), "minutes_early": 60},
+    "new_customer_decline": {"platform": "Jahez", "start": date(2026, 8, 1)},
+    "checkout_drop": {"platform": "HungerStation", "start": date(2026, 11, 2),
+                      "end": date(2026, 11, 15), "conversion_factor": 0.78},
     "settlement_short": {"platform": "The Chefz", "period_month": 10, "short_amount": 2350.0},
-    "settlement_late": {"platform": "Jahez", "period_start_month": 11, "late_days": 12},
+    "settlement_late": {"platform": "Jahez", "period_start_month": 10, "late_days": 12},
 }
 
 COMP_REASONS = [

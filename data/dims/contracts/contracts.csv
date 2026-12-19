@@ -2,8 +2,8 @@ platform,valid_from,region,commission,cloud_brand_commission,delivery_model,tier
 HungerStation,2026-01-01,All,0.22,0.22,flat,flat:3
 Keeta,2026-01-01,Central,0.17,0.17,tiers,0+:6; 35+:8; 45+:9; 60+:10; 75+:11
 Keeta,2026-01-01,Eastern,0.17,0.17,tiers,0+:4; 35+:6; 45+:7; 60+:8; 75+:9
-Keeta,2026-12-01,Central,0.15,0.15,tiers,0+:7; 35+:9; 45+:10; 60+:11; 75+:12
-Keeta,2026-12-01,Eastern,0.15,0.15,tiers,0+:7; 35+:9; 45+:10; 60+:11; 75+:12
+Keeta,2026-11-01,Central,0.15,0.15,tiers,0+:7; 35+:9; 45+:10; 60+:11; 75+:12
+Keeta,2026-11-01,Eastern,0.15,0.15,tiers,0+:7; 35+:9; 45+:10; 60+:11; 75+:12
 Jahez,2026-01-01,All,0.2,0.23,flat,flat:2
 Ninja,2026-01-01,All,0.15,0.15,flat,flat:0
 The Chefz,2026-01-01,All,0.23,0.25,flat,flat:4

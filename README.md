@@ -9,7 +9,7 @@ food-delivery apps: HungerStation, Keeta, Jahez, Ninja and The Chefz.
 - **[Explore the data](https://d2vwwty13mfswy.cloudfront.net/explore.html)**: every chart behind the findings.
 - **[How it’s built](https://d2vwwty13mfswy.cloudfront.net/built.html)**: architecture, decisions, cost and scaling plan.
 
-The data is synthetic, about 122k orders from Jul to Dec 2026. The problems in it are real ones from running
+The data is synthetic, about 122k orders from Jun to Nov 2026. The problems in it are real ones from running
 delivery-app sales and operations. Commission is not the real cost of an app. A cheap drink can push an order
 into a more expensive delivery tier. A "lower commission" renewal can be paid back through delivery fees.
 Orders can miss the POS, and a price change can be applied on the app but never in the POS. Settlements can
@@ -51,11 +51,11 @@ Rough cost at this size: a few cents a month. Most of it is S3 storage.
 | Monthly performance | `01_monthly_overview` | Months are compared on **daily averages**, never raw totals. |
 | Compensations and appeals | `03_compensations`, `12_staff_deductions` | Who is responsible (branch / platform / rider), what was appealed and recovered, and what was recharged to staff. Periods run from the 26th to the 25th, like the apps' statements. |
 | Branch quality | `11_branch_quality_weekly` | Rawdah's compensation rate jumps from about 3.6% to about 15% for two weeks in October, and ratings fall. |
-| Funnel and new customers | `04_funnel_weekly`, `05_customers_monthly` | HungerStation's cart-to-checkout rate drops in December, and Jahez's new-customer share falls from 25% to 9%. |
+| Funnel and new customers | `04_funnel_weekly`, `05_customers_monthly` | HungerStation's cart-to-checkout rate drops for two weeks in November, and Jahez's new-customer share falls from 25% to 9%. |
 | Store availability | `08_availability` | Malqa starts closing early in November: offline time goes from about 7 to about 67 minutes a day. |
 | POS reconciliation | `06_pos_reconciliation` | An integration outage leaves orders missing in the POS, and a price change made on HungerStation never reached the POS. |
 | Settlements | `07_settlements` | Jahez pays 12 days late, and The Chefz has an unexplained deduction of 2,349.63 SAR. |
-| The money behind each finding | `13_findings` | Lost sales, extra compensations, unappealed cases and short payments, about SAR 71k in six months. |
+| The money behind each finding | `13_findings` | Lost sales, extra compensations, unappealed cases and short payments, about SAR 73k in six months. |
 
 See [docs/data-dictionary.md](docs/data-dictionary.md) for every table and column. The scenario checks are in
 [docs/validation_output.txt](docs/validation_output.txt).

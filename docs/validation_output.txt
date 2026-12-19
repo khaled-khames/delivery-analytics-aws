@@ -1,59 +1,59 @@
 == Overview ==
          daily_orders  daily_net
 month                           
-2026-07         639.0    40395.0
-2026-08         648.0    41293.0
-2026-09         644.0    41075.0
-2026-10         646.0    41358.0
-2026-11         662.0    42704.0
-2026-12         656.0    42715.0
-AOV 64.1 | cancel % 2.55 | comp % 3.62 | rating 4.29
+2026-06         619.0    39416.0
+2026-07         652.0    41252.0
+2026-08         631.0    40015.0
+2026-09         635.0    40942.0
+2026-10         661.0    42524.0
+2026-11         668.0    43277.0
+AOV 64.0 | cancel % 2.51 | comp % 3.63 | rating 4.3
 
 == Platform cost as % of net sales (after discount) ==
 platform
 Ninja            18.2
-Jahez            27.8
-The Chefz        32.7
-HungerStation    32.8
-Keeta            34.2
+Jahez            27.7
+The Chefz        32.6
+HungerStation    32.7
+Keeta            34.3
 Name: cost_pct, dtype: float64
 
 1) Quality issue - Rawdah 5-19 Oct
        comp_rate  rating    prep
 win                             
-False      0.036   4.294  16.150
-True       0.144   3.244  23.834
+False      0.033   4.319  16.129
+True       0.160   3.239  24.096
 
 2) White Friday promo - Smash House on Keeta
-{'2026-11-17': 40, '2026-11-18': 57, '2026-11-19': 184, '2026-11-20': 177, '2026-11-21': 137, '2026-11-22': 111, '2026-11-23': 60, '2026-11-24': 50}
+{'2026-11-17': 46, '2026-11-18': 56, '2026-11-19': 192, '2026-11-20': 181, '2026-11-21': 188, '2026-11-22': 153, '2026-11-23': 58, '2026-11-24': 44}
 
 3) Outage Narjis 14 Sep: 0 orders
-4) National day 23 Sep orders: 802 vs avg Wed in Sep: 672
+4) National day 23 Sep orders: 775 vs avg Wed in Sep: 647
 
-5) Keeta contract renewal 1 Dec (Central)
+5) Keeta contract renewal 1 Nov (Central)
        comm_pct  fee_pct  total_pct
 after                              
-False      17.0     13.2       30.2
-True       15.0     14.6       29.6
+False      17.0     13.1       30.1
+True       15.9     14.3       30.2
 
 6) Drink add-on pushes Keeta orders into a higher tier
-orders with drink: 27.9 % | of those, moved up a tier because of the drink: 35.5 %
+orders with drink: 27.8 % | of those, moved up a tier because of the drink: 34.7 %
 
 7) Integration outage Aziziyah 27 Oct 18-23h -> missing in POS
-delivered on apps: 147 | found in POS: 64
-total delivered orders missing in POS: 258
+delivered on apps: 111 | found in POS: 52
+total delivered orders missing in POS: 248
 
 8) Price change not applied in POS (HungerStation, Crust & Co. Chicken Ranch from 15 Aug)
-orders with amount mismatch: 2499 | total diff SAR: 18198.0
+orders with amount mismatch: 1910 | total diff SAR: 14196.0
 
-9) Malqa early closing from 1 Nov - offline minutes/day
+9) Malqa early closing from 1 Oct - offline minutes/day
 after
 False     6.9
-True     66.8
+True     67.0
 Name: offline_minutes, dtype: float64
 
 10) Jahez new-customer share by month
-{'2026-07': 0.245, '2026-08': 0.244, '2026-09': 0.21, '2026-10': 0.168, '2026-11': 0.139, '2026-12': 0.09}
+{'2026-06': 0.238, '2026-07': 0.238, '2026-08': 0.224, '2026-09': 0.177, '2026-10': 0.131, '2026-11': 0.088}
 
 11) HungerStation cart->checkout conversion
 win
@@ -62,34 +62,34 @@ True     0.453
 dtype: float64
 
 12) Mezza Lane go-live per app (first order date)
-{'HungerStation': '2026-11-20', 'Jahez': '2026-12-03', 'Keeta': '2026-11-12', 'Ninja': '2026-11-05'}
+{'HungerStation': '2026-10-20', 'Jahez': '2026-11-03', 'Keeta': '2026-10-12', 'Ninja': '2026-10-05'}
 Saj Street on Keeta: 0 orders
 
 13) Settlements with issues
  platform       brand period_start     gap                               note
-    Jahez Crust & Co.   2026-11-04   -1.07                          Paid late
-    Jahez  Saj Street   2026-11-04   -0.36                          Paid late
-    Jahez Smash House   2026-11-04    0.04                          Paid late
-    Jahez Crust & Co.   2026-11-18    0.44                          Paid late
-    Jahez  Saj Street   2026-11-18   -0.11                          Paid late
-    Jahez Smash House   2026-11-18    0.66                          Paid late
-The Chefz Crust & Co.   2026-10-01 2349.63 Unexplained deduction on statement
+    Jahez Crust & Co.   2026-10-05   -0.57                          Paid late
+    Jahez  Saj Street   2026-10-05    0.24                          Paid late
+    Jahez Smash House   2026-10-05   -1.50                          Paid late
+    Jahez Crust & Co.   2026-10-19    0.12                          Paid late
+    Jahez  Saj Street   2026-10-19   -0.62                          Paid late
+    Jahez Smash House   2026-10-19    0.25                          Paid late
+The Chefz Crust & Co.   2026-10-01 2349.47 Unexplained deduction on statement
 
 14) Appeals by platform
                    comp      rec  approved  recovery_pct
 platform                                                
-HungerStation  43154.43  5099.74      0.15          11.8
-Jahez          33806.45  3263.82      0.13           9.7
-Keeta          25409.13  5180.36      0.22          20.4
-Ninja          13215.82  2805.04      0.22          21.2
-The Chefz      17609.84  1591.98      0.11           9.0
+HungerStation  42741.06  5300.64      0.18          12.4
+Jahez          32843.55  3337.25      0.12          10.2
+Keeta          27895.72  6682.94      0.25          24.0
+Ninja          13351.70  2640.50      0.21          19.8
+The Chefz      17841.92   953.85      0.08           5.3
 
 15) Compensation responsibility & staff deductions
-{'Branch': 2937, 'Rider': 1228, 'Platform': 163} | deductions rows: 2791 SAR 86381.0
-comp periods: ['2026-07', '2026-08', '2026-09', '2026-10', '2026-11', '2026-12', '2027-01']
+{'Branch': 2881, 'Rider': 1233, 'Platform': 167} | deductions rows: 2730 SAR 86153.0
+comp periods: ['2026-06', '2026-07', '2026-08', '2026-09', '2026-10', '2026-11', '2026-12']
 
-16) Event orders: 59 | avg value 1562.0
-17) Subscriber share HS / Jahez: 0.46 0.25
-18) Cancel reasons: {'Customer cancelled': 1286, 'Item unavailable': 704, 'Branch busy / rejected': 515, 'No rider assigned': 424, 'Payment failed': 198}
-19) Late party: {'Rider': 5464, 'Kitchen': 1565}
-20) Shared items lines: 54606 | app vs store markup 1.155
+16) Event orders: 66 | avg value 1555.0
+17) Subscriber share HS / Jahez: 0.45 0.23
+18) Cancel reasons: {'Customer cancelled': 1238, 'Item unavailable': 707, 'Branch busy / rejected': 488, 'No rider assigned': 412, 'Payment failed': 192}
+19) Late party: {'Rider': 5315, 'Kitchen': 1625}
+20) Shared items lines: 54042 | app vs store markup 1.155
