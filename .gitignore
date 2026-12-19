@@ -1,0 +1,13 @@
+data/orders/
+data/order_items/
+data/funnel_daily/
+data/store_availability/
+data/pos_orders/
+data/settlements/
+data/staff_deductions/
+data/dims/*/*.parquet
+.aws-sam/
+lambda/kpi_builder/sql/
+__pycache__/
+*.pyc
+analytics/output/

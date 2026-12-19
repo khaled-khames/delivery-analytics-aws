@@ -1,0 +1,301 @@
+business_date,branch,brand,platform,store_visits,menu_views,add_to_cart,checkouts,orders,new_customer_orders
+2026-07-01,Olaya,Crust & Co.,HungerStation,197,108,33,20,20,7
+2026-07-01,Olaya,Crust & Co.,Keeta,169,92,29,17,16,5
+2026-07-01,Olaya,Crust & Co.,Jahez,186,101,31,18,16,4
+2026-07-01,Olaya,Crust & Co.,Ninja,63,35,11,6,6,2
+2026-07-01,Olaya,Crust & Co.,The Chefz,10,6,2,1,1,1
+2026-07-01,Olaya,Smash House,HungerStation,181,102,32,21,21,6
+2026-07-01,Olaya,Smash House,Keeta,57,33,10,6,5,1
+2026-07-01,Olaya,Smash House,Jahez,152,83,26,15,14,3
+2026-07-01,Olaya,Smash House,Ninja,27,16,5,3,3,0
+2026-07-01,Olaya,Smash House,The Chefz,87,48,14,9,9,3
+2026-07-01,Olaya,Saj Street,HungerStation,322,172,53,31,28,11
+2026-07-01,Olaya,Saj Street,Jahez,119,66,22,12,11,3
+2026-07-01,Olaya,Saj Street,Ninja,42,23,7,4,4,2
+2026-07-01,Olaya,Saj Street,The Chefz,158,91,30,18,17,5
+2026-07-01,Malqa,Crust & Co.,HungerStation,72,43,14,8,8,3
+2026-07-01,Malqa,Crust & Co.,Keeta,79,46,15,9,8,1
+2026-07-01,Malqa,Crust & Co.,Jahez,139,74,23,13,12,4
+2026-07-01,Malqa,Crust & Co.,Ninja,62,35,11,6,5,0
+2026-07-01,Malqa,Crust & Co.,The Chefz,128,74,23,12,11,3
+2026-07-01,Malqa,Smash House,HungerStation,177,98,28,16,15,5
+2026-07-01,Malqa,Smash House,Keeta,40,23,7,4,4,0
+2026-07-01,Malqa,Smash House,Jahez,54,32,10,6,6,1
+2026-07-01,Malqa,Smash House,Ninja,11,6,2,1,1,0
+2026-07-01,Malqa,Smash House,The Chefz,40,22,7,4,4,2
+2026-07-01,Narjis,Crust & Co.,HungerStation,172,95,28,16,15,5
+2026-07-01,Narjis,Crust & Co.,Keeta,96,56,18,10,9,0
+2026-07-01,Narjis,Crust & Co.,Jahez,193,103,32,20,19,5
+2026-07-01,Narjis,Crust & Co.,Ninja,61,36,11,6,6,0
+2026-07-01,Narjis,Crust & Co.,The Chefz,105,52,16,9,8,0
+2026-07-01,Narjis,Saj Street,HungerStation,263,134,42,24,22,1
+2026-07-01,Narjis,Saj Street,Jahez,152,79,23,13,12,5
+2026-07-01,Narjis,Saj Street,Ninja,84,48,15,8,7,0
+2026-07-01,Narjis,Saj Street,The Chefz,43,23,7,4,4,0
+2026-07-01,Rawdah,Smash House,HungerStation,80,47,14,9,9,1
+2026-07-01,Rawdah,Smash House,Keeta,41,22,7,4,4,0
+2026-07-01,Rawdah,Smash House,Jahez,107,65,19,11,11,5
+2026-07-01,Rawdah,Smash House,Ninja,53,30,9,6,5,1
+2026-07-01,Rawdah,Smash House,The Chefz,65,38,12,7,6,1
+2026-07-01,Rawdah,Saj Street,HungerStation,147,91,28,17,16,2
+2026-07-01,Rawdah,Saj Street,Jahez,109,63,20,12,11,4
+2026-07-01,Rawdah,Saj Street,Ninja,11,6,2,1,1,1
+2026-07-01,Rawdah,Saj Street,The Chefz,82,48,15,9,9,3
+2026-07-01,Aziziyah,Crust & Co.,HungerStation,175,103,32,18,17,6
+2026-07-01,Aziziyah,Crust & Co.,Keeta,92,51,16,9,9,1
+2026-07-01,Aziziyah,Crust & Co.,Jahez,183,105,31,18,18,7
+2026-07-01,Aziziyah,Crust & Co.,Ninja,30,16,5,3,3,0
+2026-07-01,Aziziyah,Crust & Co.,The Chefz,97,51,15,9,9,2
+2026-07-01,Aziziyah,Smash House,HungerStation,147,77,24,13,12,3
+2026-07-01,Aziziyah,Smash House,Keeta,86,48,16,9,9,2
+2026-07-01,Aziziyah,Smash House,Jahez,72,41,13,7,7,1
+2026-07-01,Aziziyah,Smash House,Ninja,10,6,2,1,1,0
+2026-07-01,Aziziyah,Smash House,The Chefz,54,31,9,5,5,2
+2026-07-01,Aziziyah,Saj Street,HungerStation,166,95,29,18,18,2
+2026-07-01,Aziziyah,Saj Street,Jahez,116,65,21,12,12,5
+2026-07-01,Aziziyah,Saj Street,Ninja,10,6,2,1,1,0
+2026-07-01,Aziziyah,Saj Street,The Chefz,82,47,14,8,8,3
+2026-07-01,Khobar,Crust & Co.,HungerStation,231,126,39,21,20,7
+2026-07-01,Khobar,Crust & Co.,Keeta,199,103,30,17,16,6
+2026-07-01,Khobar,Crust & Co.,Jahez,93,50,16,8,8,5
+2026-07-01,Khobar,Crust & Co.,Ninja,11,7,2,1,1,1
+2026-07-01,Khobar,Crust & Co.,The Chefz,28,16,5,3,3,0
+2026-07-01,Khobar,Smash House,HungerStation,80,43,14,8,8,2
+2026-07-01,Khobar,Smash House,Keeta,31,17,5,3,3,0
+2026-07-01,Khobar,Smash House,Jahez,110,63,21,12,12,7
+2026-07-01,Khobar,Smash House,Ninja,25,15,5,3,3,1
+2026-07-01,Khobar,Smash House,The Chefz,37,22,7,4,4,2
+2026-07-02,Olaya,Crust & Co.,HungerStation,256,147,44,26,23,5
+2026-07-02,Olaya,Crust & Co.,Keeta,137,73,23,13,12,5
+2026-07-02,Olaya,Crust & Co.,Jahez,134,77,25,15,13,5
+2026-07-02,Olaya,Crust & Co.,Ninja,47,26,8,5,5,1
+2026-07-02,Olaya,Crust & Co.,The Chefz,204,107,34,18,18,6
+2026-07-02,Olaya,Smash House,HungerStation,279,159,49,29,25,8
+2026-07-02,Olaya,Smash House,Keeta,142,77,23,14,14,3
+2026-07-02,Olaya,Smash House,Jahez,166,102,30,16,14,3
+2026-07-02,Olaya,Smash House,Ninja,27,15,5,3,3,1
+2026-07-02,Olaya,Smash House,The Chefz,117,71,20,13,12,5
+2026-07-02,Olaya,Saj Street,HungerStation,375,230,67,37,36,12
+2026-07-02,Olaya,Saj Street,Jahez,221,120,36,21,20,7
+2026-07-02,Olaya,Saj Street,Ninja,61,35,11,6,6,1
+2026-07-02,Olaya,Saj Street,The Chefz,143,81,28,17,16,6
+2026-07-02,Malqa,Crust & Co.,HungerStation,145,84,26,15,14,2
+2026-07-02,Malqa,Crust & Co.,Keeta,196,108,34,20,18,4
+2026-07-02,Malqa,Crust & Co.,Jahez,161,89,28,16,15,4
+2026-07-02,Malqa,Crust & Co.,Ninja,97,50,16,9,9,0
+2026-07-02,Malqa,Crust & Co.,The Chefz,104,56,17,10,9,2
+2026-07-02,Malqa,Smash House,HungerStation,174,98,29,16,16,3
+2026-07-02,Malqa,Smash House,Keeta,85,48,15,9,8,2
+2026-07-02,Malqa,Smash House,Jahez,160,92,28,17,15,1
+2026-07-02,Malqa,Smash House,Ninja,36,20,6,4,4,1
+2026-07-02,Malqa,Smash House,The Chefz,54,30,9,5,5,1
+2026-07-02,Narjis,Crust & Co.,HungerStation,191,115,35,20,19,2
+2026-07-02,Narjis,Crust & Co.,Keeta,139,81,24,13,13,2
+2026-07-02,Narjis,Crust & Co.,Jahez,196,109,34,20,19,6
+2026-07-02,Narjis,Crust & Co.,Ninja,119,65,19,10,9,2
+2026-07-02,Narjis,Crust & Co.,The Chefz,144,89,28,16,14,5
+2026-07-02,Narjis,Saj Street,HungerStation,325,174,53,30,30,12
+2026-07-02,Narjis,Saj Street,Jahez,164,96,29,17,15,3
+2026-07-02,Narjis,Saj Street,Ninja,46,25,8,5,5,0
+2026-07-02,Narjis,Saj Street,The Chefz,91,52,16,9,9,2
+2026-07-02,Rawdah,Smash House,HungerStation,47,26,8,5,5,3
+2026-07-02,Rawdah,Smash House,Keeta,89,51,16,9,9,4
+2026-07-02,Rawdah,Smash House,Jahez,151,87,29,17,16,7
+2026-07-02,Rawdah,Smash House,Ninja,0,0,0,0,0,0
+2026-07-02,Rawdah,Smash House,The Chefz,82,43,13,7,6,2
+2026-07-02,Rawdah,Saj Street,HungerStation,236,134,44,25,23,7
+2026-07-02,Rawdah,Saj Street,Jahez,123,68,20,12,11,2
+2026-07-02,Rawdah,Saj Street,Ninja,43,23,7,4,4,0
+2026-07-02,Rawdah,Saj Street,The Chefz,124,74,22,13,12,4
+2026-07-02,Aziziyah,Crust & Co.,HungerStation,247,132,42,24,22,4
+2026-07-02,Aziziyah,Crust & Co.,Keeta,158,90,30,17,16,3
+2026-07-02,Aziziyah,Crust & Co.,Jahez,162,89,27,15,14,3
+2026-07-02,Aziziyah,Crust & Co.,Ninja,39,22,7,4,4,1
+2026-07-02,Aziziyah,Crust & Co.,The Chefz,67,37,12,7,7,2
+2026-07-02,Aziziyah,Smash House,HungerStation,141,82,25,14,13,4
+2026-07-02,Aziziyah,Smash House,Keeta,114,63,19,11,10,1
+2026-07-02,Aziziyah,Smash House,Jahez,133,74,24,13,12,4
+2026-07-02,Aziziyah,Smash House,Ninja,24,13,4,2,2,0
+2026-07-02,Aziziyah,Smash House,The Chefz,39,22,7,4,4,0
+2026-07-02,Aziziyah,Saj Street,HungerStation,284,147,47,27,25,6
+2026-07-02,Aziziyah,Saj Street,Jahez,173,101,32,20,18,4
+2026-07-02,Aziziyah,Saj Street,Ninja,13,7,2,1,1,1
+2026-07-02,Aziziyah,Saj Street,The Chefz,82,50,15,9,9,3
+2026-07-02,Khobar,Crust & Co.,HungerStation,189,95,30,17,16,2
+2026-07-02,Khobar,Crust & Co.,Keeta,114,67,19,11,10,2
+2026-07-02,Khobar,Crust & Co.,Jahez,91,51,16,9,9,0
+2026-07-02,Khobar,Crust & Co.,Ninja,71,40,13,7,6,2
+2026-07-02,Khobar,Crust & Co.,The Chefz,67,38,12,7,7,1
+2026-07-02,Khobar,Smash House,HungerStation,133,74,22,14,14,3
+2026-07-02,Khobar,Smash House,Keeta,30,16,5,3,3,0
+2026-07-02,Khobar,Smash House,Jahez,73,39,12,7,7,2
+2026-07-02,Khobar,Smash House,Ninja,59,34,10,6,6,2
+2026-07-02,Khobar,Smash House,The Chefz,143,80,25,15,14,3
+2026-07-03,Olaya,Crust & Co.,HungerStation,313,175,53,32,30,3
+2026-07-03,Olaya,Crust & Co.,Keeta,142,80,26,15,14,4
+2026-07-03,Olaya,Crust & Co.,Jahez,222,124,37,21,20,4
+2026-07-03,Olaya,Crust & Co.,Ninja,65,34,10,6,5,0
+2026-07-03,Olaya,Crust & Co.,The Chefz,83,47,14,8,8,4
+2026-07-03,Olaya,Smash House,HungerStation,239,141,42,23,22,7
+2026-07-03,Olaya,Smash House,Keeta,86,47,15,9,8,2
+2026-07-03,Olaya,Smash House,Jahez,226,131,42,26,25,5
+2026-07-03,Olaya,Smash House,Ninja,63,37,12,7,7,1
+2026-07-03,Olaya,Smash House,The Chefz,85,46,14,8,8,2
+2026-07-03,Olaya,Saj Street,HungerStation,368,192,59,34,33,7
+2026-07-03,Olaya,Saj Street,Jahez,268,140,45,26,24,5
+2026-07-03,Olaya,Saj Street,Ninja,89,50,14,8,7,1
+2026-07-03,Olaya,Saj Street,The Chefz,164,90,27,15,14,3
+2026-07-03,Malqa,Crust & Co.,HungerStation,276,157,48,26,24,10
+2026-07-03,Malqa,Crust & Co.,Keeta,92,50,15,9,8,4
+2026-07-03,Malqa,Crust & Co.,Jahez,179,103,31,18,17,5
+2026-07-03,Malqa,Crust & Co.,Ninja,17,9,3,2,2,0
+2026-07-03,Malqa,Crust & Co.,The Chefz,169,97,29,18,17,3
+2026-07-03,Malqa,Smash House,HungerStation,193,103,31,18,17,7
+2026-07-03,Malqa,Smash House,Keeta,84,49,15,9,9,5
+2026-07-03,Malqa,Smash House,Jahez,129,72,23,14,13,2
+2026-07-03,Malqa,Smash House,Ninja,41,23,7,4,4,1
+2026-07-03,Malqa,Smash House,The Chefz,58,36,11,6,6,3
+2026-07-03,Narjis,Crust & Co.,HungerStation,138,75,24,14,13,4
+2026-07-03,Narjis,Crust & Co.,Keeta,56,30,10,6,6,3
+2026-07-03,Narjis,Crust & Co.,Jahez,154,81,24,14,14,3
+2026-07-03,Narjis,Crust & Co.,Ninja,76,40,12,7,7,3
+2026-07-03,Narjis,Crust & Co.,The Chefz,40,23,7,4,4,2
+2026-07-03,Narjis,Saj Street,HungerStation,222,139,44,25,23,3
+2026-07-03,Narjis,Saj Street,Jahez,171,96,30,17,16,6
+2026-07-03,Narjis,Saj Street,Ninja,40,22,7,4,4,1
+2026-07-03,Narjis,Saj Street,The Chefz,95,53,17,10,9,3
+2026-07-03,Rawdah,Smash House,HungerStation,192,113,37,23,22,6
+2026-07-03,Rawdah,Smash House,Keeta,61,34,10,6,6,1
+2026-07-03,Rawdah,Smash House,Jahez,95,54,18,11,10,0
+2026-07-03,Rawdah,Smash House,Ninja,17,10,3,2,2,0
+2026-07-03,Rawdah,Smash House,The Chefz,56,32,10,6,6,1
+2026-07-03,Rawdah,Saj Street,HungerStation,269,167,50,29,28,8
+2026-07-03,Rawdah,Saj Street,Jahez,131,75,24,14,13,4
+2026-07-03,Rawdah,Saj Street,Ninja,54,29,9,5,5,3
+2026-07-03,Rawdah,Saj Street,The Chefz,102,53,16,9,8,1
+2026-07-03,Aziziyah,Crust & Co.,HungerStation,153,82,26,15,15,2
+2026-07-03,Aziziyah,Crust & Co.,Keeta,190,115,34,20,18,7
+2026-07-03,Aziziyah,Crust & Co.,Jahez,111,65,20,12,11,3
+2026-07-03,Aziziyah,Crust & Co.,Ninja,13,7,2,1,1,0
+2026-07-03,Aziziyah,Crust & Co.,The Chefz,81,45,14,8,8,4
+2026-07-03,Aziziyah,Smash House,HungerStation,122,74,23,13,12,2
+2026-07-03,Aziziyah,Smash House,Keeta,80,44,14,8,7,3
+2026-07-03,Aziziyah,Smash House,Jahez,190,103,32,18,16,6
+2026-07-03,Aziziyah,Smash House,Ninja,58,32,10,6,6,1
+2026-07-03,Aziziyah,Smash House,The Chefz,49,28,9,5,5,1
+2026-07-03,Aziziyah,Saj Street,HungerStation,257,143,43,25,23,2
+2026-07-03,Aziziyah,Saj Street,Jahez,166,93,29,17,16,6
+2026-07-03,Aziziyah,Saj Street,Ninja,42,24,7,4,4,2
+2026-07-03,Aziziyah,Saj Street,The Chefz,135,76,23,13,12,4
+2026-07-03,Khobar,Crust & Co.,HungerStation,207,113,32,18,18,1
+2026-07-03,Khobar,Crust & Co.,Keeta,120,70,21,13,11,1
+2026-07-03,Khobar,Crust & Co.,Jahez,132,74,23,14,13,3
+2026-07-03,Khobar,Crust & Co.,Ninja,15,9,3,2,2,0
+2026-07-03,Khobar,Crust & Co.,The Chefz,61,32,10,6,6,0
+2026-07-03,Khobar,Smash House,HungerStation,144,85,25,14,13,3
+2026-07-03,Khobar,Smash House,Keeta,69,39,13,8,7,1
+2026-07-03,Khobar,Smash House,Jahez,90,51,16,9,9,1
+2026-07-03,Khobar,Smash House,Ninja,67,38,12,7,7,3
+2026-07-03,Khobar,Smash House,The Chefz,82,44,13,7,7,2
+2026-07-04,Olaya,Crust & Co.,HungerStation,193,102,32,19,18,6
+2026-07-04,Olaya,Crust & Co.,Keeta,94,57,17,10,9,1
+2026-07-04,Olaya,Crust & Co.,Jahez,106,59,19,12,10,1
+2026-07-04,Olaya,Crust & Co.,Ninja,70,40,12,7,7,0
+2026-07-04,Olaya,Crust & Co.,The Chefz,61,32,10,6,5,2
+2026-07-04,Olaya,Smash House,HungerStation,177,101,32,18,17,6
+2026-07-04,Olaya,Smash House,Keeta,109,62,20,12,11,1
+2026-07-04,Olaya,Smash House,Jahez,313,182,54,31,28,7
+2026-07-04,Olaya,Smash House,Ninja,65,36,11,6,6,3
+2026-07-04,Olaya,Smash House,The Chefz,129,73,22,13,12,4
+2026-07-04,Olaya,Saj Street,HungerStation,288,161,52,31,27,3
+2026-07-04,Olaya,Saj Street,Jahez,236,132,41,25,22,4
+2026-07-04,Olaya,Saj Street,Ninja,16,9,3,2,2,0
+2026-07-04,Olaya,Saj Street,The Chefz,112,59,18,10,10,1
+2026-07-04,Malqa,Crust & Co.,HungerStation,243,131,42,23,21,5
+2026-07-04,Malqa,Crust & Co.,Keeta,76,42,13,8,7,2
+2026-07-04,Malqa,Crust & Co.,Jahez,143,85,25,14,13,0
+2026-07-04,Malqa,Crust & Co.,Ninja,84,49,15,9,8,1
+2026-07-04,Malqa,Crust & Co.,The Chefz,113,69,21,12,12,3
+2026-07-04,Malqa,Smash House,HungerStation,214,130,39,23,21,5
+2026-07-04,Malqa,Smash House,Keeta,105,60,19,11,11,2
+2026-07-04,Malqa,Smash House,Jahez,84,45,15,9,8,0
+2026-07-04,Malqa,Smash House,Ninja,115,64,19,11,10,2
+2026-07-04,Malqa,Smash House,The Chefz,59,36,12,7,7,4
+2026-07-04,Narjis,Crust & Co.,HungerStation,133,82,26,15,14,5
+2026-07-04,Narjis,Crust & Co.,Keeta,40,22,7,4,4,0
+2026-07-04,Narjis,Crust & Co.,Jahez,120,65,19,11,11,1
+2026-07-04,Narjis,Crust & Co.,Ninja,99,57,17,10,10,3
+2026-07-04,Narjis,Crust & Co.,The Chefz,119,68,22,13,13,4
+2026-07-04,Narjis,Saj Street,HungerStation,297,166,51,29,26,7
+2026-07-04,Narjis,Saj Street,Jahez,178,102,34,19,18,4
+2026-07-04,Narjis,Saj Street,Ninja,78,42,13,7,7,0
+2026-07-04,Narjis,Saj Street,The Chefz,80,45,14,8,8,5
+2026-07-04,Rawdah,Smash House,HungerStation,123,70,21,12,11,0
+2026-07-04,Rawdah,Smash House,Keeta,87,46,14,8,7,3
+2026-07-04,Rawdah,Smash House,Jahez,80,47,14,9,9,4
+2026-07-04,Rawdah,Smash House,Ninja,38,22,7,4,4,0
+2026-07-04,Rawdah,Smash House,The Chefz,23,13,4,2,2,0
+2026-07-04,Rawdah,Saj Street,HungerStation,231,127,41,24,21,3
+2026-07-04,Rawdah,Saj Street,Jahez,135,81,25,15,14,1
+2026-07-04,Rawdah,Saj Street,Ninja,75,40,12,7,6,4
+2026-07-04,Rawdah,Saj Street,The Chefz,96,50,15,8,7,1
+2026-07-04,Aziziyah,Crust & Co.,HungerStation,166,91,27,16,15,3
+2026-07-04,Aziziyah,Crust & Co.,Keeta,166,89,28,17,17,7
+2026-07-04,Aziziyah,Crust & Co.,Jahez,203,104,36,21,19,3
+2026-07-04,Aziziyah,Crust & Co.,Ninja,11,6,2,1,1,0
+2026-07-04,Aziziyah,Crust & Co.,The Chefz,51,28,9,5,5,1
+2026-07-04,Aziziyah,Smash House,HungerStation,72,40,13,7,6,2
+2026-07-04,Aziziyah,Smash House,Keeta,100,55,17,10,9,2
+2026-07-04,Aziziyah,Smash House,Jahez,47,27,8,5,5,2
+2026-07-04,Aziziyah,Smash House,Ninja,24,13,4,2,2,0
+2026-07-04,Aziziyah,Smash House,The Chefz,92,53,17,10,9,3
+2026-07-04,Aziziyah,Saj Street,HungerStation,291,167,51,29,26,6
+2026-07-04,Aziziyah,Saj Street,Jahez,99,55,17,10,9,3
+2026-07-04,Aziziyah,Saj Street,Ninja,46,26,8,5,5,0
+2026-07-04,Aziziyah,Saj Street,The Chefz,76,44,14,8,8,5
+2026-07-04,Khobar,Crust & Co.,HungerStation,155,89,27,17,16,4
+2026-07-04,Khobar,Crust & Co.,Keeta,58,33,10,6,6,1
+2026-07-04,Khobar,Crust & Co.,Jahez,114,61,19,11,11,2
+2026-07-04,Khobar,Crust & Co.,Ninja,61,35,11,6,5,2
+2026-07-04,Khobar,Crust & Co.,The Chefz,68,39,12,7,7,4
+2026-07-04,Khobar,Smash House,HungerStation,52,29,9,5,5,0
+2026-07-04,Khobar,Smash House,Keeta,64,38,12,7,7,1
+2026-07-04,Khobar,Smash House,Jahez,48,27,8,5,5,3
+2026-07-04,Khobar,Smash House,Ninja,47,28,9,5,5,1
+2026-07-04,Khobar,Smash House,The Chefz,52,30,9,5,5,1
+2026-07-05,Olaya,Crust & Co.,HungerStation,259,147,42,24,21,5
+2026-07-05,Olaya,Crust & Co.,Keeta,142,77,22,13,13,6
+2026-07-05,Olaya,Crust & Co.,Jahez,90,53,16,9,8,3
+2026-07-05,Olaya,Crust & Co.,Ninja,46,28,9,5,5,0
+2026-07-05,Olaya,Crust & Co.,The Chefz,106,58,17,10,9,2
+2026-07-05,Olaya,Smash House,HungerStation,173,94,28,16,15,3
+2026-07-05,Olaya,Smash House,Keeta,62,33,10,6,5,2
+2026-07-05,Olaya,Smash House,Jahez,119,64,19,11,10,2
+2026-07-05,Olaya,Smash House,Ninja,41,23,7,4,4,2
+2026-07-05,Olaya,Smash House,The Chefz,48,28,9,5,5,1
+2026-07-05,Olaya,Saj Street,HungerStation,226,126,41,24,22,4
+2026-07-05,Olaya,Saj Street,Jahez,222,124,38,21,19,7
+2026-07-05,Olaya,Saj Street,Ninja,112,61,19,11,10,4
+2026-07-05,Olaya,Saj Street,The Chefz,79,43,14,8,7,3
+2026-07-05,Malqa,Crust & Co.,HungerStation,152,84,28,16,15,4
+2026-07-05,Malqa,Crust & Co.,Keeta,158,85,27,16,15,1
+2026-07-05,Malqa,Crust & Co.,Jahez,138,77,24,14,13,2
+2026-07-05,Malqa,Crust & Co.,Ninja,35,19,6,4,4,0
+2026-07-05,Malqa,Crust & Co.,The Chefz,61,34,11,6,6,2
+2026-07-05,Malqa,Smash House,HungerStation,80,45,14,8,8,2
+2026-07-05,Malqa,Smash House,Keeta,63,35,11,6,6,2
+2026-07-05,Malqa,Smash House,Jahez,101,56,18,10,9,2
+2026-07-05,Malqa,Smash House,Ninja,23,13,4,2,2,0
+2026-07-05,Malqa,Smash House,The Chefz,39,23,7,4,4,2
+2026-07-05,Narjis,Crust & Co.,HungerStation,218,115,36,20,18,4
+2026-07-05,Narjis,Crust & Co.,Keeta,50,28,9,5,5,0
+2026-07-05,Narjis,Crust & Co.,Jahez,113,64,20,11,11,2
+2026-07-05,Narjis,Crust & Co.,Ninja,39,22,7,4,4,0
+2026-07-05,Narjis,Crust & Co.,The Chefz,29,16,5,3,3,1
+2026-07-05,Narjis,Saj Street,HungerStation,144,83,25,16,14,1
+2026-07-05,Narjis,Saj Street,Jahez,168,96,30,18,17,5
+2026-07-05,Narjis,Saj Street,Ninja,15,9,3,2,2,1
+2026-07-05,Narjis,Saj Street,The Chefz,63,35,10,6,6,4
+2026-07-05,Rawdah,Smash House,HungerStation,69,38,11,7,7,3
+2026-07-05,Rawdah,Smash House,Keeta,49,27,8,5,5,1
+2026-07-05,Rawdah,Smash House,Jahez,107,65,19,11,11,2

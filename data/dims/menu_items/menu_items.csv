@@ -1,0 +1,26 @@
+item_id,brand,item_name,item_type,store_price,app_price,food_cost
+CC-M01,Crust & Co.,Margherita (M),main,29,33.0,8.5
+CC-M02,Crust & Co.,Pepperoni (M),main,34,39.0,10.0
+CC-M03,Crust & Co.,Chicken Ranch (L),main,49,56.0,14.5
+CC-M04,Crust & Co.,Meat Lovers (L),main,55,63.0,17.0
+CC-M05,Crust & Co.,Family Box,main,95,109.0,30.0
+CC-S01,Crust & Co.,Garlic Bread,side,12,14.0,2.5
+CC-D01,Crust & Co.,Chocolate Lava,dessert,14,16.0,4.0
+SH-M01,Smash House,Classic Smash,main,26,30.0,8.0
+SH-M02,Smash House,Double Smash,main,34,39.0,11.5
+SH-M03,Smash House,Chicken Crunch,main,27,31.0,8.0
+SH-M04,Smash House,Smash Combo,main,39,45.0,12.5
+SH-S01,Smash House,Loaded Fries,side,15,17.0,3.5
+SS-M01,Saj Street,Chicken Shawarma,main,14,16.0,4.2
+SS-M02,Saj Street,Meat Shawarma,main,17,20.0,5.8
+SS-M03,Saj Street,Shawarma Platter,main,32,37.0,10.5
+SS-M04,Saj Street,Cheese Saj,main,11,13.0,3.0
+SS-S01,Saj Street,Hummus,side,10,12.0,2.0
+ML-M01,Mezza Lane,Mixed Grill,main,58,67.0,19.0
+ML-M02,Mezza Lane,Shish Tawook,main,36,41.0,11.0
+ML-M03,Mezza Lane,Mezza Box,main,44,51.0,13.0
+ML-S01,Mezza Lane,Fattoush,side,16,18.0,3.5
+SH-X01,Shared,Soft Drink,drink,5,6.0,1.2
+SH-X02,Shared,Fresh Juice,drink,12,14.0,3.5
+SH-X03,Shared,Water,drink,2,2.0,0.4
+SH-X04,Shared,Coleslaw,side,7,8.0,1.5

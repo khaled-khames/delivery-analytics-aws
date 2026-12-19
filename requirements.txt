@@ -1,0 +1,5 @@
+numpy>=1.26
+pandas>=2.1
+pyarrow>=14
+pyyaml>=6
+duckdb>=1.0   # local testing of the SQL (optional)

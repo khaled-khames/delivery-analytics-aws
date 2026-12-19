@@ -1,0 +1,8 @@
+branch,city,region,brands,declared_open,declared_close,serves_events
+Olaya,Riyadh,Central,"Crust & Co., Smash House, Saj Street",11:00,02:00,True
+Malqa,Riyadh,Central,"Crust & Co., Smash House",11:00,01:00,False
+Narjis,Riyadh,Central,"Crust & Co., Saj Street",11:00,01:00,False
+Rawdah,Riyadh,Central,"Smash House, Saj Street",11:00,01:00,False
+Aziziyah,Riyadh,Central,"Crust & Co., Smash House, Saj Street",11:00,02:00,True
+Khobar,Khobar,Eastern,"Crust & Co., Smash House",11:00,01:00,False
+Sulaimaniyah,Riyadh,Central,Mezza Lane,11:00,01:00,False

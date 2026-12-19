@@ -1,0 +1,6 @@
+platform,subscription_program,subscriber_restaurant_fee,settlement_cycle_days,settlement_lag_days,appeal_recovery,accepts_cloud_brands
+HungerStation,Plus,3.0,7,4,net_of_commission,True
+Keeta,,0.0,7,3,full,False
+Jahez,Jahez Plus,2.0,14,5,net_of_commission,True
+Ninja,,0.0,30,10,full,True
+The Chefz,,0.0,30,12,net_of_commission,True
