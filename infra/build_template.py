@@ -129,7 +129,7 @@ def build() -> dict:
                 "Description": "Runs the KPI SQL on Athena and publishes JSON datasets for the dashboard",
                 "CodeUri": "../lambda/kpi_builder/",
                 "Handler": "app.handler",
-                "Runtime": "python3.12",
+                "Runtime": "python3.13",
                 "Timeout": 300,
                 "MemorySize": 256,
                 "Environment": {"Variables": {
