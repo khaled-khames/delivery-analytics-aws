@@ -24,7 +24,7 @@ flowchart LR
   S3 --> GL[Glue Data Catalog<br/>partition projection]
   GL --> AT[Athena workgroup<br/>1 GB scan cap]
   EB[EventBridge<br/>daily 06:00 Riyadh] --> L[Lambda KPI builder]
-  L -->|12 SQL models in parallel| AT
+  L -->|13 SQL models in parallel| AT
   L -->|JSON datasets| SB[(S3 site bucket<br/>private)]
   SB -->|Origin Access Control| CF[CloudFront]
   CF --> U[Dashboard]
