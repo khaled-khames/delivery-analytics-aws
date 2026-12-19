@@ -3,120 +3,50 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Delivery Apps Analytics on AWS</title>
-<meta name="description" content="Serverless analytics for a multi-brand restaurant group on Saudi food-delivery apps — S3, Glue, Athena, Lambda, CloudFront.">
-<link rel="stylesheet" href="style.css">
+<title>SAR 71k slipped through: delivery-app analytics for a restaurant group</title>
+<meta name="description" content="Six months of delivery-app data for a fictional Saudi restaurant group: what leaked, what it cost, and what to do. Computed daily on AWS.">
+<meta name="theme-color" content="#f7f5f0">
+<link rel="preload" href="fonts/ibm-plex-sans-arabic-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="report.css">
 </head>
 <body>
-<header class="top">
-  <div class="wrap top-in">
-    <div>
-      <p class="eyebrow" data-i="eyebrow"></p>
-      <h1 data-i="title"></h1>
-      <p class="lede" data-i="lede"></p>
-    </div>
-    <div class="top-actions">
-      <button id="langBtn" class="btn" type="button">العربية</button>
-      <a class="btn" id="ghLink" href="https://github.com/khaled-khames/delivery-analytics-aws" target="_blank" rel="noopener">GitHub</a>
-    </div>
-  </div>
-  <div class="wrap">
-    <ol class="pipeline" aria-label="Architecture">
-      <li><b>Amazon S3</b><span data-i="p_s3"></span></li>
-      <li><b>AWS Glue</b><span data-i="p_glue"></span></li>
-      <li><b>Amazon Athena</b><span data-i="p_athena"></span></li>
-      <li><b>AWS Lambda</b><span data-i="p_lambda"></span></li>
-      <li><b>CloudFront</b><span data-i="p_cf"></span></li>
-    </ol>
-    <p class="fresh" id="fresh"></p>
-  </div>
-</header>
+<header class="bar" id="bar"></header>
 
-<main class="wrap">
-  <section class="kpis-head">
-    <h2 data-i="s_kpi"></h2>
-    <label class="sel"><span data-i="month"></span> <select id="monthSel"></select></label>
-  </section>
-  <div class="kpis" id="kpis"></div>
-
-  <section class="panel" id="sec-sales">
-    <h2 data-i="s_sales"></h2>
-    <p class="note" data-i="n_sales"></p>
-    <div class="grid2">
-      <figure><figcaption data-i="c_daily"></figcaption><div class="chart tall"><canvas id="chDaily"></canvas></div></figure>
-      <figure><figcaption data-i="c_platform_month"></figcaption><div class="chart tall"><canvas id="chPlatMonth"></canvas></div></figure>
+<main>
+  <section class="hero wrap">
+    <h1 id="heroTitle"></h1>
+    <p class="hero-sub measure" id="heroSub"></p>
+    <div class="hero-grid">
+      <figure class="hero-fig">
+        <figcaption class="label" id="capTopline"></figcaption>
+        <div class="chart short"><canvas id="chTopline" role="img"></canvas></div>
+      </figure>
+      <figure class="hero-fig">
+        <figcaption class="label" id="capLeak"></figcaption>
+        <ol class="leaks" id="leaks"></ol>
+      </figure>
     </div>
-    <ul class="events" id="events"></ul>
   </section>
 
-  <section class="panel" id="sec-cost">
-    <h2 data-i="s_cost"></h2>
-    <p class="note" data-i="n_cost"></p>
-    <div class="grid2">
-      <figure><figcaption id="capCost"></figcaption><div class="chart tall"><canvas id="chCost"></canvas></div></figure>
-      <figure><figcaption data-i="c_cost_trend"></figcaption><div class="chart tall"><canvas id="chCostTrend"></canvas></div></figure>
-    </div>
-    <div class="finding" id="fKeeta"></div>
-  </section>
+  <div id="findings"></div>
 
-  <section class="panel" id="sec-sim">
-    <h2 data-i="s_sim"></h2>
-    <p class="note" data-i="n_sim"></p>
-    <div class="sim">
-      <div class="sim-in">
-        <label><span data-i="sim_month"></span><select id="simMonth"></select></label>
-        <label><span data-i="sim_price"></span> <output id="simPriceOut"></output>
-          <input type="range" id="simPrice" min="0" max="150" step="5" value="100"></label>
-        <label><span data-i="sim_comm"></span> <output id="simCommOut"></output>
-          <input type="range" id="simComm" min="0" max="30" step="0.5" value="15"></label>
-        <p class="hint" data-i="sim_hint"></p>
+  <section class="section">
+    <div class="wrap close">
+      <h2 data-t="closeTitle"></h2>
+      <div class="close-grid">
+        <p class="measure" data-t="close1"></p>
+        <p class="measure" data-t="close2"></p>
       </div>
-      <div class="sim-out" id="simOut"></div>
+      <p class="links"><a class="chip" href="explore.html" data-t="toExplore"></a> <a class="chip" href="built.html" data-t="toBuilt"></a></p>
     </div>
-  </section>
-
-  <section class="panel" id="sec-comp">
-    <h2 data-i="s_comp"></h2>
-    <p class="note" data-i="n_comp"></p>
-    <div class="grid2">
-      <figure><figcaption data-i="c_comp_party"></figcaption><div class="chart tall"><canvas id="chComp"></canvas></div></figure>
-      <figure><figcaption data-i="c_branch_comp"></figcaption><div class="chart tall"><canvas id="chBranchComp"></canvas></div></figure>
-    </div>
-    <div class="finding" id="fRawdah"></div>
-  </section>
-
-  <section class="panel" id="sec-cust">
-    <h2 data-i="s_cust"></h2>
-    <p class="note" data-i="n_cust"></p>
-    <div class="grid2">
-      <figure><figcaption data-i="c_funnel"></figcaption><div class="chart tall"><canvas id="chFunnel"></canvas></div></figure>
-      <figure><figcaption data-i="c_newcust"></figcaption><div class="chart tall"><canvas id="chNew"></canvas></div></figure>
-    </div>
-  </section>
-
-  <section class="panel" id="sec-ops">
-    <h2 data-i="s_ops"></h2>
-    <p class="note" data-i="n_ops"></p>
-    <div class="grid2">
-      <figure><figcaption data-i="c_avail"></figcaption><div class="tablebox" id="tAvail"></div></figure>
-      <figure><figcaption data-i="c_pos"></figcaption><div class="chart"><canvas id="chPos"></canvas></div></figure>
-    </div>
-    <div class="grid2">
-      <figure><figcaption data-i="c_settle"></figcaption><div class="tablebox" id="tSettle"></div></figure>
-      <figure><figcaption id="capStaff"></figcaption><div class="chart"><canvas id="chStaff"></canvas></div></figure>
-    </div>
-  </section>
-
-  <section class="panel about">
-    <h2 data-i="s_about"></h2>
-    <p data-i="about1"></p>
-    <p data-i="about2"></p>
   </section>
 </main>
 
-<footer class="wrap foot"><span data-i="foot"></span></footer>
+<footer class="foot" id="foot"></footer>
 
 <script src="vendor/chart.umd.min.js"></script>
-<script src="app.js"></script>
+<script src="common.js"></script>
+<script src="report.js"></script>
 </body>
 </html>

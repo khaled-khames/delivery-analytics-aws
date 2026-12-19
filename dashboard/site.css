@@ -1,0 +1,76 @@
+/* Shared styles for the three pages: report (index), explore, built. */
+@font-face{font-family:"Plex Arabic";font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E,U+2010-2011,U+204F,U+2E41}
+@font-face{font-family:"Plex Arabic";font-weight:500;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E,U+2010-2011,U+204F,U+2E41}
+@font-face{font-family:"Plex Arabic";font-weight:600;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E,U+2010-2011,U+204F,U+2E41}
+@font-face{font-family:"Plex Arabic";font-weight:700;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E,U+2010-2011,U+204F,U+2E41}
+@font-face{font-family:"Plex Arabic";font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2199,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Plex Arabic";font-weight:500;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2199,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Plex Arabic";font-weight:600;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2199,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Plex Arabic";font-weight:700;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2199,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{
+  color-scheme:light;
+  --paper:#f7f5f0; --surface:#ffffff; --ink:#15201e; --ink-2:#4b5552; --ink-3:#6f7875;
+  --line:#e2ded5; --line-2:#ece9e2;
+  --accent:#0f6b5f; --accent-ink:#0b4f46; --accent-tint:#e4f0ed;
+  --loss:#b42318; --loss-tint:#fbeae8; --gain:#1d6b3a; --gain-tint:#e6f2ea;
+  --muted-series:#c9cfcc;
+  --r:12px;
+  --font:"Plex Arabic","Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.6;
+  font-variant-numeric:tabular-nums}
+::selection{background:#bfe0d9;color:var(--ink)}
+a{color:var(--accent-ink);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.measure{max-width:68ch}
+h1,h2,h3{line-height:1.2;margin:0;font-weight:700;text-wrap:balance;letter-spacing:-.01em}
+[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3{letter-spacing:0;line-height:1.35}
+p{margin:0 0 .8em}
+
+/* ---------- top bar ---------- */
+.bar{position:sticky;top:0;z-index:10;background:var(--paper);
+  border-bottom:1px solid var(--line)}
+.bar-in{display:flex;align-items:center;gap:20px;height:60px}
+.mark{font-weight:700;font-size:15px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.mark span{color:var(--accent)}
+.nav{display:flex;gap:4px;margin-inline-start:auto}
+.nav a{font-size:14px;color:var(--ink-2);text-decoration:none;padding:7px 12px;border-radius:8px;white-space:nowrap}
+.nav a:hover{background:var(--line-2);color:var(--ink)}
+.nav a[aria-current=page]{color:var(--ink);font-weight:600;background:var(--line-2)}
+.tools{display:flex;gap:6px}
+.chip{appearance:none;font:inherit;font-size:13px;font-weight:500;color:var(--ink);background:var(--surface);
+  border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer;text-decoration:none;white-space:nowrap;min-height:34px;display:inline-flex;align-items:center}
+.chip:hover{border-color:#c9c3b6}
+
+/* ---------- shared blocks ---------- */
+.section{padding:64px 0;border-top:1px solid var(--line)}
+.label{font-size:13px;font-weight:600;color:var(--ink-3);margin:0 0 10px}
+.money{font-weight:700;color:var(--loss);white-space:nowrap}
+.money.gain{color:var(--gain)}
+.muted{color:var(--ink-3)}
+.small{font-size:14px}
+.chart{position:relative;height:280px}
+.chart.short{height:220px}
+.tablebox{overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:8px 12px;text-align:start;border-bottom:1px solid var(--line-2);white-space:nowrap}
+th{background:#faf8f4;font-weight:600;color:var(--ink-2);position:sticky;top:0}
+td.n,th.n{text-align:end}
+tr:last-child td{border-bottom:0}
+.foot{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--ink-3);font-size:13.5px}
+.foot .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+@media (max-width:820px){
+  .bar-in{height:auto;flex-wrap:wrap;padding:10px 0;gap:8px 12px}
+  .nav{order:3;width:100%;margin:0;overflow-x:auto}
+  .tools{margin-inline-start:auto}
+  .section{padding:44px 0}
+  .wrap{padding:0 18px}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}

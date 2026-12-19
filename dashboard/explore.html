@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f5f0">
+<title>Explore the data: delivery-app analytics</title>
+<meta name="description" content="Serverless analytics for a multi-brand restaurant group on Saudi food-delivery apps — S3, Glue, Athena, Lambda, CloudFront.">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="explore.css">
+</head>
+<body>
+<header class="bar" id="bar"></header>
+<section class="wrap x-intro">
+  <h1 data-i="title"></h1>
+  <p class="lede measure" data-i="lede"></p>
+</section>
+
+<main class="wrap">
+  <section class="kpis-head">
+    <h2 data-i="s_kpi"></h2>
+    <label class="sel"><span data-i="month"></span> <select id="monthSel"></select></label>
+  </section>
+  <div class="kpis" id="kpis"></div>
+
+  <section class="panel" id="sec-sales">
+    <h2 data-i="s_sales"></h2>
+    <p class="note" data-i="n_sales"></p>
+    <div class="grid2">
+      <figure><figcaption data-i="c_daily"></figcaption><div class="chart tall"><canvas id="chDaily"></canvas></div></figure>
+      <figure><figcaption data-i="c_platform_month"></figcaption><div class="chart tall"><canvas id="chPlatMonth"></canvas></div></figure>
+    </div>
+    <ul class="events" id="events"></ul>
+  </section>
+
+  <section class="panel" id="sec-cost">
+    <h2 data-i="s_cost"></h2>
+    <p class="note" data-i="n_cost"></p>
+    <div class="grid2">
+      <figure><figcaption id="capCost"></figcaption><div class="chart tall"><canvas id="chCost"></canvas></div></figure>
+      <figure><figcaption data-i="c_cost_trend"></figcaption><div class="chart tall"><canvas id="chCostTrend"></canvas></div></figure>
+    </div>
+    <div class="finding" id="fKeeta"></div>
+  </section>
+
+
+  <section class="panel" id="sec-comp">
+    <h2 data-i="s_comp"></h2>
+    <p class="note" data-i="n_comp"></p>
+    <div class="grid2">
+      <figure><figcaption data-i="c_comp_party"></figcaption><div class="chart tall"><canvas id="chComp"></canvas></div></figure>
+      <figure><figcaption data-i="c_branch_comp"></figcaption><div class="chart tall"><canvas id="chBranchComp"></canvas></div></figure>
+    </div>
+    <div class="finding" id="fRawdah"></div>
+  </section>
+
+  <section class="panel" id="sec-cust">
+    <h2 data-i="s_cust"></h2>
+    <p class="note" data-i="n_cust"></p>
+    <div class="grid2">
+      <figure><figcaption data-i="c_funnel"></figcaption><div class="chart tall"><canvas id="chFunnel"></canvas></div></figure>
+      <figure><figcaption data-i="c_newcust"></figcaption><div class="chart tall"><canvas id="chNew"></canvas></div></figure>
+    </div>
+  </section>
+
+  <section class="panel" id="sec-ops">
+    <h2 data-i="s_ops"></h2>
+    <p class="note" data-i="n_ops"></p>
+    <div class="grid2">
+      <figure><figcaption data-i="c_avail"></figcaption><div class="tablebox" id="tAvail"></div></figure>
+      <figure><figcaption data-i="c_pos"></figcaption><div class="chart"><canvas id="chPos"></canvas></div></figure>
+    </div>
+    <div class="grid2">
+      <figure><figcaption data-i="c_settle"></figcaption><div class="tablebox" id="tSettle"></div></figure>
+      <figure><figcaption id="capStaff"></figcaption><div class="chart"><canvas id="chStaff"></canvas></div></figure>
+    </div>
+  </section>
+
+
+</main>
+
+<footer class="foot" id="foot"></footer>
+
+<script src="vendor/chart.umd.min.js"></script>
+<script src="common.js"></script>
+<script src="explore.js"></script>
+</body>
+</html>

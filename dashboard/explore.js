@@ -9,14 +9,15 @@ const FILES = ['manifest', 'monthly_overview', 'platform_costs', 'compensations'
   'daily_trend', 'branch_quality_weekly', 'staff_deductions'];
 
 const PLATFORMS = ['HungerStation', 'Keeta', 'Jahez', 'Ninja', 'The Chefz'];
-const PCOLOR = { HungerStation: '#d9822b', Keeta: '#1f8a7c', Jahez: '#c2414b', Ninja: '#5b5bd6', 'The Chefz': '#7d8b98' };
+// categorical slots 1-5 of the validated palette (fixed order, colour follows the app)
+const PCOLOR = { HungerStation: '#257de0', Keeta: '#f47230', Jahez: '#00b894', Ninja: '#f2a600', 'The Chefz': '#ee7fac' };
 const BRANCH_COLORS = ['#1f6f66', '#d9822b', '#c2414b', '#5b5bd6', '#8a6d3b', '#2f7d4a', '#7d8b98'];
 
 const T = {
   en: {
     eyebrow: 'Portfolio project · synthetic data, real problems',
-    title: 'Delivery Apps Analytics on AWS',
-    lede: 'A serverless analytics platform for a fictional multi-brand restaurant group selling through Saudi delivery apps. Every number below is computed in Amazon Athena from a Parquet data lake and refreshed daily by AWS Lambda.',
+    title: 'Explore the data', docTitle: 'Explore the data: delivery-app analytics',
+    lede: 'Every chart behind the findings, for anyone who wants to check the numbers or dig further. Pick a month to update the overview and the cost breakdown. Months are compared on daily averages, and every cost is a share of net sales after discounts.',
     p_s3: 'Parquet data lake, partitioned by month', p_glue: 'Catalog + partition projection',
     p_athena: '12 SQL models, pay-per-scan', p_lambda: 'Daily KPI builder (EventBridge)', p_cf: 'Static dashboard, private bucket',
     fresh: (m) => `Last refresh ${m.time} · ${m.q} Athena queries · ${m.mb} MB scanned · ${m.sec}s`,
@@ -56,8 +57,8 @@ const T = {
   },
   ar: {
     eyebrow: 'مشروع للعرض · بيانات مُولَّدة ومشكلات حقيقية',
-    title: 'تحليلات تطبيقات التوصيل على AWS',
-    lede: 'منصة تحليلات بلا خوادم لمجموعة مطاعم متعددة العلامات (افتراضية) تبيع عبر تطبيقات التوصيل في السعودية. كل رقم في هذه الصفحة يُحسب في Amazon Athena من بحيرة بيانات بصيغة Parquet ويُحدَّث يوميًا عبر AWS Lambda.',
+    title: 'استكشف البيانات', docTitle: 'استكشف البيانات: تحليلات تطبيقات التوصيل',
+    lede: 'جميع الرسوم التي بُنيت عليها النتائج، لمن يريد التحقق من الأرقام أو التعمق فيها. اختر شهرًا لتحديث النظرة العامة وتفصيل التكاليف. تُقارَن الأشهر بالمتوسط اليومي، وكل تكلفة محسوبة نسبةً من صافي المبيعات بعد الخصم.',
     p_s3: 'بحيرة بيانات Parquet مقسّمة بالشهر', p_glue: 'فهرس الجداول وإسقاط الأقسام',
     p_athena: '12 نموذج SQL، الدفع حسب المسح', p_lambda: 'بناء المؤشرات يوميًا (EventBridge)', p_cf: 'لوحة ثابتة من حاوية خاصة',
     fresh: (m) => `آخر تحديث ${m.time} · ${m.q} استعلامًا في Athena · ${m.mb} ميجابايت ممسوحة · ${m.sec} ث`,
@@ -105,8 +106,7 @@ const MONTHS = {
   ar: ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
 };
 
-let LANG = 'en';
-try { if (localStorage.getItem('daLang') === 'ar') LANG = 'ar'; } catch (e) { /* storage unavailable */ }
+let LANG = SITE.lang;
 const D = {};
 const charts = {};
 
@@ -143,19 +143,10 @@ function chart(id, cfg) {
 }
 
 function applyText() {
-  document.documentElement.lang = LANG;
-  document.documentElement.dir = LANG === 'ar' ? 'rtl' : 'ltr';
-  document.title = t('title');
+  SITE.header('explore');
+  document.title = t('docTitle');
   document.querySelectorAll('[data-i]').forEach((n) => { const v = t(n.dataset.i); if (typeof v === 'string') n.textContent = v; });
-  el('langBtn').textContent = t('lang');
-  const m = D.manifest;
-  if (m) {
-    const when = new Date(m.generated_at);
-    el('fresh').textContent = t('fresh')({
-      time: when.toLocaleString(LANG === 'ar' ? 'ar-SA-u-nu-latn' : 'en-GB', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Riyadh' }),
-      q: Object.keys(m.queries || {}).length, mb: fmt(m.total_scanned_mb, 1), sec: fmt(m.duration_sec, 1)
-    });
-  }
+  SITE.freshness(D.manifest);
   el('events').innerHTML = t('ev').map((e) => `<li>${esc(e)}</li>`).join('');
 }
 
@@ -221,8 +212,8 @@ function renderCosts() {
   const m = el('monthSel').value;
   el('capCost').textContent = t('capCost')(mLabel(m));
   const rows = PLATFORMS.map((p) => D.platform_costs.find((r) => r.month === m && r.platform === p)).filter(Boolean);
-  const parts = [['commission', 'commission_pct', '#1f6f66'], ['delivery', 'delivery_pct', '#d9822b'], ['subscriber', 'subscriber_fee_pct', '#5b5bd6'],
-    ['discount', 'restaurant_discount_pct', '#c2414b'], ['comp', 'net_compensation_pct', '#7d8b98']];
+  const parts = [['commission', 'commission_pct', '#257de0'], ['delivery', 'delivery_pct', '#f47230'], ['subscriber', 'subscriber_fee_pct', '#00b894'],
+    ['discount', 'restaurant_discount_pct', '#f2a600'], ['comp', 'net_compensation_pct', '#ee7fac']];
   chart('chCost', {
     type: 'bar',
     data: { labels: rows.map((r) => nm(r.platform)), datasets: parts.map(([k, f, c]) => ({ label: t(k), backgroundColor: c, data: rows.map((r) => r[f]) })) },
@@ -240,33 +231,11 @@ function renderCosts() {
   el('fKeeta').innerHTML = k('2026-11') != null && k('2026-12') != null ? t('fKeeta')(fmt(k('2026-11'), 1), fmt(k('2026-12'), 1)) : '';
 }
 
-/* ---------- Simulator ---------- */
-function renderSim() {
-  const sel = el('simMonth'), ms = uniq(D.delivery_tiers.map((r) => r.month)).sort();
-  if (!sel.options.length) { ms.forEach((m) => sel.add(new Option(m, m))); sel.value = ms[ms.length - 1] || ''; }
-  [...sel.options].forEach((o) => { o.text = mLabel(o.value); });
-  const rows = D.delivery_tiers.filter((r) => r.month === sel.value);
-  const pushed = sum(rows, (r) => r.pushed_up_by_drink), extra = sum(rows, (r) => r.extra_delivery_cost);
-  const rev0 = sum(rows, (r) => r.pushed_drink_revenue), dcost = sum(rows, (r) => r.pushed_drink_cost);
-  const price = +el('simPrice').value / 100, comm = +el('simComm').value / 100;
-  el('simPriceOut').textContent = el('simPrice').value + '%';
-  el('simCommOut').textContent = fmt(+el('simComm').value, 1) + '%';
-  const rev = rev0 * price, commAmt = rev * comm, margin = rev - dcost - commAmt - extra;
-  const per = pushed ? margin / pushed : 0;
-  const be = rev0 && (1 - comm) > 0 ? Math.round(100 * (dcost + extra) / (rev0 * (1 - comm))) : null;
-  const card = (l, v, sub) => `<div class="c"><div class="l">${l}</div><div class="v">${v}</div>${sub ? `<div class="l">${sub}</div>` : ''}</div>`;
-  el('simOut').innerHTML =
-    card(t('pushed'), fmt(pushed)) + card(t('extra'), fmt(extra)) + card(t('rev'), fmt(rev)) +
-    card(t('cost'), fmt(dcost)) + card(t('commAmt'), fmt(commAmt)) +
-    card(t('margin'), `<span class="${margin >= 0 ? 'up' : 'down'}">${fmt(margin)}</span>`, `${fmt(per, 2)} ${t('perOrder')}`) +
-    `<div class="verdict ${margin >= 0 ? 'ok' : 'bad'}">${margin >= 0 ? t('okV')(fmt(per, 2)) : t('badV')(fmt(-per, 2))} ${be != null ? t('breakeven')(be) : ''}</div>`;
-}
-
 /* ---------- Compensations ---------- */
 function renderComp() {
   const lastM = months().slice(-1)[0];
   const periods = uniq(D.compensations.map((r) => r.compensation_period)).filter((p) => p <= lastM).sort();
-  const parties = [['Branch', '#c2414b'], ['Platform', '#d9822b'], ['Rider', '#5b5bd6']];
+  const parties = [['Branch', '#257de0'], ['Platform', '#f47230'], ['Rider', '#00b894']];
   chart('chComp', {
     type: 'bar',
     data: { labels: periods.map(mLabel), datasets: [
@@ -355,21 +324,14 @@ function renderOps() {
 
 function renderAll() {
   applyText();
-  renderKpis(); renderSales(); renderCosts(); renderSim(); renderComp(); renderCust(); renderOps();
+  renderKpis(); renderSales(); renderCosts(); renderComp(); renderCust(); renderOps();
 }
 
 async function main() {
-  Chart.defaults.font.family = getComputedStyle(document.documentElement).fontFamily;
-  Chart.defaults.color = '#5d6570';
-  Chart.defaults.borderColor = '#ecebe6';
+  SITE.chartDefaults();
   await load();
-  el('langBtn').addEventListener('click', () => {
-    LANG = LANG === 'en' ? 'ar' : 'en';
-    try { localStorage.setItem('daLang', LANG); } catch (e) { /* ignore */ }
-    renderAll();
-  });
   el('monthSel').addEventListener('change', () => { renderKpis(); renderCosts(); });
-  ['simMonth', 'simPrice', 'simComm'].forEach((id) => el(id).addEventListener('input', renderSim));
-  renderAll();
+  SITE.onLang((l) => { LANG = l; renderAll(); });
+  SITE.apply();
 }
 main();

@@ -3,7 +3,11 @@
 Serverless analytics for a (fictional) multi-brand restaurant group selling through the main Saudi
 food-delivery apps: HungerStation, Keeta, Jahez, Ninja and The Chefz.
 
-**Live dashboard:** https://d2vwwty13mfswy.cloudfront.net/ (English / العربية)
+**Live site:** https://d2vwwty13mfswy.cloudfront.net/ (English / العربية)
+
+- **[The findings](https://d2vwwty13mfswy.cloudfront.net/)**: for restaurant operators. What leaked, what it cost, and what to do.
+- **[Explore the data](https://d2vwwty13mfswy.cloudfront.net/explore.html)**: every chart behind the findings.
+- **[How it’s built](https://d2vwwty13mfswy.cloudfront.net/built.html)**: architecture, decisions, cost and scaling plan.
 
 The data is synthetic, about 122k orders from Jul to Dec 2026. The problems in it are real ones from running
 delivery-app sales and operations. Commission is not the real cost of an app. A cheap drink can push an order
@@ -31,7 +35,7 @@ flowchart LR
 | Storage | S3, Parquet partitioned by `year/month` | Cheap and columnar. Athena reads only the columns and months it needs. |
 | Catalog | Glue tables with **partition projection** | No crawlers or `MSCK REPAIR`; new months are queryable as soon as they land. |
 | Query | Athena workgroup with a 1 GB per-query cutoff | Pay per scan. The full refresh scans about **7 MB**. |
-| Compute | Lambda (Python) on an EventBridge schedule | Runs all SQL in parallel and publishes small JSON files. |
+| Compute | Lambda (Python) on an EventBridge schedule | Runs all 13 SQL models in parallel and publishes small JSON files. |
 | Delivery | S3 (private) + CloudFront with OAC | The bucket is never public. KPI JSON is not cached; static files are. |
 | IaC | One AWS SAM template | `infra/build_template.py` builds it from the real Parquet schemas, so Glue never drifts from the data. |
 
@@ -51,6 +55,7 @@ Rough cost at this size: a few cents a month. Most of it is S3 storage.
 | Store availability | `08_availability` | Malqa starts closing early in November: offline time goes from about 7 to about 67 minutes a day. |
 | POS reconciliation | `06_pos_reconciliation` | An integration outage leaves orders missing in the POS, and a price change made on HungerStation never reached the POS. |
 | Settlements | `07_settlements` | Jahez pays 12 days late, and The Chefz has an unexplained deduction of 2,349.63 SAR. |
+| The money behind each finding | `13_findings` | Lost sales, extra compensations, unappealed cases and short payments, about SAR 71k in six months. |
 
 See [docs/data-dictionary.md](docs/data-dictionary.md) for every table and column. The scenario checks are in
 [docs/validation_output.txt](docs/validation_output.txt).
@@ -84,10 +89,10 @@ python -m http.server -d dashboard 8000    # http://localhost:8000
 
 ```
 data-generator/   business model (config.py), generator, scenario validation
-analytics/sql/    12 SQL models (run unchanged on Athena and DuckDB)
+analytics/sql/    13 SQL models (run unchanged on Athena and DuckDB)
 lambda/           KPI builder (Athena -> JSON)
 infra/            SAM template + the script that generates it
-dashboard/        static bilingual dashboard (Chart.js, no build step)
+dashboard/        three static bilingual pages: findings, explore, how it's built (no build step)
 scripts/          one-command deploy
 ```
 

@@ -1,35 +1,13 @@
-:root{
-  --bg:#f6f5f1; --card:#fff; --ink:#1c1f24; --muted:#5d6570; --line:#e3e1da;
-  --accent:#1f6f66; --accent-soft:#e3f0ee; --bad:#b4363f; --good:#2f7d4a;
-  --r:14px;
-  font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,"Noto Sans Arabic",Tahoma,sans-serif;
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.55}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-h1{font-size:clamp(26px,3.4vw,38px);line-height:1.15;margin:.2em 0 .35em;letter-spacing:-.01em}
-h2{font-size:20px;margin:0 0 .3em}
-.top{background:#13211f;color:#eef3f1;padding:34px 0 22px}
-.top-in{display:flex;gap:24px;justify-content:space-between;align-items:flex-start}
-.eyebrow{margin:0;text-transform:uppercase;letter-spacing:.12em;font-size:12px;color:#9cc7bf}
-[dir=rtl] .eyebrow{letter-spacing:0}
-.lede{max-width:760px;color:#c9d6d2;margin:0}
-.top-actions{display:flex;gap:8px;flex-shrink:0}
-.btn{appearance:none;border:1px solid #3d5852;background:transparent;color:#eef3f1;border-radius:999px;
-  padding:7px 14px;font:inherit;font-size:13px;cursor:pointer;text-decoration:none}
-.btn:hover{background:#21352f}
-.btn:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #6fc3b5;outline-offset:2px}
-.pipeline{list-style:none;padding:0;margin:22px 0 10px;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
-.pipeline li{background:#1c302c;border-radius:10px;padding:10px 12px;position:relative;font-size:13px}
-.pipeline li b{display:block;color:#fff;font-size:13.5px}
-.pipeline li span{color:#a9c2bc}
-.pipeline li:not(:last-child)::after{content:"→";position:absolute;inset-inline-end:-12px;top:50%;transform:translateY(-50%);color:#6fc3b5;z-index:1}
-[dir=rtl] .pipeline li:not(:last-child)::after{content:"←"}
-.fresh{font-size:12.5px;color:#9fb5af;margin:6px 0 0}
-main{padding:34px 20px 10px}
+/* Explore page (full dashboard). Tokens come from site.css. */
+.x-intro{padding:56px 24px 8px}
+.x-intro h1{font-size:clamp(28px,3.6vw,42px);margin-bottom:12px}
+.x-intro .lede{color:var(--ink-2);font-size:17px}
+main.wrap{padding:28px 24px 10px}
+:root{--card:var(--surface);--muted:var(--ink-3);--accent-soft:var(--accent-tint);--bad:var(--loss);--good:var(--gain)}
+.panel{box-shadow:none}
 .kpis-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
 .sel{font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:center}
-select{font:inherit;font-size:13px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+select{font:inherit;min-height:34px;font-size:13px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:22px}
 .kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
 .kpi .l{font-size:12.5px;color:var(--muted)}
@@ -45,8 +23,7 @@ figcaption{font-size:13px;font-weight:600;margin-bottom:8px}
 .chart.tall{height:290px}
 .events{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:14px 0 0}
 .events li{font-size:12.5px;background:var(--accent-soft);color:#174f49;border-radius:999px;padding:4px 11px}
-.finding{margin-top:14px;border-inline-start:3px solid var(--accent);background:#f3f8f7;padding:10px 14px;border-radius:0 8px 8px 0;font-size:14px}
-[dir=rtl] .finding{border-radius:8px 0 0 8px}
+.finding{margin-top:14px;background:var(--accent-tint);color:var(--accent-ink);padding:12px 14px;border-radius:10px;font-size:14px}
 .finding:empty{display:none}
 .sim{display:grid;grid-template-columns:320px 1fr;gap:22px;align-items:start}
 .sim-in{display:flex;flex-direction:column;gap:14px}
@@ -65,13 +42,8 @@ table{border-collapse:collapse;width:100%;font-size:12.5px;font-variant-numeric:
 th,td{padding:6px 8px;text-align:start;border-bottom:1px solid var(--line);white-space:nowrap}
 th{background:#faf9f6;position:sticky;top:0;font-weight:600;color:var(--muted)}
 td.n{text-align:end}
-.about p{max-width:900px;color:var(--muted)}
-.foot{color:var(--muted);font-size:12.5px;padding:8px 20px 30px}
 @media (max-width:900px){
   .kpis{grid-template-columns:repeat(2,1fr)}
   .grid2,.sim{grid-template-columns:1fr}
-  .pipeline{grid-template-columns:1fr 1fr}
-  .pipeline li::after{display:none}
-  .top-in{flex-direction:column}
   .sim-out{grid-template-columns:repeat(2,1fr)}
 }

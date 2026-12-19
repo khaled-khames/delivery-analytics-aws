@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How it’s built: serverless delivery-app analytics on AWS</title>
+<meta name="description" content="Architecture, design decisions, cost and scaling plan of a serverless analytics platform on S3, Glue, Athena, Lambda and CloudFront, deployed with one SAM command.">
+<meta name="theme-color" content="#f7f5f0">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="built.css">
+</head>
+<body>
+<header class="bar" id="bar"></header>
+
+<main>
+  <section class="wrap b-hero">
+    <h1 data-t="h1"></h1>
+    <p class="b-sub measure" data-t="sub"></p>
+    <dl class="stats" id="stats"></dl>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 data-t="archTitle"></h2>
+      <p class="measure muted" data-t="archLead"></p>
+      <figure class="arch" dir="ltr" aria-label="Architecture diagram">
+        <div class="lane">
+          <div class="node src"><b data-t="n_src" dir="auto"></b><span data-t="n_src_d"></span></div>
+          <div class="arrow" aria-hidden="true"></div>
+          <div class="node"><b>Amazon S3</b><span data-t="n_s3"></span></div>
+          <div class="arrow" aria-hidden="true"></div>
+          <div class="node"><b>AWS Glue Data Catalog</b><span data-t="n_glue"></span></div>
+          <div class="arrow" aria-hidden="true"></div>
+          <div class="node"><b>Amazon Athena</b><span data-t="n_athena"></span></div>
+        </div>
+        <div class="lane lane-2">
+          <div class="node"><b>Amazon EventBridge</b><span data-t="n_eb"></span></div>
+          <div class="arrow" aria-hidden="true"></div>
+          <div class="node hl"><b>AWS Lambda</b><span data-t="n_lambda"></span></div>
+          <div class="arrow" aria-hidden="true"></div>
+          <div class="node"><b>Amazon S3 <small data-t="private"></small></b><span data-t="n_site"></span></div>
+          <div class="arrow" aria-hidden="true"></div>
+          <div class="node"><b>Amazon CloudFront</b><span data-t="n_cf"></span></div>
+        </div>
+        <figcaption class="arch-cap" data-t="archCap"></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 data-t="decTitle"></h2>
+      <p class="measure muted" data-t="decLead"></p>
+      <div class="decisions" id="decisions"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap two">
+      <div>
+        <h2 data-t="costTitle"></h2>
+        <p class="measure muted" data-t="costLead"></p>
+        <div class="tablebox"><table id="costTable"></table></div>
+      </div>
+      <div>
+        <h2 data-t="qTitle"></h2>
+        <p class="measure muted" data-t="qLead"></p>
+        <ul class="checks" id="checks"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 data-t="scaleTitle"></h2>
+      <p class="measure muted" data-t="scaleLead"></p>
+      <ol class="scale" id="scale"></ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap two">
+      <div>
+        <h2 data-t="runTitle"></h2>
+        <p class="measure muted" data-t="runLead"></p>
+        <pre class="code" dir="ltr"><code>git clone https://github.com/khaled-khames/delivery-analytics-aws
+cd delivery-analytics-aws
+bash scripts/deploy.sh</code></pre>
+        <p class="small muted" data-t="runLocal"></p>
+        <pre class="code" dir="ltr"><code>pip install -r requirements.txt
+python data-generator/generate.py --out data
+python data-generator/validate.py
+python analytics/run_local.py</code></pre>
+      </div>
+      <div>
+        <h2 data-t="repoTitle"></h2>
+        <pre class="code tree" dir="ltr"><code>data-generator/  business model, generator, scenario checks
+analytics/sql/   13 SQL models (Athena + DuckDB)
+lambda/          KPI builder: Athena → JSON
+infra/           SAM template + its generator
+dashboard/       these three pages (no build step)
+scripts/         one-command deploy</code></pre>
+        <p><a class="chip" href="https://github.com/khaled-khames/delivery-analytics-aws" target="_blank" rel="noopener" data-t="repoLink"></a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot" id="foot"></footer>
+
+<script src="common.js"></script>
+<script src="built.js"></script>
+</body>
+</html>
