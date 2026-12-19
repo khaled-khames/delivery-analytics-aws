@@ -5,18 +5,22 @@ set -euo pipefail
 STACK=${STACK:-delivery-analytics}
 cd "$(dirname "$0")/.."
 
-echo "==> 1/6 Python dependencies"
-python3 -m pip install --user -q -r requirements.txt
+echo "==> 1/6 Python dependencies (isolated venv; CloudShell's home is only 1 GB)"
+VENV=${VENV:-/tmp/delivery-analytics-venv}
+[ -x "$VENV/bin/python" ] || python3 -m venv "$VENV"
+"$VENV/bin/python" -m pip install -q --upgrade pip
+grep -v duckdb requirements.txt | "$VENV/bin/python" -m pip install -q -r /dev/stdin
+PY="$VENV/bin/python"
 
 echo "==> 2/6 Generating synthetic data"
-python3 data-generator/generate.py --out data
+"$PY" data-generator/generate.py --out data
 
 echo "==> 3/6 Building the SAM template from the Parquet schemas"
-python3 infra/build_template.py
+"$PY" infra/build_template.py
 rm -rf lambda/kpi_builder/sql && cp -r analytics/sql lambda/kpi_builder/sql
 
 echo "==> 4/6 Deploying the stack ($STACK)"
-command -v sam >/dev/null || python3 -m pip install --user -q aws-sam-cli
+command -v sam >/dev/null || { "$PY" -m pip install -q aws-sam-cli; export PATH="$VENV/bin:$PATH"; }
 sam build -t infra/template.yaml --build-dir .aws-sam/build
 sam deploy --template-file .aws-sam/build/template.yaml --stack-name "$STACK" --resolve-s3 \
   --capabilities CAPABILITY_IAM --no-confirm-changeset --no-fail-on-empty-changeset
