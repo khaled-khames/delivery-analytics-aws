@@ -30,7 +30,7 @@ const T = {
     s_cost: 'What each app really costs', n_cost: 'Commission is only part of the bill. Delivery contribution, subscriber (free-delivery) fees, restaurant-funded discounts and compensations are added, all as a percentage of net sales after discount.',
     capCost: (m) => `Cost breakdown by app, ${m} (% of net sales)`, c_cost_trend: 'Total cost % by month',
     commission: 'Commission', delivery: 'Delivery', subscriber: 'Subscriber fee', discount: 'Restaurant-funded discount', comp: 'Compensations', total: 'Total',
-    fKeeta: (a, b) => `<b>Finding:</b> Keeta's renewal on 1 Nov cut commission from 17% to 15%, but added +1 SAR to every delivery tier (+3 SAR in the Eastern region). Total cost moved from ${a}% (Oct) to ${b}% (Nov): the headline cut is mostly given back through delivery fees.`,
+    fKeeta: (a, b) => `<b>Finding:</b> Keeta's renewal on 1 Nov cut commission from 17% to 15%, but added +1 SAR to every delivery tier (+3 SAR in the Eastern region). Commission plus delivery went from ${a}% of net sales (Oct) to ${b}% (Nov): the extra delivery fees cancel the commission cut.`,
     s_sim: 'Simulator: is the drink add-on worth it?', n_sim: 'On tier-based apps the delivery fee the restaurant pays rises with basket value. A cheap drink can push a basket over a threshold (35 / 45 / 60 / 75 SAR) and the whole order moves to a more expensive tier. Only Keeta uses tiers in this dataset.',
     sim_month: 'Month', sim_price: 'Drink price vs current menu', sim_comm: 'Commission rate',
     sim_hint: '0% = drinks given free as a promotion. Assumes the same orders would still cross the threshold.',
@@ -71,7 +71,7 @@ const T = {
     s_cost: 'التكلفة الحقيقية لكل تطبيق', n_cost: 'العمولة جزء من الفاتورة فقط؛ تُضاف مساهمة التوصيل، ورسوم المشتركين (التوصيل المجاني)، والخصومات التي يتحملها المطعم، والتعويضات. وكلها نسبة من صافي المبيعات بعد الخصم.',
     capCost: (m) => `تفصيل التكلفة حسب التطبيق، ${m} (% من صافي المبيعات)`, c_cost_trend: 'إجمالي التكلفة % حسب الشهر',
     commission: 'العمولة', delivery: 'التوصيل', subscriber: 'رسوم المشتركين', discount: 'خصم على المطعم', comp: 'التعويضات', total: 'الإجمالي',
-    fKeeta: (a, b) => `<b>الملاحظة:</b> خفّض تجديد عقد كيتا في 1 نوفمبر العمولة من 17% إلى 15%، لكنه أضاف ريالًا لكل شريحة توصيل (و3 ريالات في المنطقة الشرقية). انتقل إجمالي التكلفة من ${a}% (أكتوبر) إلى ${b}% (نوفمبر)؛ أي إن معظم التخفيض استُرِدّ عبر رسوم التوصيل.`,
+    fKeeta: (a, b) => `<b>الملاحظة:</b> خفّض تجديد عقد كيتا في 1 نوفمبر العمولة من 17% إلى 15%، لكنه أضاف ريالًا لكل شريحة توصيل (و3 ريالات في المنطقة الشرقية). وانتقلت العمولة مع التوصيل من ${a}% من صافي المبيعات (أكتوبر) إلى ${b}% (نوفمبر)؛ أي إن رسوم التوصيل الإضافية ألغت تخفيض العمولة.`,
     s_sim: 'محاكي: هل يستحق المشروب الإضافي؟', n_sim: 'في التطبيقات التي تعتمد شرائح التوصيل، ترتفع رسوم التوصيل على المطعم مع قيمة السلة. قد يدفع مشروب رخيص السلة فوق حدٍّ (35 / 45 / 60 / 75 ريالًا) فينتقل الطلب كله إلى شريحة أغلى. كيتا هو التطبيق الوحيد بالشرائح في هذه البيانات.',
     sim_month: 'الشهر', sim_price: 'سعر المشروب مقارنةً بسعر القائمة', sim_comm: 'نسبة العمولة',
     sim_hint: '0% يعني تقديم المشروب مجانًا ضمن عرض. يفترض المحاكي أن الطلبات نفسها ستتجاوز الحد.',
@@ -227,7 +227,7 @@ function renderCosts() {
       data: ms.map((mm) => (D.platform_costs.find((r) => r.month === mm && r.platform === p) || {}).total_cost_pct ?? null) })) },
     options: { scales: { y: { ticks: { callback: (v) => v + '%' } }, x: { grid: { display: false } } } }
   });
-  const k = (mm) => (D.platform_costs.find((r) => r.month === mm && r.platform === 'Keeta') || {}).total_cost_pct;
+  const k = (mm) => { const r = D.platform_costs.find((x) => x.month === mm && x.platform === 'Keeta'); return r ? r.commission_pct + r.delivery_pct : null; };
   el('fKeeta').innerHTML = k('2026-10') != null && k('2026-11') != null ? t('fKeeta')(fmt(k('2026-10'), 1), fmt(k('2026-11'), 1)) : '';
 }
 
