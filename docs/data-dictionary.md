@@ -38,11 +38,16 @@ Branches: Olaya, Malqa, Narjis, Rawdah, Aziziyah (Riyadh), Khobar (Eastern regio
 | `commission_rate`, `commission_amount` | From the contract valid on that date (cloud brands may pay more). |
 | `delivery_tier`, `delivery_contribution` | Restaurant's share of delivery cost, by basket-value tier and region (or a flat fee). |
 | `subscriber_delivery_fee` | Restaurant's part of free delivery for subscribers. |
+| `payment_fee` | Online payment / bank fee charged by the app. |
+| `fixed_fee` | Fixed service fee per order (Ninja-style contracts). |
+| `other_fees` | Operational fees and order adjustments on the statement. |
+| `marketing_fee` | Ads and sponsored placement, allocated per order. |
+| `vat_on_fees` | 15% VAT the app adds on its fees (recoverable as input VAT by a VAT-registered restaurant). |
 | `cancellation_penalty` | Charged when the branch causes a cancellation. |
 | `compensation_amount`, `compensation_reason`, `responsible_party` | Customer compensation deducted by the app and who was at fault (Branch, Rider, Platform). |
 | `compensation_period` | Compensation month runs **26th → 25th** (e.g. 26 Oct–25 Nov = `2026-11`). |
 | `appeal_status`, `appeal_recovered` | Not submitted / Approved / Rejected, and the amount recovered (some apps refund in full, others net of commission). |
-| `restaurant_payout` | `net − commission − delivery − subscriber fee − compensation + recovered` (− penalty if cancelled). |
+| `restaurant_payout` | `net − commission − delivery − subscriber fee − payment − fixed − other − ads − VAT on fees − compensation + recovered` (− penalty if cancelled). |
 | `prep_time_min`, `delivery_time_min`, `late_party`, `rating` | Speed of service, who caused a late order (Kitchen / Rider), rating 1–5 when given. |
 
 ### `order_items` — basket lines
@@ -76,7 +81,7 @@ Branch-caused compensations that were not recovered, charged to an employee: `em
 | 2 | **White Friday promo** Smash House on Keeta, 19–22 Nov: orders ×3–4 with 30% discounts | orders |
 | 3 | **Branch outage** Narjis, 14 Sep: closed all day | orders, availability |
 | 4 | **National Day** 23 Sep: ~+20–45% demand | orders |
-| 5 | **Contract renewal** on Keeta, 1 Nov: commission 17% → 15% but every delivery tier +1 SAR (Eastern +3) — the real saving is much smaller than it looks | orders, dims/contracts |
+| 5 | **Contract renewal** on Keeta, 1 Nov: commission 21% → 19% (5 SAR minimum kept) but every delivery tier +1 SAR (Eastern +3) — the new contract costs more than the old one | orders, dims/contracts |
 | 6 | **Drink add-on**: ~28% of orders add a drink; about a third of those jump to a higher delivery tier because of it | orders, order_items |
 | 7 | **Integration outage** Aziziyah, 27 Oct 18:00–23:00: orders on the apps missing from the POS | orders vs pos_orders |
 | 8 | **Price change not applied in POS**: Chicken Ranch (L) raised on HungerStation from 15 Aug, POS kept the old price | orders vs pos_orders |

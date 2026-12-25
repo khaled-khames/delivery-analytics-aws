@@ -9,8 +9,8 @@ food-delivery apps: HungerStation, Keeta, Jahez, Ninja and The Chefz.
 - **[Explore the data](https://d2vwwty13mfswy.cloudfront.net/explore.html)**: every chart behind the findings.
 - **[How it’s built](https://d2vwwty13mfswy.cloudfront.net/built.html)**: architecture, decisions, cost and scaling plan.
 
-The data is synthetic, about 122k orders from Jun to Nov 2026. The problems in it are real ones from running
-delivery-app sales and operations. Commission is not the real cost of an app. A cheap drink can push an order
+The data is synthetic, about 121k orders from Jun to Nov 2026. The app terms (commission, delivery tiers, fixed and payment fees, VAT on fees) are calibrated to what Saudi delivery apps actually charge restaurants. The problems in it are real ones from running
+delivery-app sales and operations. Commission is not the real cost of an app: on four of the five apps the full bill is more than twice the commission. A cheap drink can push an order
 into a more expensive delivery tier. A "lower commission" renewal can be paid back through delivery fees.
 Orders can miss the POS, and a price change can be applied on the app but never in the POS. Settlements can
 arrive late or short, a branch can quietly start closing early, and one kitchen's quality can slip for two
@@ -45,9 +45,10 @@ Rough cost at this size: a few cents a month. Most of it is S3 storage.
 
 | Question | SQL | What the data shows |
 |---|---|---|
-| What does each app really cost? | `02_platform_costs` | Commission + delivery contribution + subscriber fees + restaurant-funded discounts + compensations, as % of net sales **after** discount. Ninja is about 19%; Keeta, HungerStation and The Chefz are about 34–35%. |
-| Was the Keeta renewal a good deal? | `02_platform_costs` | Commission went from 17% to 15%, but every delivery tier went up by 1 SAR (3 SAR in the Eastern region). Most of the saving went back to the app. |
-| Is the drink add-on worth it? | `09_delivery_tiers` | About a third of Keeta drink orders cross a tier threshold because of the drink. The dashboard simulator finds the break-even drink price. |
+| What does each app really cost? | `02_platform_costs` | Commission, delivery, subscribers' free delivery, fixed per-order fees, payment and other fees, ads, VAT on fees and compensations, as % of net sales **after** discount. In November commission is 12–23%, the full bill 27–51%. Restaurant-funded discounts are reported separately. |
+| Was the Keeta renewal a good deal? | `02_platform_costs`, `13_findings` | Commission went from 21% to 19% with the 5 SAR minimum kept, but every delivery tier went up by 1 SAR (3 SAR in the Eastern region). The new contract costs more than the old one. |
+| Same app, two deals | `13_findings` | On Jahez the pizza brand pays an all-in 27% that covers delivery; the other brands pay 17% + 12 SAR per order, which costs far more at their order size at their order size. |
+| Is the drink add-on worth it? | `09_delivery_tiers` | About a quarter of Keeta drink orders cross a tier threshold because of the drink. The dashboard simulator finds the break-even drink price. |
 | Monthly performance | `01_monthly_overview` | Months are compared on **daily averages**, never raw totals. |
 | Compensations and appeals | `03_compensations`, `12_staff_deductions` | Who is responsible (branch / platform / rider), what was appealed and recovered, and what was recharged to staff. Periods run from the 26th to the 25th, like the apps' statements. |
 | Branch quality | `11_branch_quality_weekly` | Rawdah's compensation rate jumps from about 3.6% to about 15% for two weeks in October, and ratings fall. |
@@ -55,7 +56,7 @@ Rough cost at this size: a few cents a month. Most of it is S3 storage.
 | Store availability | `08_availability` | Malqa starts closing early in November: offline time goes from about 7 to about 67 minutes a day. |
 | POS reconciliation | `06_pos_reconciliation` | An integration outage leaves orders missing in the POS, and a price change made on HungerStation never reached the POS. |
 | Settlements | `07_settlements` | Jahez pays 12 days late, and The Chefz has an unexplained deduction of 2,349.63 SAR. |
-| The money behind each finding | `13_findings` | Lost sales, extra compensations, unappealed cases and short payments, about SAR 73k in six months. |
+| The money behind each finding | `13_findings` | Lost sales, extra compensations, unappealed cases and short payments, about SAR 68k in six months. |
 
 See [docs/data-dictionary.md](docs/data-dictionary.md) for every table and column. The scenario checks are in
 [docs/validation_output.txt](docs/validation_output.txt).

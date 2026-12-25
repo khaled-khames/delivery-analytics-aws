@@ -1,7 +1,7 @@
 order_id,business_date,brand,platform,item_id,item_name,item_type,is_shared_item,quantity,unit_app_price,unit_store_price,unit_food_cost
 ORD-0000001,2026-06-01,Crust & Co.,HungerStation,CC-M05,Family Box,main,False,1,109.0,95.0,30.0
-ORD-0000002,2026-06-01,Crust & Co.,HungerStation,CC-M02,Pepperoni (M),main,False,1,39.0,34.0,10.0
-ORD-0000002,2026-06-01,Crust & Co.,HungerStation,CC-S01,Garlic Bread,side,False,1,14.0,12.0,2.5
+ORD-0000002,2026-06-01,Crust & Co.,HungerStation,CC-M05,Family Box,main,False,1,109.0,95.0,30.0
+ORD-0000002,2026-06-01,Crust & Co.,HungerStation,SH-X04,Coleslaw,side,True,1,8.0,7.0,1.5
 ORD-0000003,2026-06-01,Crust & Co.,HungerStation,CC-M04,Meat Lovers (L),main,False,1,63.0,55.0,17.0
 ORD-0000003,2026-06-01,Crust & Co.,HungerStation,CC-M05,Family Box,main,False,1,109.0,95.0,30.0
 ORD-0000003,2026-06-01,Crust & Co.,HungerStation,CC-S01,Garlic Bread,side,False,1,14.0,12.0,2.5
@@ -12,10 +12,11 @@ ORD-0000004,2026-06-01,Crust & Co.,HungerStation,SH-X01,Soft Drink,drink,True,1,
 ORD-0000005,2026-06-01,Crust & Co.,HungerStation,CC-M05,Family Box,main,False,1,109.0,95.0,30.0
 ORD-0000005,2026-06-01,Crust & Co.,HungerStation,CC-M04,Meat Lovers (L),main,False,1,63.0,55.0,17.0
 ORD-0000005,2026-06-01,Crust & Co.,HungerStation,CC-S01,Garlic Bread,side,False,1,14.0,12.0,2.5
-ORD-0000006,2026-06-01,Crust & Co.,HungerStation,CC-M05,Family Box,main,False,1,109.0,95.0,30.0
+ORD-0000006,2026-06-01,Crust & Co.,HungerStation,CC-M04,Meat Lovers (L),main,False,1,63.0,55.0,17.0
 ORD-0000006,2026-06-01,Crust & Co.,HungerStation,CC-S01,Garlic Bread,side,False,1,14.0,12.0,2.5
 ORD-0000007,2026-06-01,Crust & Co.,HungerStation,CC-M04,Meat Lovers (L),main,False,1,63.0,55.0,17.0
-ORD-0000007,2026-06-01,Crust & Co.,HungerStation,SH-X04,Coleslaw,side,True,1,8.0,7.0,1.5
+ORD-0000007,2026-06-01,Crust & Co.,HungerStation,CC-S01,Garlic Bread,side,False,1,14.0,12.0,2.5
+ORD-0000007,2026-06-01,Crust & Co.,HungerStation,SH-X01,Soft Drink,drink,True,1,6.0,5.0,1.2
 ORD-0000008,2026-06-01,Crust & Co.,HungerStation,CC-M03,Chicken Ranch (L),main,False,1,56.0,49.0,14.5
 ORD-0000008,2026-06-01,Crust & Co.,HungerStation,SH-X04,Coleslaw,side,True,1,8.0,7.0,1.5
 ORD-0000009,2026-06-01,Crust & Co.,HungerStation,CC-M01,Margherita (M),main,False,1,33.0,29.0,8.5
@@ -27,9 +28,8 @@ ORD-0000010,2026-06-01,Crust & Co.,HungerStation,SH-X03,Water,drink,True,1,2.0,2
 ORD-0000011,2026-06-01,Crust & Co.,HungerStation,CC-M05,Family Box,main,False,1,109.0,95.0,30.0
 ORD-0000011,2026-06-01,Crust & Co.,HungerStation,CC-S01,Garlic Bread,side,False,1,14.0,12.0,2.5
 ORD-0000011,2026-06-01,Crust & Co.,HungerStation,SH-X01,Soft Drink,drink,True,1,6.0,5.0,1.2
-ORD-0000012,2026-06-01,Crust & Co.,HungerStation,CC-M03,Chicken Ranch (L),main,False,1,56.0,49.0,14.5
-ORD-0000012,2026-06-01,Crust & Co.,HungerStation,CC-M01,Margherita (M),main,False,1,33.0,29.0,8.5
-ORD-0000012,2026-06-01,Crust & Co.,HungerStation,SH-X04,Coleslaw,side,True,1,8.0,7.0,1.5
+ORD-0000012,2026-06-01,Crust & Co.,HungerStation,CC-M05,Family Box,main,False,1,109.0,95.0,30.0
+ORD-0000012,2026-06-01,Crust & Co.,HungerStation,SH-X01,Soft Drink,drink,True,1,6.0,5.0,1.2
 ORD-0000013,2026-06-01,Crust & Co.,HungerStation,CC-M04,Meat Lovers (L),main,False,1,63.0,55.0,17.0
 ORD-0000013,2026-06-01,Crust & Co.,HungerStation,CC-M04,Meat Lovers (L),main,False,1,63.0,55.0,17.0
 ORD-0000014,2026-06-01,Crust & Co.,HungerStation,CC-M02,Pepperoni (M),main,False,1,39.0,34.0,10.0
@@ -37,265 +37,265 @@ ORD-0000014,2026-06-01,Crust & Co.,HungerStation,SH-X04,Coleslaw,side,True,1,8.0
 ORD-0000014,2026-06-01,Crust & Co.,HungerStation,SH-X01,Soft Drink,drink,True,1,6.0,5.0,1.2
 ORD-0000014,2026-06-01,Crust & Co.,HungerStation,CC-D01,Chocolate Lava,dessert,False,1,16.0,14.0,4.0
 ORD-0000015,2026-06-01,Crust & Co.,HungerStation,CC-M02,Pepperoni (M),main,False,1,39.0,34.0,10.0
-ORD-0000015,2026-06-01,Crust & Co.,HungerStation,SH-X02,Fresh Juice,drink,True,1,14.0,12.0,3.5
-ORD-0000015,2026-06-01,Crust & Co.,HungerStation,CC-D01,Chocolate Lava,dessert,False,1,16.0,14.0,4.0
-ORD-0000016,2026-06-01,Crust & Co.,HungerStation,CC-M05,Family Box,main,False,1,109.0,95.0,30.0
-ORD-0000016,2026-06-01,Crust & Co.,HungerStation,CC-M03,Chicken Ranch (L),main,False,1,56.0,49.0,14.5
-ORD-0000016,2026-06-01,Crust & Co.,HungerStation,CC-S01,Garlic Bread,side,False,1,14.0,12.0,2.5
+ORD-0000016,2026-06-01,Crust & Co.,HungerStation,CC-M04,Meat Lovers (L),main,False,1,63.0,55.0,17.0
+ORD-0000017,2026-06-01,Crust & Co.,HungerStation,CC-M05,Family Box,main,False,1,109.0,95.0,30.0
 ORD-0000017,2026-06-01,Crust & Co.,HungerStation,CC-M03,Chicken Ranch (L),main,False,1,56.0,49.0,14.5
-ORD-0000017,2026-06-01,Crust & Co.,HungerStation,CC-M03,Chicken Ranch (L),main,False,1,56.0,49.0,14.5
-ORD-0000018,2026-06-01,Crust & Co.,HungerStation,CC-M05,Family Box,main,False,2,109.0,95.0,30.0
-ORD-0000018,2026-06-01,Crust & Co.,HungerStation,CC-M05,Family Box,main,False,1,109.0,95.0,30.0
-ORD-0000018,2026-06-01,Crust & Co.,HungerStation,SH-X02,Fresh Juice,drink,True,1,14.0,12.0,3.5
-ORD-0000019,2026-06-01,Crust & Co.,HungerStation,CC-M04,Meat Lovers (L),main,False,1,63.0,55.0,17.0
-ORD-0000020,2026-06-01,Crust & Co.,HungerStation,CC-M04,Meat Lovers (L),main,False,1,63.0,55.0,17.0
-ORD-0000020,2026-06-01,Crust & Co.,HungerStation,CC-M03,Chicken Ranch (L),main,False,2,56.0,49.0,14.5
-ORD-0000021,2026-06-01,Crust & Co.,Keeta,CC-M01,Margherita (M),main,False,2,33.0,29.0,8.5
-ORD-0000021,2026-06-01,Crust & Co.,Keeta,CC-S01,Garlic Bread,side,False,1,14.0,12.0,2.5
-ORD-0000021,2026-06-01,Crust & Co.,Keeta,SH-X02,Fresh Juice,drink,True,1,14.0,12.0,3.5
+ORD-0000018,2026-06-01,Crust & Co.,HungerStation,CC-M04,Meat Lovers (L),main,False,2,63.0,55.0,17.0
+ORD-0000018,2026-06-01,Crust & Co.,HungerStation,CC-M01,Margherita (M),main,False,1,33.0,29.0,8.5
+ORD-0000019,2026-06-01,Crust & Co.,HungerStation,CC-M04,Meat Lovers (L),main,False,2,63.0,55.0,17.0
+ORD-0000019,2026-06-01,Crust & Co.,HungerStation,SH-X04,Coleslaw,side,True,1,8.0,7.0,1.5
+ORD-0000019,2026-06-01,Crust & Co.,HungerStation,SH-X02,Fresh Juice,drink,True,1,14.0,12.0,3.5
+ORD-0000020,2026-06-01,Crust & Co.,HungerStation,CC-M05,Family Box,main,False,2,109.0,95.0,30.0
+ORD-0000020,2026-06-01,Crust & Co.,HungerStation,CC-M01,Margherita (M),main,False,1,33.0,29.0,8.5
+ORD-0000021,2026-06-01,Crust & Co.,Keeta,CC-M01,Margherita (M),main,False,1,33.0,29.0,8.5
+ORD-0000021,2026-06-01,Crust & Co.,Keeta,CC-M05,Family Box,main,False,1,109.0,95.0,30.0
+ORD-0000021,2026-06-01,Crust & Co.,Keeta,SH-X04,Coleslaw,side,True,1,8.0,7.0,1.5
 ORD-0000022,2026-06-01,Crust & Co.,Keeta,CC-M01,Margherita (M),main,False,1,33.0,29.0,8.5
-ORD-0000022,2026-06-01,Crust & Co.,Keeta,CC-M04,Meat Lovers (L),main,False,1,63.0,55.0,17.0
 ORD-0000022,2026-06-01,Crust & Co.,Keeta,CC-S01,Garlic Bread,side,False,1,14.0,12.0,2.5
-ORD-0000022,2026-06-01,Crust & Co.,Keeta,SH-X01,Soft Drink,drink,True,1,6.0,5.0,1.2
-ORD-0000023,2026-06-01,Crust & Co.,Keeta,CC-M03,Chicken Ranch (L),main,False,1,56.0,49.0,14.5
-ORD-0000023,2026-06-01,Crust & Co.,Keeta,CC-M04,Meat Lovers (L),main,False,1,63.0,55.0,17.0
-ORD-0000023,2026-06-01,Crust & Co.,Keeta,CC-S01,Garlic Bread,side,False,1,14.0,12.0,2.5
-ORD-0000024,2026-06-01,Crust & Co.,Keeta,CC-M05,Family Box,main,False,1,109.0,95.0,30.0
-ORD-0000024,2026-06-01,Crust & Co.,Keeta,CC-S01,Garlic Bread,side,False,1,14.0,12.0,2.5
-ORD-0000024,2026-06-01,Crust & Co.,Keeta,SH-X01,Soft Drink,drink,True,1,6.0,5.0,1.2
-ORD-0000025,2026-06-01,Crust & Co.,Keeta,CC-M03,Chicken Ranch (L),main,False,1,56.0,49.0,14.5
-ORD-0000025,2026-06-01,Crust & Co.,Keeta,SH-X04,Coleslaw,side,True,1,8.0,7.0,1.5
+ORD-0000022,2026-06-01,Crust & Co.,Keeta,SH-X02,Fresh Juice,drink,True,1,14.0,12.0,3.5
+ORD-0000023,2026-06-01,Crust & Co.,Keeta,CC-M01,Margherita (M),main,False,1,33.0,29.0,8.5
+ORD-0000023,2026-06-01,Crust & Co.,Keeta,CC-D01,Chocolate Lava,dessert,False,1,16.0,14.0,4.0
+ORD-0000024,2026-06-01,Crust & Co.,Keeta,CC-M03,Chicken Ranch (L),main,False,1,56.0,49.0,14.5
+ORD-0000024,2026-06-01,Crust & Co.,Keeta,CC-M02,Pepperoni (M),main,False,1,39.0,34.0,10.0
+ORD-0000025,2026-06-01,Crust & Co.,Keeta,CC-M04,Meat Lovers (L),main,False,1,63.0,55.0,17.0
 ORD-0000026,2026-06-01,Crust & Co.,Keeta,CC-M01,Margherita (M),main,False,1,33.0,29.0,8.5
-ORD-0000026,2026-06-01,Crust & Co.,Keeta,SH-X01,Soft Drink,drink,True,1,6.0,5.0,1.2
-ORD-0000027,2026-06-01,Crust & Co.,Keeta,CC-M01,Margherita (M),main,False,1,33.0,29.0,8.5
-ORD-0000027,2026-06-01,Crust & Co.,Keeta,CC-M03,Chicken Ranch (L),main,False,1,56.0,49.0,14.5
+ORD-0000026,2026-06-01,Crust & Co.,Keeta,CC-M05,Family Box,main,False,1,109.0,95.0,30.0
+ORD-0000027,2026-06-01,Crust & Co.,Keeta,CC-M04,Meat Lovers (L),main,False,1,63.0,55.0,17.0
+ORD-0000027,2026-06-01,Crust & Co.,Keeta,CC-S01,Garlic Bread,side,False,1,14.0,12.0,2.5
+ORD-0000028,2026-06-01,Crust & Co.,Keeta,CC-M03,Chicken Ranch (L),main,False,1,56.0,49.0,14.5
 ORD-0000028,2026-06-01,Crust & Co.,Keeta,CC-M05,Family Box,main,False,1,109.0,95.0,30.0
+ORD-0000028,2026-06-01,Crust & Co.,Keeta,SH-X01,Soft Drink,drink,True,1,6.0,5.0,1.2
 ORD-0000029,2026-06-01,Crust & Co.,Keeta,CC-M03,Chicken Ranch (L),main,False,1,56.0,49.0,14.5
-ORD-0000029,2026-06-01,Crust & Co.,Keeta,SH-X01,Soft Drink,drink,True,1,6.0,5.0,1.2
-ORD-0000030,2026-06-01,Crust & Co.,Keeta,CC-M01,Margherita (M),main,False,2,33.0,29.0,8.5
-ORD-0000030,2026-06-01,Crust & Co.,Keeta,SH-X01,Soft Drink,drink,True,1,6.0,5.0,1.2
-ORD-0000031,2026-06-01,Crust & Co.,Keeta,CC-M04,Meat Lovers (L),main,False,2,63.0,55.0,17.0
-ORD-0000031,2026-06-01,Crust & Co.,Keeta,CC-M03,Chicken Ranch (L),main,False,1,56.0,49.0,14.5
-ORD-0000031,2026-06-01,Crust & Co.,Keeta,SH-X02,Fresh Juice,drink,True,1,14.0,12.0,3.5
-ORD-0000032,2026-06-01,Crust & Co.,Keeta,CC-M05,Family Box,main,False,1,109.0,95.0,30.0
-ORD-0000033,2026-06-01,Crust & Co.,Keeta,CC-M04,Meat Lovers (L),main,False,1,63.0,55.0,17.0
-ORD-0000033,2026-06-01,Crust & Co.,Keeta,CC-M02,Pepperoni (M),main,False,1,39.0,34.0,10.0
-ORD-0000033,2026-06-01,Crust & Co.,Keeta,CC-D01,Chocolate Lava,dessert,False,1,16.0,14.0,4.0
-ORD-0000034,2026-06-01,Crust & Co.,Keeta,CC-M03,Chicken Ranch (L),main,False,1,56.0,49.0,14.5
-ORD-0000034,2026-06-01,Crust & Co.,Keeta,SH-X01,Soft Drink,drink,True,1,6.0,5.0,1.2
-ORD-0000035,2026-06-01,Crust & Co.,Keeta,CC-M02,Pepperoni (M),main,False,1,39.0,34.0,10.0
-ORD-0000035,2026-06-01,Crust & Co.,Keeta,CC-S01,Garlic Bread,side,False,1,14.0,12.0,2.5
-ORD-0000035,2026-06-01,Crust & Co.,Keeta,SH-X01,Soft Drink,drink,True,1,6.0,5.0,1.2
-ORD-0000036,2026-06-01,Crust & Co.,Jahez,CC-M02,Pepperoni (M),main,False,1,39.0,34.0,10.0
-ORD-0000037,2026-06-01,Crust & Co.,Jahez,CC-M03,Chicken Ranch (L),main,False,1,56.0,49.0,14.5
-ORD-0000037,2026-06-01,Crust & Co.,Jahez,CC-M04,Meat Lovers (L),main,False,1,63.0,55.0,17.0
-ORD-0000037,2026-06-01,Crust & Co.,Jahez,CC-S01,Garlic Bread,side,False,1,14.0,12.0,2.5
-ORD-0000038,2026-06-01,Crust & Co.,Jahez,CC-M03,Chicken Ranch (L),main,False,1,56.0,49.0,14.5
-ORD-0000039,2026-06-01,Crust & Co.,Jahez,CC-M04,Meat Lovers (L),main,False,1,63.0,55.0,17.0
+ORD-0000030,2026-06-01,Crust & Co.,Keeta,CC-M01,Margherita (M),main,False,1,33.0,29.0,8.5
+ORD-0000031,2026-06-01,Crust & Co.,Jahez,CC-M04,Meat Lovers (L),main,False,1,63.0,55.0,17.0
+ORD-0000031,2026-06-01,Crust & Co.,Jahez,CC-M01,Margherita (M),main,False,1,33.0,29.0,8.5
+ORD-0000032,2026-06-01,Crust & Co.,Jahez,CC-M05,Family Box,main,False,1,109.0,95.0,30.0
+ORD-0000033,2026-06-01,Crust & Co.,Jahez,CC-M03,Chicken Ranch (L),main,False,1,56.0,49.0,14.5
+ORD-0000033,2026-06-01,Crust & Co.,Jahez,CC-M01,Margherita (M),main,False,1,33.0,29.0,8.5
+ORD-0000033,2026-06-01,Crust & Co.,Jahez,SH-X04,Coleslaw,side,True,1,8.0,7.0,1.5
+ORD-0000034,2026-06-01,Crust & Co.,Jahez,CC-M03,Chicken Ranch (L),main,False,2,56.0,49.0,14.5
+ORD-0000034,2026-06-01,Crust & Co.,Jahez,SH-X04,Coleslaw,side,True,1,8.0,7.0,1.5
+ORD-0000035,2026-06-01,Crust & Co.,Jahez,CC-M01,Margherita (M),main,False,1,33.0,29.0,8.5
+ORD-0000036,2026-06-01,Crust & Co.,Jahez,CC-M04,Meat Lovers (L),main,False,1,63.0,55.0,17.0
+ORD-0000037,2026-06-01,Crust & Co.,Jahez,CC-M01,Margherita (M),main,False,2,33.0,29.0,8.5
+ORD-0000037,2026-06-01,Crust & Co.,Jahez,CC-D01,Chocolate Lava,dessert,False,1,16.0,14.0,4.0
+ORD-0000038,2026-06-01,Crust & Co.,Jahez,CC-M01,Margherita (M),main,False,1,33.0,29.0,8.5
+ORD-0000038,2026-06-01,Crust & Co.,Jahez,CC-S01,Garlic Bread,side,False,1,14.0,12.0,2.5
+ORD-0000038,2026-06-01,Crust & Co.,Jahez,CC-D01,Chocolate Lava,dessert,False,1,16.0,14.0,4.0
+ORD-0000039,2026-06-01,Crust & Co.,Jahez,CC-M02,Pepperoni (M),main,False,1,39.0,34.0,10.0
 ORD-0000039,2026-06-01,Crust & Co.,Jahez,SH-X01,Soft Drink,drink,True,1,6.0,5.0,1.2
-ORD-0000039,2026-06-01,Crust & Co.,Jahez,CC-D01,Chocolate Lava,dessert,False,1,16.0,14.0,4.0
-ORD-0000040,2026-06-01,Crust & Co.,Jahez,CC-M01,Margherita (M),main,False,2,33.0,29.0,8.5
-ORD-0000041,2026-06-01,Crust & Co.,Jahez,CC-M02,Pepperoni (M),main,False,1,39.0,34.0,10.0
-ORD-0000041,2026-06-01,Crust & Co.,Jahez,CC-S01,Garlic Bread,side,False,1,14.0,12.0,2.5
-ORD-0000042,2026-06-01,Crust & Co.,Jahez,CC-M01,Margherita (M),main,False,1,33.0,29.0,8.5
-ORD-0000043,2026-06-01,Crust & Co.,Jahez,CC-M03,Chicken Ranch (L),main,False,1,56.0,49.0,14.5
-ORD-0000044,2026-06-01,Crust & Co.,Jahez,CC-M02,Pepperoni (M),main,False,1,39.0,34.0,10.0
-ORD-0000044,2026-06-01,Crust & Co.,Jahez,CC-M01,Margherita (M),main,False,2,33.0,29.0,8.5
-ORD-0000044,2026-06-01,Crust & Co.,Jahez,SH-X01,Soft Drink,drink,True,1,6.0,5.0,1.2
+ORD-0000040,2026-06-01,Crust & Co.,Jahez,CC-M05,Family Box,main,False,1,109.0,95.0,30.0
+ORD-0000040,2026-06-01,Crust & Co.,Jahez,CC-M05,Family Box,main,False,2,109.0,95.0,30.0
+ORD-0000041,2026-06-01,Crust & Co.,Jahez,CC-M04,Meat Lovers (L),main,False,1,63.0,55.0,17.0
+ORD-0000042,2026-06-01,Crust & Co.,Jahez,CC-M03,Chicken Ranch (L),main,False,2,56.0,49.0,14.5
+ORD-0000043,2026-06-01,Crust & Co.,Jahez,CC-M04,Meat Lovers (L),main,False,1,63.0,55.0,17.0
+ORD-0000044,2026-06-01,Crust & Co.,Jahez,CC-M05,Family Box,main,False,2,109.0,95.0,30.0
+ORD-0000044,2026-06-01,Crust & Co.,Jahez,SH-X04,Coleslaw,side,True,1,8.0,7.0,1.5
 ORD-0000045,2026-06-01,Crust & Co.,Jahez,CC-M03,Chicken Ranch (L),main,False,1,56.0,49.0,14.5
 ORD-0000046,2026-06-01,Crust & Co.,Jahez,CC-M02,Pepperoni (M),main,False,1,39.0,34.0,10.0
-ORD-0000047,2026-06-01,Crust & Co.,Jahez,CC-M03,Chicken Ranch (L),main,False,1,56.0,49.0,14.5
-ORD-0000047,2026-06-01,Crust & Co.,Jahez,CC-S01,Garlic Bread,side,False,1,14.0,12.0,2.5
-ORD-0000048,2026-06-01,Crust & Co.,Jahez,CC-M01,Margherita (M),main,False,1,33.0,29.0,8.5
-ORD-0000049,2026-06-01,Crust & Co.,Jahez,CC-M01,Margherita (M),main,False,1,33.0,29.0,8.5
-ORD-0000050,2026-06-01,Crust & Co.,Jahez,CC-M05,Family Box,main,False,1,109.0,95.0,30.0
-ORD-0000050,2026-06-01,Crust & Co.,Jahez,CC-S01,Garlic Bread,side,False,1,14.0,12.0,2.5
-ORD-0000051,2026-06-01,Crust & Co.,Jahez,CC-M03,Chicken Ranch (L),main,False,2,56.0,49.0,14.5
-ORD-0000052,2026-06-01,Crust & Co.,The Chefz,CC-M02,Pepperoni (M),main,False,1,39.0,34.0,10.0
-ORD-0000053,2026-06-01,Crust & Co.,The Chefz,CC-M04,Meat Lovers (L),main,False,1,63.0,55.0,17.0
-ORD-0000053,2026-06-01,Crust & Co.,The Chefz,CC-S01,Garlic Bread,side,False,1,14.0,12.0,2.5
-ORD-0000053,2026-06-01,Crust & Co.,The Chefz,SH-X02,Fresh Juice,drink,True,1,14.0,12.0,3.5
+ORD-0000047,2026-06-01,Crust & Co.,Ninja,CC-M05,Family Box,main,False,1,109.0,95.0,30.0
+ORD-0000047,2026-06-01,Crust & Co.,Ninja,CC-S01,Garlic Bread,side,False,1,14.0,12.0,2.5
+ORD-0000047,2026-06-01,Crust & Co.,Ninja,SH-X02,Fresh Juice,drink,True,1,14.0,12.0,3.5
+ORD-0000048,2026-06-01,Crust & Co.,Ninja,CC-M01,Margherita (M),main,False,2,33.0,29.0,8.5
+ORD-0000048,2026-06-01,Crust & Co.,Ninja,CC-M02,Pepperoni (M),main,False,1,39.0,34.0,10.0
+ORD-0000048,2026-06-01,Crust & Co.,Ninja,SH-X01,Soft Drink,drink,True,1,6.0,5.0,1.2
+ORD-0000049,2026-06-01,Crust & Co.,Ninja,CC-M01,Margherita (M),main,False,1,33.0,29.0,8.5
+ORD-0000049,2026-06-01,Crust & Co.,Ninja,CC-M05,Family Box,main,False,1,109.0,95.0,30.0
+ORD-0000050,2026-06-01,Crust & Co.,The Chefz,CC-M02,Pepperoni (M),main,False,1,39.0,34.0,10.0
+ORD-0000050,2026-06-01,Crust & Co.,The Chefz,SH-X03,Water,drink,True,1,2.0,2.0,0.4
+ORD-0000051,2026-06-01,Crust & Co.,The Chefz,CC-M01,Margherita (M),main,False,1,33.0,29.0,8.5
+ORD-0000051,2026-06-01,Crust & Co.,The Chefz,CC-M04,Meat Lovers (L),main,False,1,63.0,55.0,17.0
+ORD-0000052,2026-06-01,Crust & Co.,The Chefz,CC-M03,Chicken Ranch (L),main,False,1,56.0,49.0,14.5
+ORD-0000052,2026-06-01,Crust & Co.,The Chefz,CC-M04,Meat Lovers (L),main,False,1,63.0,55.0,17.0
+ORD-0000053,2026-06-01,Crust & Co.,The Chefz,CC-M05,Family Box,main,False,1,109.0,95.0,30.0
 ORD-0000054,2026-06-01,Crust & Co.,The Chefz,CC-M04,Meat Lovers (L),main,False,1,63.0,55.0,17.0
-ORD-0000055,2026-06-01,Crust & Co.,The Chefz,CC-M04,Meat Lovers (L),main,False,1,63.0,55.0,17.0
+ORD-0000054,2026-06-01,Crust & Co.,The Chefz,CC-S01,Garlic Bread,side,False,1,14.0,12.0,2.5
 ORD-0000055,2026-06-01,Crust & Co.,The Chefz,CC-M05,Family Box,main,False,2,109.0,95.0,30.0
-ORD-0000056,2026-06-01,Crust & Co.,The Chefz,CC-M04,Meat Lovers (L),main,False,1,63.0,55.0,17.0
-ORD-0000057,2026-06-01,Crust & Co.,The Chefz,CC-M01,Margherita (M),main,False,2,33.0,29.0,8.5
-ORD-0000057,2026-06-01,Crust & Co.,The Chefz,CC-S01,Garlic Bread,side,False,1,14.0,12.0,2.5
+ORD-0000056,2026-06-01,Crust & Co.,The Chefz,CC-M02,Pepperoni (M),main,False,1,39.0,34.0,10.0
+ORD-0000056,2026-06-01,Crust & Co.,The Chefz,CC-M05,Family Box,main,False,1,109.0,95.0,30.0
+ORD-0000057,2026-06-01,Crust & Co.,The Chefz,CC-M02,Pepperoni (M),main,False,2,39.0,34.0,10.0
+ORD-0000057,2026-06-01,Crust & Co.,The Chefz,CC-M02,Pepperoni (M),main,False,1,39.0,34.0,10.0
+ORD-0000057,2026-06-01,Crust & Co.,The Chefz,SH-X04,Coleslaw,side,True,1,8.0,7.0,1.5
 ORD-0000057,2026-06-01,Crust & Co.,The Chefz,SH-X01,Soft Drink,drink,True,1,6.0,5.0,1.2
-ORD-0000058,2026-06-01,Crust & Co.,The Chefz,CC-M01,Margherita (M),main,False,1,33.0,29.0,8.5
-ORD-0000059,2026-06-01,Crust & Co.,The Chefz,CC-M02,Pepperoni (M),main,False,1,39.0,34.0,10.0
-ORD-0000059,2026-06-01,Crust & Co.,The Chefz,CC-M05,Family Box,main,False,1,109.0,95.0,30.0
-ORD-0000060,2026-06-01,Crust & Co.,The Chefz,CC-M01,Margherita (M),main,False,1,33.0,29.0,8.5
-ORD-0000061,2026-06-01,Crust & Co.,The Chefz,CC-M02,Pepperoni (M),main,False,1,39.0,34.0,10.0
-ORD-0000061,2026-06-01,Crust & Co.,The Chefz,CC-M05,Family Box,main,False,1,109.0,95.0,30.0
-ORD-0000061,2026-06-01,Crust & Co.,The Chefz,CC-S01,Garlic Bread,side,False,1,14.0,12.0,2.5
-ORD-0000062,2026-06-01,Crust & Co.,The Chefz,CC-M04,Meat Lovers (L),main,False,1,63.0,55.0,17.0
-ORD-0000062,2026-06-01,Crust & Co.,The Chefz,CC-D01,Chocolate Lava,dessert,False,1,16.0,14.0,4.0
-ORD-0000063,2026-06-01,Crust & Co.,The Chefz,CC-M03,Chicken Ranch (L),main,False,1,56.0,49.0,14.5
-ORD-0000063,2026-06-01,Crust & Co.,The Chefz,CC-S01,Garlic Bread,side,False,1,14.0,12.0,2.5
-ORD-0000064,2026-06-01,Smash House,HungerStation,SH-M02,Double Smash,main,False,2,39.0,34.0,11.5
-ORD-0000064,2026-06-01,Smash House,HungerStation,SH-X01,Soft Drink,drink,True,1,6.0,5.0,1.2
-ORD-0000065,2026-06-01,Smash House,HungerStation,SH-M02,Double Smash,main,False,1,39.0,34.0,11.5
-ORD-0000065,2026-06-01,Smash House,HungerStation,SH-X04,Coleslaw,side,True,1,8.0,7.0,1.5
+ORD-0000058,2026-06-01,Crust & Co.,The Chefz,CC-M02,Pepperoni (M),main,False,1,39.0,34.0,10.0
+ORD-0000059,2026-06-01,Crust & Co.,The Chefz,CC-M01,Margherita (M),main,False,1,33.0,29.0,8.5
+ORD-0000059,2026-06-01,Crust & Co.,The Chefz,CC-S01,Garlic Bread,side,False,1,14.0,12.0,2.5
+ORD-0000059,2026-06-01,Crust & Co.,The Chefz,CC-D01,Chocolate Lava,dessert,False,1,16.0,14.0,4.0
+ORD-0000060,2026-06-01,Crust & Co.,The Chefz,CC-M02,Pepperoni (M),main,False,1,39.0,34.0,10.0
+ORD-0000061,2026-06-01,Crust & Co.,The Chefz,CC-M05,Family Box,main,False,2,109.0,95.0,30.0
+ORD-0000062,2026-06-01,Smash House,HungerStation,SH-M01,Classic Smash,main,False,1,30.0,26.0,8.0
+ORD-0000062,2026-06-01,Smash House,HungerStation,SH-X01,Soft Drink,drink,True,1,6.0,5.0,1.2
+ORD-0000063,2026-06-01,Smash House,HungerStation,SH-M01,Classic Smash,main,False,1,30.0,26.0,8.0
+ORD-0000063,2026-06-01,Smash House,HungerStation,SH-S01,Loaded Fries,side,False,1,17.0,15.0,3.5
+ORD-0000064,2026-06-01,Smash House,HungerStation,SH-M04,Smash Combo,main,False,1,45.0,39.0,12.5
+ORD-0000064,2026-06-01,Smash House,HungerStation,SH-X03,Water,drink,True,1,2.0,2.0,0.4
+ORD-0000065,2026-06-01,Smash House,HungerStation,SH-M04,Smash Combo,main,False,2,45.0,39.0,12.5
+ORD-0000066,2026-06-01,Smash House,HungerStation,SH-M03,Chicken Crunch,main,False,1,31.0,27.0,8.0
 ORD-0000066,2026-06-01,Smash House,HungerStation,SH-M02,Double Smash,main,False,1,39.0,34.0,11.5
 ORD-0000067,2026-06-01,Smash House,HungerStation,SH-M03,Chicken Crunch,main,False,1,31.0,27.0,8.0
+ORD-0000067,2026-06-01,Smash House,HungerStation,SH-M04,Smash Combo,main,False,1,45.0,39.0,12.5
 ORD-0000067,2026-06-01,Smash House,HungerStation,SH-X04,Coleslaw,side,True,1,8.0,7.0,1.5
-ORD-0000068,2026-06-01,Smash House,HungerStation,SH-M04,Smash Combo,main,False,1,45.0,39.0,12.5
-ORD-0000068,2026-06-01,Smash House,HungerStation,SH-X02,Fresh Juice,drink,True,1,14.0,12.0,3.5
-ORD-0000069,2026-06-01,Smash House,HungerStation,SH-M01,Classic Smash,main,False,2,30.0,26.0,8.0
-ORD-0000070,2026-06-01,Smash House,HungerStation,SH-M04,Smash Combo,main,False,1,45.0,39.0,12.5
-ORD-0000070,2026-06-01,Smash House,HungerStation,SH-X04,Coleslaw,side,True,1,8.0,7.0,1.5
-ORD-0000071,2026-06-01,Smash House,HungerStation,SH-M02,Double Smash,main,False,1,39.0,34.0,11.5
-ORD-0000071,2026-06-01,Smash House,HungerStation,SH-X03,Water,drink,True,1,2.0,2.0,0.4
-ORD-0000072,2026-06-01,Smash House,HungerStation,SH-M01,Classic Smash,main,False,1,30.0,26.0,8.0
-ORD-0000072,2026-06-01,Smash House,HungerStation,SH-M03,Chicken Crunch,main,False,1,31.0,27.0,8.0
-ORD-0000072,2026-06-01,Smash House,HungerStation,SH-X03,Water,drink,True,1,2.0,2.0,0.4
-ORD-0000073,2026-06-01,Smash House,HungerStation,SH-M02,Double Smash,main,False,1,39.0,34.0,11.5
-ORD-0000073,2026-06-01,Smash House,HungerStation,SH-M02,Double Smash,main,False,1,39.0,34.0,11.5
-ORD-0000073,2026-06-01,Smash House,HungerStation,SH-X03,Water,drink,True,1,2.0,2.0,0.4
-ORD-0000074,2026-06-01,Smash House,HungerStation,SH-M04,Smash Combo,main,False,1,45.0,39.0,12.5
-ORD-0000075,2026-06-01,Smash House,HungerStation,SH-M01,Classic Smash,main,False,1,30.0,26.0,8.0
-ORD-0000075,2026-06-01,Smash House,HungerStation,SH-M01,Classic Smash,main,False,1,30.0,26.0,8.0
-ORD-0000075,2026-06-01,Smash House,HungerStation,SH-S01,Loaded Fries,side,False,1,17.0,15.0,3.5
-ORD-0000076,2026-06-01,Smash House,Keeta,SH-M01,Classic Smash,main,False,1,30.0,26.0,8.0
+ORD-0000068,2026-06-01,Smash House,HungerStation,SH-M03,Chicken Crunch,main,False,1,31.0,27.0,8.0
+ORD-0000069,2026-06-01,Smash House,HungerStation,SH-M03,Chicken Crunch,main,False,1,31.0,27.0,8.0
+ORD-0000070,2026-06-01,Smash House,HungerStation,SH-M03,Chicken Crunch,main,False,1,31.0,27.0,8.0
+ORD-0000071,2026-06-01,Smash House,HungerStation,SH-M04,Smash Combo,main,False,2,45.0,39.0,12.5
+ORD-0000072,2026-06-01,Smash House,HungerStation,SH-M02,Double Smash,main,False,1,39.0,34.0,11.5
+ORD-0000072,2026-06-01,Smash House,HungerStation,SH-S01,Loaded Fries,side,False,1,17.0,15.0,3.5
+ORD-0000073,2026-06-01,Smash House,HungerStation,SH-M04,Smash Combo,main,False,1,45.0,39.0,12.5
+ORD-0000073,2026-06-01,Smash House,HungerStation,SH-M01,Classic Smash,main,False,2,30.0,26.0,8.0
+ORD-0000073,2026-06-01,Smash House,HungerStation,SH-X04,Coleslaw,side,True,1,8.0,7.0,1.5
+ORD-0000074,2026-06-01,Smash House,HungerStation,SH-M01,Classic Smash,main,False,1,30.0,26.0,8.0
+ORD-0000074,2026-06-01,Smash House,HungerStation,SH-X04,Coleslaw,side,True,1,8.0,7.0,1.5
+ORD-0000074,2026-06-01,Smash House,HungerStation,SH-X01,Soft Drink,drink,True,1,6.0,5.0,1.2
+ORD-0000075,2026-06-01,Smash House,HungerStation,SH-M03,Chicken Crunch,main,False,1,31.0,27.0,8.0
+ORD-0000076,2026-06-01,Smash House,Keeta,SH-M03,Chicken Crunch,main,False,1,31.0,27.0,8.0
+ORD-0000076,2026-06-01,Smash House,Keeta,SH-X01,Soft Drink,drink,True,1,6.0,5.0,1.2
 ORD-0000077,2026-06-01,Smash House,Keeta,SH-M04,Smash Combo,main,False,1,45.0,39.0,12.5
-ORD-0000078,2026-06-01,Smash House,Keeta,SH-M02,Double Smash,main,False,1,39.0,34.0,11.5
-ORD-0000078,2026-06-01,Smash House,Keeta,SH-M02,Double Smash,main,False,1,39.0,34.0,11.5
+ORD-0000077,2026-06-01,Smash House,Keeta,SH-M04,Smash Combo,main,False,1,45.0,39.0,12.5
+ORD-0000078,2026-06-01,Smash House,Keeta,SH-M01,Classic Smash,main,False,1,30.0,26.0,8.0
+ORD-0000078,2026-06-01,Smash House,Keeta,SH-M03,Chicken Crunch,main,False,2,31.0,27.0,8.0
 ORD-0000078,2026-06-01,Smash House,Keeta,SH-S01,Loaded Fries,side,False,1,17.0,15.0,3.5
-ORD-0000079,2026-06-01,Smash House,Keeta,SH-M04,Smash Combo,main,False,1,45.0,39.0,12.5
-ORD-0000079,2026-06-01,Smash House,Keeta,SH-S01,Loaded Fries,side,False,1,17.0,15.0,3.5
-ORD-0000079,2026-06-01,Smash House,Keeta,SH-X01,Soft Drink,drink,True,1,6.0,5.0,1.2
+ORD-0000078,2026-06-01,Smash House,Keeta,SH-X01,Soft Drink,drink,True,1,6.0,5.0,1.2
+ORD-0000079,2026-06-01,Smash House,Keeta,SH-M01,Classic Smash,main,False,1,30.0,26.0,8.0
 ORD-0000080,2026-06-01,Smash House,Keeta,SH-M02,Double Smash,main,False,1,39.0,34.0,11.5
-ORD-0000081,2026-06-01,Smash House,Keeta,SH-M02,Double Smash,main,False,2,39.0,34.0,11.5
-ORD-0000082,2026-06-01,Smash House,Keeta,SH-M04,Smash Combo,main,False,2,45.0,39.0,12.5
-ORD-0000082,2026-06-01,Smash House,Keeta,SH-M01,Classic Smash,main,False,2,30.0,26.0,8.0
-ORD-0000083,2026-06-01,Smash House,Keeta,SH-M01,Classic Smash,main,False,1,30.0,26.0,8.0
-ORD-0000083,2026-06-01,Smash House,Keeta,SH-M03,Chicken Crunch,main,False,1,31.0,27.0,8.0
-ORD-0000083,2026-06-01,Smash House,Keeta,SH-X03,Water,drink,True,1,2.0,2.0,0.4
-ORD-0000084,2026-06-01,Smash House,Keeta,SH-M04,Smash Combo,main,False,1,45.0,39.0,12.5
-ORD-0000084,2026-06-01,Smash House,Keeta,SH-M01,Classic Smash,main,False,1,30.0,26.0,8.0
-ORD-0000084,2026-06-01,Smash House,Keeta,SH-X01,Soft Drink,drink,True,1,6.0,5.0,1.2
-ORD-0000085,2026-06-01,Smash House,Keeta,SH-M01,Classic Smash,main,False,1,30.0,26.0,8.0
-ORD-0000086,2026-06-01,Smash House,Keeta,SH-M01,Classic Smash,main,False,1,30.0,26.0,8.0
-ORD-0000087,2026-06-01,Smash House,Jahez,SH-M04,Smash Combo,main,False,2,45.0,39.0,12.5
-ORD-0000087,2026-06-01,Smash House,Jahez,SH-M02,Double Smash,main,False,1,39.0,34.0,11.5
+ORD-0000080,2026-06-01,Smash House,Keeta,SH-X02,Fresh Juice,drink,True,1,14.0,12.0,3.5
+ORD-0000081,2026-06-01,Smash House,Keeta,SH-M02,Double Smash,main,False,1,39.0,34.0,11.5
+ORD-0000082,2026-06-01,Smash House,Keeta,SH-M03,Chicken Crunch,main,False,1,31.0,27.0,8.0
+ORD-0000083,2026-06-01,Smash House,Keeta,SH-M04,Smash Combo,main,False,1,45.0,39.0,12.5
+ORD-0000083,2026-06-01,Smash House,Keeta,SH-X01,Soft Drink,drink,True,1,6.0,5.0,1.2
+ORD-0000084,2026-06-01,Smash House,Jahez,SH-M03,Chicken Crunch,main,False,1,31.0,27.0,8.0
+ORD-0000085,2026-06-01,Smash House,Jahez,SH-M01,Classic Smash,main,False,1,30.0,26.0,8.0
+ORD-0000085,2026-06-01,Smash House,Jahez,SH-M01,Classic Smash,main,False,1,30.0,26.0,8.0
+ORD-0000085,2026-06-01,Smash House,Jahez,SH-X04,Coleslaw,side,True,1,8.0,7.0,1.5
+ORD-0000085,2026-06-01,Smash House,Jahez,SH-X01,Soft Drink,drink,True,1,6.0,5.0,1.2
+ORD-0000086,2026-06-01,Smash House,Jahez,SH-M04,Smash Combo,main,False,1,45.0,39.0,12.5
+ORD-0000087,2026-06-01,Smash House,Jahez,SH-M03,Chicken Crunch,main,False,1,31.0,27.0,8.0
+ORD-0000087,2026-06-01,Smash House,Jahez,SH-S01,Loaded Fries,side,False,1,17.0,15.0,3.5
+ORD-0000088,2026-06-01,Smash House,Jahez,SH-M04,Smash Combo,main,False,2,45.0,39.0,12.5
 ORD-0000088,2026-06-01,Smash House,Jahez,SH-M04,Smash Combo,main,False,1,45.0,39.0,12.5
-ORD-0000088,2026-06-01,Smash House,Jahez,SH-S01,Loaded Fries,side,False,1,17.0,15.0,3.5
-ORD-0000089,2026-06-01,Smash House,Jahez,SH-M03,Chicken Crunch,main,False,2,31.0,27.0,8.0
-ORD-0000089,2026-06-01,Smash House,Jahez,SH-M02,Double Smash,main,False,2,39.0,34.0,11.5
-ORD-0000089,2026-06-01,Smash House,Jahez,SH-S01,Loaded Fries,side,False,1,17.0,15.0,3.5
-ORD-0000090,2026-06-01,Smash House,Jahez,SH-M02,Double Smash,main,False,2,39.0,34.0,11.5
-ORD-0000090,2026-06-01,Smash House,Jahez,SH-S01,Loaded Fries,side,False,1,17.0,15.0,3.5
-ORD-0000090,2026-06-01,Smash House,Jahez,SH-X03,Water,drink,True,1,2.0,2.0,0.4
-ORD-0000091,2026-06-01,Smash House,Jahez,SH-M01,Classic Smash,main,False,1,30.0,26.0,8.0
-ORD-0000091,2026-06-01,Smash House,Jahez,SH-X03,Water,drink,True,1,2.0,2.0,0.4
+ORD-0000089,2026-06-01,Smash House,Jahez,SH-M02,Double Smash,main,False,1,39.0,34.0,11.5
+ORD-0000089,2026-06-01,Smash House,Jahez,SH-X01,Soft Drink,drink,True,1,6.0,5.0,1.2
+ORD-0000090,2026-06-01,Smash House,Jahez,SH-M01,Classic Smash,main,False,2,30.0,26.0,8.0
+ORD-0000090,2026-06-01,Smash House,Jahez,SH-M01,Classic Smash,main,False,1,30.0,26.0,8.0
+ORD-0000091,2026-06-01,Smash House,Jahez,SH-M02,Double Smash,main,False,1,39.0,34.0,11.5
+ORD-0000091,2026-06-01,Smash House,Jahez,SH-M04,Smash Combo,main,False,1,45.0,39.0,12.5
+ORD-0000091,2026-06-01,Smash House,Jahez,SH-X04,Coleslaw,side,True,1,8.0,7.0,1.5
+ORD-0000092,2026-06-01,Smash House,Jahez,SH-M01,Classic Smash,main,False,2,30.0,26.0,8.0
 ORD-0000092,2026-06-01,Smash House,Jahez,SH-M01,Classic Smash,main,False,1,30.0,26.0,8.0
-ORD-0000092,2026-06-01,Smash House,Jahez,SH-X04,Coleslaw,side,True,1,8.0,7.0,1.5
-ORD-0000093,2026-06-01,Smash House,Jahez,SH-M02,Double Smash,main,False,1,39.0,34.0,11.5
-ORD-0000094,2026-06-01,Smash House,Jahez,SH-M02,Double Smash,main,False,1,39.0,34.0,11.5
-ORD-0000094,2026-06-01,Smash House,Jahez,SH-S01,Loaded Fries,side,False,1,17.0,15.0,3.5
+ORD-0000093,2026-06-01,Smash House,Jahez,SH-M04,Smash Combo,main,False,1,45.0,39.0,12.5
+ORD-0000093,2026-06-01,Smash House,Jahez,SH-X04,Coleslaw,side,True,1,8.0,7.0,1.5
+ORD-0000094,2026-06-01,Smash House,Jahez,SH-M03,Chicken Crunch,main,False,1,31.0,27.0,8.0
+ORD-0000094,2026-06-01,Smash House,Jahez,SH-X01,Soft Drink,drink,True,1,6.0,5.0,1.2
 ORD-0000095,2026-06-01,Smash House,Jahez,SH-M03,Chicken Crunch,main,False,1,31.0,27.0,8.0
-ORD-0000096,2026-06-01,Smash House,Jahez,SH-M02,Double Smash,main,False,1,39.0,34.0,11.5
-ORD-0000096,2026-06-01,Smash House,Jahez,SH-S01,Loaded Fries,side,False,1,17.0,15.0,3.5
-ORD-0000097,2026-06-01,Smash House,Jahez,SH-M03,Chicken Crunch,main,False,2,31.0,27.0,8.0
-ORD-0000098,2026-06-01,Smash House,Jahez,SH-M03,Chicken Crunch,main,False,1,31.0,27.0,8.0
-ORD-0000099,2026-06-01,Smash House,Jahez,SH-M03,Chicken Crunch,main,False,1,31.0,27.0,8.0
-ORD-0000099,2026-06-01,Smash House,Jahez,SH-S01,Loaded Fries,side,False,1,17.0,15.0,3.5
-ORD-0000100,2026-06-01,Smash House,Jahez,SH-M04,Smash Combo,main,False,1,45.0,39.0,12.5
-ORD-0000101,2026-06-01,Smash House,Jahez,SH-M02,Double Smash,main,False,1,39.0,34.0,11.5
-ORD-0000101,2026-06-01,Smash House,Jahez,SH-S01,Loaded Fries,side,False,1,17.0,15.0,3.5
-ORD-0000102,2026-06-01,Smash House,Jahez,SH-M03,Chicken Crunch,main,False,1,31.0,27.0,8.0
-ORD-0000102,2026-06-01,Smash House,Jahez,SH-X02,Fresh Juice,drink,True,1,14.0,12.0,3.5
-ORD-0000103,2026-06-01,Smash House,Jahez,SH-M04,Smash Combo,main,False,1,45.0,39.0,12.5
-ORD-0000104,2026-06-01,Smash House,Ninja,SH-M03,Chicken Crunch,main,False,2,31.0,27.0,8.0
+ORD-0000096,2026-06-01,Smash House,Jahez,SH-M03,Chicken Crunch,main,False,1,31.0,27.0,8.0
+ORD-0000096,2026-06-01,Smash House,Jahez,SH-M04,Smash Combo,main,False,1,45.0,39.0,12.5
+ORD-0000097,2026-06-01,Smash House,Ninja,SH-M04,Smash Combo,main,False,1,45.0,39.0,12.5
+ORD-0000097,2026-06-01,Smash House,Ninja,SH-M02,Double Smash,main,False,1,39.0,34.0,11.5
+ORD-0000098,2026-06-01,Smash House,Ninja,SH-M04,Smash Combo,main,False,1,45.0,39.0,12.5
+ORD-0000098,2026-06-01,Smash House,Ninja,SH-X01,Soft Drink,drink,True,1,6.0,5.0,1.2
+ORD-0000099,2026-06-01,Smash House,Ninja,SH-M01,Classic Smash,main,False,1,30.0,26.0,8.0
+ORD-0000099,2026-06-01,Smash House,Ninja,SH-M01,Classic Smash,main,False,2,30.0,26.0,8.0
+ORD-0000099,2026-06-01,Smash House,Ninja,SH-X01,Soft Drink,drink,True,1,6.0,5.0,1.2
+ORD-0000100,2026-06-01,Smash House,Ninja,SH-M02,Double Smash,main,False,1,39.0,34.0,11.5
+ORD-0000101,2026-06-01,Smash House,Ninja,SH-M01,Classic Smash,main,False,2,30.0,26.0,8.0
+ORD-0000101,2026-06-01,Smash House,Ninja,SH-S01,Loaded Fries,side,False,1,17.0,15.0,3.5
+ORD-0000102,2026-06-01,Smash House,Ninja,SH-M03,Chicken Crunch,main,False,1,31.0,27.0,8.0
+ORD-0000103,2026-06-01,Smash House,Ninja,SH-M03,Chicken Crunch,main,False,2,31.0,27.0,8.0
+ORD-0000103,2026-06-01,Smash House,Ninja,SH-M02,Double Smash,main,False,1,39.0,34.0,11.5
+ORD-0000104,2026-06-01,Smash House,Ninja,SH-M04,Smash Combo,main,False,1,45.0,39.0,12.5
 ORD-0000104,2026-06-01,Smash House,Ninja,SH-M03,Chicken Crunch,main,False,1,31.0,27.0,8.0
-ORD-0000105,2026-06-01,Smash House,Ninja,SH-M01,Classic Smash,main,False,1,30.0,26.0,8.0
-ORD-0000106,2026-06-01,Smash House,The Chefz,SH-M01,Classic Smash,main,False,1,30.0,26.0,8.0
+ORD-0000105,2026-06-01,Smash House,Ninja,SH-M02,Double Smash,main,False,1,39.0,34.0,11.5
 ORD-0000106,2026-06-01,Smash House,The Chefz,SH-M02,Double Smash,main,False,1,39.0,34.0,11.5
-ORD-0000106,2026-06-01,Smash House,The Chefz,SH-X04,Coleslaw,side,True,1,8.0,7.0,1.5
-ORD-0000107,2026-06-01,Smash House,The Chefz,SH-M01,Classic Smash,main,False,1,30.0,26.0,8.0
-ORD-0000107,2026-06-01,Smash House,The Chefz,SH-X01,Soft Drink,drink,True,1,6.0,5.0,1.2
-ORD-0000108,2026-06-01,Smash House,The Chefz,SH-M04,Smash Combo,main,False,1,45.0,39.0,12.5
-ORD-0000109,2026-06-01,Smash House,The Chefz,SH-M03,Chicken Crunch,main,False,1,31.0,27.0,8.0
-ORD-0000110,2026-06-01,Smash House,The Chefz,SH-M04,Smash Combo,main,False,1,45.0,39.0,12.5
-ORD-0000110,2026-06-01,Smash House,The Chefz,SH-M04,Smash Combo,main,False,1,45.0,39.0,12.5
-ORD-0000111,2026-06-01,Smash House,The Chefz,SH-M02,Double Smash,main,False,1,39.0,34.0,11.5
-ORD-0000112,2026-06-01,Saj Street,HungerStation,SS-M02,Meat Shawarma,main,False,1,20.0,17.0,5.8
-ORD-0000112,2026-06-01,Saj Street,HungerStation,SS-M04,Cheese Saj,main,False,1,13.0,11.0,3.0
-ORD-0000112,2026-06-01,Saj Street,HungerStation,SH-X04,Coleslaw,side,True,1,8.0,7.0,1.5
-ORD-0000113,2026-06-01,Saj Street,HungerStation,SS-M04,Cheese Saj,main,False,1,13.0,11.0,3.0
+ORD-0000106,2026-06-01,Smash House,The Chefz,SH-M04,Smash Combo,main,False,1,45.0,39.0,12.5
+ORD-0000106,2026-06-01,Smash House,The Chefz,SH-X01,Soft Drink,drink,True,1,6.0,5.0,1.2
+ORD-0000107,2026-06-01,Smash House,The Chefz,SH-M02,Double Smash,main,False,1,39.0,34.0,11.5
+ORD-0000107,2026-06-01,Smash House,The Chefz,SH-M04,Smash Combo,main,False,1,45.0,39.0,12.5
+ORD-0000108,2026-06-01,Smash House,The Chefz,SH-M03,Chicken Crunch,main,False,1,31.0,27.0,8.0
+ORD-0000108,2026-06-01,Smash House,The Chefz,SH-X02,Fresh Juice,drink,True,1,14.0,12.0,3.5
+ORD-0000109,2026-06-01,Smash House,The Chefz,SH-M02,Double Smash,main,False,1,39.0,34.0,11.5
+ORD-0000109,2026-06-01,Smash House,The Chefz,SH-M02,Double Smash,main,False,1,39.0,34.0,11.5
+ORD-0000109,2026-06-01,Smash House,The Chefz,SH-X04,Coleslaw,side,True,1,8.0,7.0,1.5
+ORD-0000110,2026-06-01,Smash House,The Chefz,SH-M03,Chicken Crunch,main,False,1,31.0,27.0,8.0
+ORD-0000110,2026-06-01,Smash House,The Chefz,SH-X01,Soft Drink,drink,True,1,6.0,5.0,1.2
+ORD-0000111,2026-06-01,Saj Street,HungerStation,SS-M01,Chicken Shawarma,main,False,1,16.0,14.0,4.2
+ORD-0000111,2026-06-01,Saj Street,HungerStation,SH-X04,Coleslaw,side,True,1,8.0,7.0,1.5
+ORD-0000112,2026-06-01,Saj Street,HungerStation,SS-M03,Shawarma Platter,main,False,1,37.0,32.0,10.5
 ORD-0000113,2026-06-01,Saj Street,HungerStation,SS-M02,Meat Shawarma,main,False,1,20.0,17.0,5.8
-ORD-0000113,2026-06-01,Saj Street,HungerStation,SH-X01,Soft Drink,drink,True,1,6.0,5.0,1.2
 ORD-0000114,2026-06-01,Saj Street,HungerStation,SS-M02,Meat Shawarma,main,False,1,20.0,17.0,5.8
-ORD-0000114,2026-06-01,Saj Street,HungerStation,SS-M03,Shawarma Platter,main,False,2,37.0,32.0,10.5
-ORD-0000114,2026-06-01,Saj Street,HungerStation,SS-S01,Hummus,side,False,1,12.0,10.0,2.0
-ORD-0000115,2026-06-01,Saj Street,HungerStation,SS-M01,Chicken Shawarma,main,False,1,16.0,14.0,4.2
-ORD-0000115,2026-06-01,Saj Street,HungerStation,SH-X04,Coleslaw,side,True,1,8.0,7.0,1.5
-ORD-0000116,2026-06-01,Saj Street,HungerStation,SS-M03,Shawarma Platter,main,False,1,37.0,32.0,10.5
+ORD-0000114,2026-06-01,Saj Street,HungerStation,SH-X04,Coleslaw,side,True,1,8.0,7.0,1.5
+ORD-0000115,2026-06-01,Saj Street,HungerStation,SS-M04,Cheese Saj,main,False,1,13.0,11.0,3.0
+ORD-0000115,2026-06-01,Saj Street,HungerStation,SS-M01,Chicken Shawarma,main,False,2,16.0,14.0,4.2
+ORD-0000116,2026-06-01,Saj Street,HungerStation,SS-M04,Cheese Saj,main,False,1,13.0,11.0,3.0
 ORD-0000116,2026-06-01,Saj Street,HungerStation,SH-X01,Soft Drink,drink,True,1,6.0,5.0,1.2
-ORD-0000117,2026-06-01,Saj Street,HungerStation,SS-M04,Cheese Saj,main,False,1,13.0,11.0,3.0
-ORD-0000117,2026-06-01,Saj Street,HungerStation,SS-S01,Hummus,side,False,1,12.0,10.0,2.0
-ORD-0000118,2026-06-01,Saj Street,HungerStation,SS-M02,Meat Shawarma,main,False,1,20.0,17.0,5.8
-ORD-0000118,2026-06-01,Saj Street,HungerStation,SS-M01,Chicken Shawarma,main,False,1,16.0,14.0,4.2
-ORD-0000119,2026-06-01,Saj Street,HungerStation,SS-M03,Shawarma Platter,main,False,2,37.0,32.0,10.5
-ORD-0000120,2026-06-01,Saj Street,HungerStation,SS-M04,Cheese Saj,main,False,1,13.0,11.0,3.0
-ORD-0000120,2026-06-01,Saj Street,HungerStation,SS-S01,Hummus,side,False,1,12.0,10.0,2.0
-ORD-0000120,2026-06-01,Saj Street,HungerStation,SH-X01,Soft Drink,drink,True,1,6.0,5.0,1.2
-ORD-0000121,2026-06-01,Saj Street,HungerStation,SS-M04,Cheese Saj,main,False,1,13.0,11.0,3.0
-ORD-0000121,2026-06-01,Saj Street,HungerStation,SS-M01,Chicken Shawarma,main,False,1,16.0,14.0,4.2
-ORD-0000122,2026-06-01,Saj Street,HungerStation,SS-M01,Chicken Shawarma,main,False,1,16.0,14.0,4.2
-ORD-0000122,2026-06-01,Saj Street,HungerStation,SH-X01,Soft Drink,drink,True,1,6.0,5.0,1.2
-ORD-0000123,2026-06-01,Saj Street,HungerStation,SS-M01,Chicken Shawarma,main,False,1,16.0,14.0,4.2
-ORD-0000123,2026-06-01,Saj Street,HungerStation,SH-X04,Coleslaw,side,True,1,8.0,7.0,1.5
-ORD-0000123,2026-06-01,Saj Street,HungerStation,SH-X01,Soft Drink,drink,True,1,6.0,5.0,1.2
-ORD-0000124,2026-06-01,Saj Street,HungerStation,SS-M04,Cheese Saj,main,False,1,13.0,11.0,3.0
-ORD-0000125,2026-06-01,Saj Street,HungerStation,SS-M02,Meat Shawarma,main,False,2,20.0,17.0,5.8
-ORD-0000125,2026-06-01,Saj Street,HungerStation,SH-X04,Coleslaw,side,True,1,8.0,7.0,1.5
-ORD-0000126,2026-06-01,Saj Street,HungerStation,SS-M03,Shawarma Platter,main,False,2,37.0,32.0,10.5
-ORD-0000126,2026-06-01,Saj Street,HungerStation,SS-M04,Cheese Saj,main,False,1,13.0,11.0,3.0
-ORD-0000126,2026-06-01,Saj Street,HungerStation,SH-X04,Coleslaw,side,True,1,8.0,7.0,1.5
-ORD-0000127,2026-06-01,Saj Street,HungerStation,SS-M03,Shawarma Platter,main,False,1,37.0,32.0,10.5
-ORD-0000127,2026-06-01,Saj Street,HungerStation,SS-S01,Hummus,side,False,1,12.0,10.0,2.0
-ORD-0000128,2026-06-01,Saj Street,HungerStation,SS-M04,Cheese Saj,main,False,1,13.0,11.0,3.0
-ORD-0000128,2026-06-01,Saj Street,HungerStation,SH-X01,Soft Drink,drink,True,1,6.0,5.0,1.2
+ORD-0000117,2026-06-01,Saj Street,HungerStation,SS-M02,Meat Shawarma,main,False,1,20.0,17.0,5.8
+ORD-0000117,2026-06-01,Saj Street,HungerStation,SS-M01,Chicken Shawarma,main,False,2,16.0,14.0,4.2
+ORD-0000118,2026-06-01,Saj Street,HungerStation,SS-M04,Cheese Saj,main,False,1,13.0,11.0,3.0
+ORD-0000118,2026-06-01,Saj Street,HungerStation,SS-M04,Cheese Saj,main,False,1,13.0,11.0,3.0
+ORD-0000119,2026-06-01,Saj Street,HungerStation,SS-M03,Shawarma Platter,main,False,1,37.0,32.0,10.5
+ORD-0000119,2026-06-01,Saj Street,HungerStation,SS-M01,Chicken Shawarma,main,False,2,16.0,14.0,4.2
+ORD-0000120,2026-06-01,Saj Street,HungerStation,SS-M02,Meat Shawarma,main,False,1,20.0,17.0,5.8
+ORD-0000121,2026-06-01,Saj Street,HungerStation,SS-M01,Chicken Shawarma,main,False,2,16.0,14.0,4.2
+ORD-0000121,2026-06-01,Saj Street,HungerStation,SS-S01,Hummus,side,False,1,12.0,10.0,2.0
+ORD-0000122,2026-06-01,Saj Street,HungerStation,SS-M04,Cheese Saj,main,False,1,13.0,11.0,3.0
+ORD-0000122,2026-06-01,Saj Street,HungerStation,SS-M02,Meat Shawarma,main,False,1,20.0,17.0,5.8
+ORD-0000123,2026-06-01,Saj Street,HungerStation,SS-M04,Cheese Saj,main,False,1,13.0,11.0,3.0
+ORD-0000123,2026-06-01,Saj Street,HungerStation,SS-M01,Chicken Shawarma,main,False,2,16.0,14.0,4.2
+ORD-0000124,2026-06-01,Saj Street,HungerStation,SS-M03,Shawarma Platter,main,False,1,37.0,32.0,10.5
+ORD-0000124,2026-06-01,Saj Street,HungerStation,SS-S01,Hummus,side,False,1,12.0,10.0,2.0
+ORD-0000125,2026-06-01,Saj Street,HungerStation,SS-M03,Shawarma Platter,main,False,1,37.0,32.0,10.5
+ORD-0000126,2026-06-01,Saj Street,HungerStation,SS-M02,Meat Shawarma,main,False,1,20.0,17.0,5.8
+ORD-0000126,2026-06-01,Saj Street,HungerStation,SH-X03,Water,drink,True,1,2.0,2.0,0.4
+ORD-0000127,2026-06-01,Saj Street,HungerStation,SS-M04,Cheese Saj,main,False,1,13.0,11.0,3.0
+ORD-0000128,2026-06-01,Saj Street,HungerStation,SS-M02,Meat Shawarma,main,False,1,20.0,17.0,5.8
 ORD-0000129,2026-06-01,Saj Street,HungerStation,SS-M04,Cheese Saj,main,False,1,13.0,11.0,3.0
-ORD-0000129,2026-06-01,Saj Street,HungerStation,SH-X04,Coleslaw,side,True,1,8.0,7.0,1.5
-ORD-0000130,2026-06-01,Saj Street,HungerStation,SS-M02,Meat Shawarma,main,False,1,20.0,17.0,5.8
-ORD-0000130,2026-06-01,Saj Street,HungerStation,SS-M03,Shawarma Platter,main,False,1,37.0,32.0,10.5
-ORD-0000130,2026-06-01,Saj Street,HungerStation,SS-S01,Hummus,side,False,1,12.0,10.0,2.0
-ORD-0000131,2026-06-01,Saj Street,HungerStation,SS-M01,Chicken Shawarma,main,False,2,16.0,14.0,4.2
-ORD-0000132,2026-06-01,Saj Street,HungerStation,SS-M02,Meat Shawarma,main,False,1,20.0,17.0,5.8
-ORD-0000132,2026-06-01,Saj Street,HungerStation,SH-X01,Soft Drink,drink,True,1,6.0,5.0,1.2
-ORD-0000133,2026-06-01,Saj Street,HungerStation,SS-M04,Cheese Saj,main,False,1,13.0,11.0,3.0
-ORD-0000133,2026-06-01,Saj Street,HungerStation,SH-X03,Water,drink,True,1,2.0,2.0,0.4
-ORD-0000134,2026-06-01,Saj Street,HungerStation,SS-M03,Shawarma Platter,main,False,1,37.0,32.0,10.5
-ORD-0000135,2026-06-01,Saj Street,HungerStation,SS-M02,Meat Shawarma,main,False,1,20.0,17.0,5.8
-ORD-0000135,2026-06-01,Saj Street,HungerStation,SS-M02,Meat Shawarma,main,False,1,20.0,17.0,5.8
-ORD-0000136,2026-06-01,Saj Street,HungerStation,SS-M03,Shawarma Platter,main,False,1,37.0,32.0,10.5
-ORD-0000136,2026-06-01,Saj Street,HungerStation,SS-M04,Cheese Saj,main,False,1,13.0,11.0,3.0
-ORD-0000136,2026-06-01,Saj Street,HungerStation,SH-X04,Coleslaw,side,True,1,8.0,7.0,1.5
-ORD-0000136,2026-06-01,Saj Street,HungerStation,SH-X01,Soft Drink,drink,True,1,6.0,5.0,1.2
-ORD-0000137,2026-06-01,Saj Street,HungerStation,SS-M04,Cheese Saj,main,False,1,13.0,11.0,3.0
-ORD-0000137,2026-06-01,Saj Street,HungerStation,SS-M04,Cheese Saj,main,False,1,13.0,11.0,3.0
-ORD-0000137,2026-06-01,Saj Street,HungerStation,SS-S01,Hummus,side,False,1,12.0,10.0,2.0
-ORD-0000137,2026-06-01,Saj Street,HungerStation,SH-X03,Water,drink,True,1,2.0,2.0,0.4
-ORD-0000138,2026-06-01,Saj Street,HungerStation,SS-M02,Meat Shawarma,main,False,1,20.0,17.0,5.8
-ORD-0000139,2026-06-01,Saj Street,HungerStation,SS-M02,Meat Shawarma,main,False,1,20.0,17.0,5.8
-ORD-0000139,2026-06-01,Saj Street,HungerStation,SS-M01,Chicken Shawarma,main,False,2,16.0,14.0,4.2
-ORD-0000140,2026-06-01,Saj Street,HungerStation,SS-M02,Meat Shawarma,main,False,1,20.0,17.0,5.8
-ORD-0000140,2026-06-01,Saj Street,HungerStation,SS-M04,Cheese Saj,main,False,1,13.0,11.0,3.0
-ORD-0000141,2026-06-01,Saj Street,HungerStation,SS-M04,Cheese Saj,main,False,1,13.0,11.0,3.0
-ORD-0000141,2026-06-01,Saj Street,HungerStation,SH-X02,Fresh Juice,drink,True,1,14.0,12.0,3.5
-ORD-0000142,2026-06-01,Saj Street,HungerStation,SS-M03,Shawarma Platter,main,False,1,37.0,32.0,10.5
-ORD-0000143,2026-06-01,Saj Street,HungerStation,SS-M03,Shawarma Platter,main,False,1,37.0,32.0,10.5
-ORD-0000144,2026-06-01,Saj Street,Jahez,SS-M03,Shawarma Platter,main,False,1,37.0,32.0,10.5
-ORD-0000144,2026-06-01,Saj Street,Jahez,SS-M03,Shawarma Platter,main,False,1,37.0,32.0,10.5
-ORD-0000144,2026-06-01,Saj Street,Jahez,SH-X01,Soft Drink,drink,True,1,6.0,5.0,1.2
-ORD-0000145,2026-06-01,Saj Street,Jahez,SS-M04,Cheese Saj,main,False,1,13.0,11.0,3.0
-ORD-0000145,2026-06-01,Saj Street,Jahez,SH-X04,Coleslaw,side,True,1,8.0,7.0,1.5
-ORD-0000145,2026-06-01,Saj Street,Jahez,SH-X03,Water,drink,True,1,2.0,2.0,0.4
-ORD-0000146,2026-06-01,Saj Street,Jahez,SS-M02,Meat Shawarma,main,False,1,20.0,17.0,5.8
-ORD-0000146,2026-06-01,Saj Street,Jahez,SH-X04,Coleslaw,side,True,1,8.0,7.0,1.5
-ORD-0000147,2026-06-01,Saj Street,Jahez,SS-M01,Chicken Shawarma,main,False,1,16.0,14.0,4.2
-ORD-0000147,2026-06-01,Saj Street,Jahez,SS-M03,Shawarma Platter,main,False,1,37.0,32.0,10.5
-ORD-0000148,2026-06-01,Saj Street,Jahez,SS-M01,Chicken Shawarma,main,False,1,16.0,14.0,4.2
+ORD-0000129,2026-06-01,Saj Street,HungerStation,SS-M04,Cheese Saj,main,False,1,13.0,11.0,3.0
+ORD-0000130,2026-06-01,Saj Street,HungerStation,SS-M01,Chicken Shawarma,main,False,1,16.0,14.0,4.2
+ORD-0000130,2026-06-01,Saj Street,HungerStation,SH-X02,Fresh Juice,drink,True,1,14.0,12.0,3.5
+ORD-0000131,2026-06-01,Saj Street,HungerStation,SS-M03,Shawarma Platter,main,False,1,37.0,32.0,10.5
+ORD-0000131,2026-06-01,Saj Street,HungerStation,SS-M02,Meat Shawarma,main,False,2,20.0,17.0,5.8
+ORD-0000132,2026-06-01,Saj Street,HungerStation,SS-M01,Chicken Shawarma,main,False,2,16.0,14.0,4.2
+ORD-0000132,2026-06-01,Saj Street,HungerStation,SH-X04,Coleslaw,side,True,1,8.0,7.0,1.5
+ORD-0000133,2026-06-01,Saj Street,HungerStation,SS-M03,Shawarma Platter,main,False,1,37.0,32.0,10.5
+ORD-0000134,2026-06-01,Saj Street,HungerStation,SS-M02,Meat Shawarma,main,False,1,20.0,17.0,5.8
+ORD-0000135,2026-06-01,Saj Street,HungerStation,SS-M02,Meat Shawarma,main,False,2,20.0,17.0,5.8
+ORD-0000135,2026-06-01,Saj Street,HungerStation,SH-X04,Coleslaw,side,True,1,8.0,7.0,1.5
+ORD-0000136,2026-06-01,Saj Street,Jahez,SS-M02,Meat Shawarma,main,False,1,20.0,17.0,5.8
+ORD-0000136,2026-06-01,Saj Street,Jahez,SS-M01,Chicken Shawarma,main,False,1,16.0,14.0,4.2
+ORD-0000136,2026-06-01,Saj Street,Jahez,SH-X04,Coleslaw,side,True,1,8.0,7.0,1.5
+ORD-0000137,2026-06-01,Saj Street,Jahez,SS-M02,Meat Shawarma,main,False,2,20.0,17.0,5.8
+ORD-0000137,2026-06-01,Saj Street,Jahez,SS-M01,Chicken Shawarma,main,False,1,16.0,14.0,4.2
+ORD-0000138,2026-06-01,Saj Street,Jahez,SS-M02,Meat Shawarma,main,False,1,20.0,17.0,5.8
+ORD-0000139,2026-06-01,Saj Street,Jahez,SS-M03,Shawarma Platter,main,False,1,37.0,32.0,10.5
+ORD-0000139,2026-06-01,Saj Street,Jahez,SH-X04,Coleslaw,side,True,1,8.0,7.0,1.5
+ORD-0000140,2026-06-01,Saj Street,Jahez,SS-M02,Meat Shawarma,main,False,1,20.0,17.0,5.8
+ORD-0000141,2026-06-01,Saj Street,Jahez,SS-M03,Shawarma Platter,main,False,2,37.0,32.0,10.5
+ORD-0000141,2026-06-01,Saj Street,Jahez,SS-M02,Meat Shawarma,main,False,2,20.0,17.0,5.8
+ORD-0000141,2026-06-01,Saj Street,Jahez,SH-X02,Fresh Juice,drink,True,1,14.0,12.0,3.5
+ORD-0000142,2026-06-01,Saj Street,Jahez,SS-M04,Cheese Saj,main,False,1,13.0,11.0,3.0
+ORD-0000142,2026-06-01,Saj Street,Jahez,SS-M01,Chicken Shawarma,main,False,1,16.0,14.0,4.2
+ORD-0000142,2026-06-01,Saj Street,Jahez,SH-X01,Soft Drink,drink,True,1,6.0,5.0,1.2
+ORD-0000143,2026-06-01,Saj Street,Jahez,SS-M01,Chicken Shawarma,main,False,2,16.0,14.0,4.2
+ORD-0000143,2026-06-01,Saj Street,Jahez,SS-S01,Hummus,side,False,1,12.0,10.0,2.0
+ORD-0000144,2026-06-01,Saj Street,Jahez,SS-M01,Chicken Shawarma,main,False,1,16.0,14.0,4.2
+ORD-0000144,2026-06-01,Saj Street,Jahez,SS-M01,Chicken Shawarma,main,False,1,16.0,14.0,4.2
+ORD-0000144,2026-06-01,Saj Street,Jahez,SS-S01,Hummus,side,False,1,12.0,10.0,2.0
+ORD-0000144,2026-06-01,Saj Street,Jahez,SH-X02,Fresh Juice,drink,True,1,14.0,12.0,3.5
+ORD-0000145,2026-06-01,Saj Street,Jahez,SS-M03,Shawarma Platter,main,False,1,37.0,32.0,10.5
+ORD-0000145,2026-06-01,Saj Street,Jahez,SS-M02,Meat Shawarma,main,False,1,20.0,17.0,5.8
+ORD-0000145,2026-06-01,Saj Street,Jahez,SH-X02,Fresh Juice,drink,True,1,14.0,12.0,3.5
+ORD-0000146,2026-06-01,Saj Street,Jahez,SS-M01,Chicken Shawarma,main,False,1,16.0,14.0,4.2
+ORD-0000147,2026-06-01,Saj Street,Ninja,SS-M02,Meat Shawarma,main,False,1,20.0,17.0,5.8
+ORD-0000148,2026-06-01,Saj Street,Ninja,SS-M01,Chicken Shawarma,main,False,1,16.0,14.0,4.2
+ORD-0000148,2026-06-01,Saj Street,Ninja,SS-M02,Meat Shawarma,main,False,1,20.0,17.0,5.8
+ORD-0000148,2026-06-01,Saj Street,Ninja,SH-X01,Soft Drink,drink,True,1,6.0,5.0,1.2
+ORD-0000149,2026-06-01,Saj Street,Ninja,SS-M02,Meat Shawarma,main,False,1,20.0,17.0,5.8
+ORD-0000149,2026-06-01,Saj Street,Ninja,SS-S01,Hummus,side,False,1,12.0,10.0,2.0
+ORD-0000150,2026-06-01,Saj Street,The Chefz,SS-M04,Cheese Saj,main,False,1,13.0,11.0,3.0
+ORD-0000150,2026-06-01,Saj Street,The Chefz,SH-X04,Coleslaw,side,True,1,8.0,7.0,1.5
+ORD-0000150,2026-06-01,Saj Street,The Chefz,SH-X01,Soft Drink,drink,True,1,6.0,5.0,1.2
+ORD-0000151,2026-06-01,Saj Street,The Chefz,SS-M03,Shawarma Platter,main,False,1,37.0,32.0,10.5
+ORD-0000151,2026-06-01,Saj Street,The Chefz,SS-M03,Shawarma Platter,main,False,2,37.0,32.0,10.5
+ORD-0000151,2026-06-01,Saj Street,The Chefz,SS-S01,Hummus,side,False,1,12.0,10.0,2.0
+ORD-0000151,2026-06-01,Saj Street,The Chefz,SH-X02,Fresh Juice,drink,True,1,14.0,12.0,3.5
+ORD-0000152,2026-06-01,Saj Street,The Chefz,SS-M04,Cheese Saj,main,False,1,13.0,11.0,3.0
+ORD-0000153,2026-06-01,Saj Street,The Chefz,SS-M02,Meat Shawarma,main,False,1,20.0,17.0,5.8

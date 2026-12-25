@@ -2,7 +2,7 @@
 'use strict';
 
 const FILES = ['manifest', 'findings', 'monthly_overview', 'funnel_weekly', 'availability', 'compensations',
-  'settlements', 'branch_quality_weekly', 'customers_monthly', 'pos_reconciliation', 'delivery_tiers'];
+  'settlements', 'branch_quality_weekly', 'customers_monthly', 'pos_reconciliation', 'delivery_tiers', 'platform_costs'];
 let D = {};
 const S = SITE;
 const LOSS = '#b42318', MUTED = '#cdd2cf', INK = '#15201e', ACCENT = '#0f6b5f', AMBER = '#c77700';
@@ -11,6 +11,11 @@ const F = (f, m) => { const r = (D.findings || []).find((x) => x.finding === f &
 const uniq = (a) => [...new Set(a)];
 const sum = (a, f) => a.reduce((s, r) => s + (+f(r) || 0), 0);
 const pct = (v) => `${S.fmt(v, 1)}%`;
+const LAST = () => uniq((D.platform_costs || []).map((r) => r.month)).sort().pop();
+const PC = (p) => (D.platform_costs || []).find((r) => r.month === LAST() && r.platform === p) || {};
+const COST_APPS = ['HungerStation', 'Keeta', 'Jahez', 'Ninja', 'The Chefz'];
+const doubled = () => COST_APPS.filter((p) => PC(p).app_cost_pct > 2 * PC(p).commission_pct).length;
+const costRange = (k) => { const v = COST_APPS.map((p) => PC(p)[k]).filter((x) => x != null); return [Math.min(...v), Math.max(...v)]; };
 
 const T = {
   en: {
@@ -44,6 +49,55 @@ const t = (key) => T[S.lang][key];
 
 /* ---------- the stories ---------- */
 const STORIES = [
+  {
+    id: 'cost', leak: null, model: '02_platform_costs · 13_findings',
+    en: () => {
+      const [c0, c1] = costRange('commission_pct'), [t0, t1] = costRange('app_cost_pct'), [k0] = costRange('kept_of_gross_pct');
+      return {
+        tag: `Cost of each app · ${S.month(LAST())}`,
+        h: `On ${['no', 'one', 'two', 'three', 'four', 'all five'][doubled()]} of the five apps, the real cost was more than twice the commission.`,
+        cost: `Commission was ${S.fmt(c0, 0)}–${S.fmt(c1, 0)}% of net sales. Everything the apps charged came to ${S.fmt(t0, 0)}–${S.fmt(t1, 0)}%, before any discount the restaurant funded. On the most expensive app the restaurant kept ${S.fmt(k0, 0)}% of the menu value of its orders.`,
+        neutral: true,
+        what: `Each app bills differently: commission on the price with or without VAT, delivery tiers by basket value, a fixed amount for subscribers' free delivery, a fixed fee per order, payment and bank fees, ads, and VAT on the fees. Even one app can have two prices. On Jahez the pizza brand pays an all-in 27% that covers delivery, ${S.fmt(F('jahez_deals', 'allin_pct'), 1)}% with payment fees; the other brands pay 17% plus 12 riyals per order, which comes to ${S.fmt(F('jahez_deals', 'split_pct'), 1)}% at their ${S.sar(F('jahez_deals', 'split_aov'))} average order.`,
+        todo: 'Compare apps on everything they deduct, as a percentage of sales after discount, from the statement, not from the contract headline. Do it per brand: the cheapest deal for a large basket is not the cheapest for a small one.',
+        cap: `What each app charged in ${S.month(LAST())}, % of net sales (before restaurant-funded discounts)`
+      };
+    },
+    ar: () => {
+      const [c0, c1] = costRange('commission_pct'), [t0, t1] = costRange('app_cost_pct'), [k0] = costRange('kept_of_gross_pct');
+      return {
+        tag: `تكلفة كل تطبيق · ${S.month(LAST())}`,
+        h: `في ${['لا شيء', 'تطبيق واحد', 'تطبيقين', 'ثلاثة', 'أربعة', 'جميع'][doubled()]} من التطبيقات الخمسة تجاوزت التكلفة الحقيقية ضعف العمولة.`,
+        cost: `بلغت العمولة ${S.fmt(c0, 0)}–${S.fmt(c1, 0)}% من صافي المبيعات، وبلغ مجموع ما خصمته التطبيقات ${S.fmt(t0, 0)}–${S.fmt(t1, 0)}% قبل أي خصم يموّله المطعم. وفي أغلى التطبيقات لم يبقَ للمطعم إلا ${S.fmt(k0, 0)}% من قيمة طلباته بأسعار القائمة.`,
+        neutral: true,
+        what: `يحاسب كل تطبيق بطريقة مختلفة: عمولة على السعر قبل الضريبة أو بعدها، وشرائح توصيل حسب قيمة السلة، ومبلغ ثابت عن التوصيل المجاني للمشتركين، ورسوم ثابتة لكل طلب، ورسوم دفع وبنك، وإعلانات، وضريبة على الرسوم. بل قد يكون للتطبيق الواحد سعران: في جاهز تدفع علامة البيتزا 27% شاملة التوصيل، أي ${S.fmt(F('jahez_deals', 'allin_pct'), 1)}% مع رسوم الدفع، وتدفع العلامات الأخرى 17% و12 ريالًا لكل طلب، أي ${S.fmt(F('jahez_deals', 'split_pct'), 1)}% عند متوسط طلبها البالغ ${S.sar(F('jahez_deals', 'split_aov'))}.`,
+        todo: 'قارن التطبيقات بكل ما تخصمه، كنسبة من المبيعات بعد الخصم، من كشف الحساب لا من العمولة المعلنة في العقد. وافعل ذلك لكل علامة على حدة: الاتفاقية الأرخص للسلة الكبيرة ليست الأرخص للسلة الصغيرة.',
+        cap: `ما خصمه كل تطبيق في ${S.month(LAST())}، % من صافي المبيعات (قبل الخصومات التي يموّلها المطعم)`
+      };
+    },
+    chart: (id) => {
+      const ar = S.lang === 'ar';
+      const parts = [
+        ['commission_pct', ar ? 'العمولة' : 'Commission', '#15201e'],
+        ['delivery_pct', ar ? 'التوصيل' : 'Delivery', '#b42318'],
+        ['subscriber_fee_pct', ar ? 'توصيل المشتركين' : 'Subscribers\' delivery', '#e0706a'],
+        ['fixed_fee_pct', ar ? 'رسوم ثابتة لكل طلب' : 'Fixed fee per order', '#c77700'],
+        ['payment_other_pct', ar ? 'رسوم الدفع والتشغيل' : 'Payment & other fees', '#0f6b5f'],
+        ['marketing_pct', ar ? 'إعلانات' : 'Ads', '#5b8f86'],
+        ['vat_on_fees_pct', ar ? 'ضريبة على الرسوم' : 'VAT on fees', '#9fb3ad'],
+        ['net_compensation_pct', ar ? 'تعويضات' : 'Compensations', '#cdd2cf'],
+      ];
+      const apps = COST_APPS.slice().sort((a, b) => (PC(b).app_cost_pct || 0) - (PC(a).app_cost_pct || 0));
+      S.chart(id, {
+        type: 'bar',
+        data: { labels: apps.map((p) => S.name(p)), datasets: parts.map(([k, l, c]) => ({ label: l, data: apps.map((p) => PC(p)[k] || 0), backgroundColor: c, stack: 's', barThickness: 22 })) },
+        options: { indexAxis: 'y', scales: { x: { stacked: true, ticks: { callback: (v) => v + '%' } }, y: { stacked: true, grid: { display: false } } },
+          plugins: { legend: { display: true, position: 'bottom', labels: { boxWidth: 10 } },
+            tooltip: { callbacks: { label: (c) => `${c.dataset.label}: ${S.fmt(c.raw, 1)}%`,
+              footer: (items) => `${ar ? 'الإجمالي' : 'Total'}: ${S.fmt(PC(apps[items[0].dataIndex]).app_cost_pct, 1)}%` } } } }
+      });
+    }
+  },
   {
     id: 'checkout', leak: () => F('checkout_drop', 'lost_sales'), model: '04_funnel_weekly · 13_findings',
     en: () => ({
@@ -213,28 +267,28 @@ const STORIES = [
     id: 'keeta', leak: null, model: '02_platform_costs · 13_findings',
     en: () => ({
       tag: 'Keeta contract · from 1 Nov',
-      h: 'The renewal cut commission by two points. Delivery fees took almost all of it back.',
-      cost: `Saving looked like ${S.sar(F('keeta_renewal', 'commission_saved'))} a month. It is ${S.sar(F('keeta_renewal', 'net_saving'))}. In the Eastern region it costs ${S.sar(-F('keeta_renewal', 'eastern_net'))} more.`,
+      h: 'The renewal cut commission by two points. The new contract costs more than the old one.',
+      cost: `Commission fell by ${S.sar(F('keeta_renewal', 'commission_saved'))} in November. Delivery fees rose by ${S.sar(F('keeta_renewal', 'extra_delivery'))}. Net, the new contract cost ${S.sar(-F('keeta_renewal', 'net_saving'))} more in its first month.`,
       neutral: true,
-      what: 'Commission went from 17% to 15%, but every delivery tier rose by 1 riyal per order, and by 3 riyals in the Eastern region. At this group’s order sizes, the extra delivery fees cancel most of the commission cut. In Khobar the new contract costs more than the old one.',
+      what: 'Commission went from 21% to 19%, but the 5-riyal minimum per order stayed, and every delivery tier rose by 1 riyal, 3 riyals in the Eastern region. On small orders the minimum means the lower rate saves nothing, while the extra riyal is paid on every order. In Khobar alone the change costs ' + S.sar(-F('keeta_renewal', 'eastern_net')) + ' a month.',
       todo: 'Price every contract change on your own last month of orders before signing: commission, delivery tiers, subscriber fees and who pays for discounts. Negotiate the delivery tiers, not only the headline commission, and region by region.',
       cap: 'Effect of the new Keeta contract on November’s orders (SAR)'
     }),
     ar: () => ({
       tag: 'عقد كيتا · من 1 نوفمبر',
-      h: 'خفّض التجديد العمولة نقطتين، واستردّت رسوم التوصيل معظمهما.',
-      cost: `بدا التوفير ${S.sar(F('keeta_renewal', 'commission_saved'))} شهريًا، وهو في الحقيقة ${S.sar(F('keeta_renewal', 'net_saving'))}. وفي المنطقة الشرقية يكلّف العقد الجديد ${S.sar(-F('keeta_renewal', 'eastern_net'))} إضافية.`,
+      h: 'خفّض التجديد العمولة نقطتين، لكن العقد الجديد أغلى من القديم.',
+      cost: `انخفضت العمولة ${S.sar(F('keeta_renewal', 'commission_saved'))} في نوفمبر، وارتفعت رسوم التوصيل ${S.sar(F('keeta_renewal', 'extra_delivery'))}، فكلّف العقد الجديد ${S.sar(-F('keeta_renewal', 'net_saving'))} زيادة في شهره الأول.`,
       neutral: true,
-      what: 'انخفضت العمولة من 17% إلى 15%، لكن كل شريحة توصيل ارتفعت ريالًا واحدًا للطلب، و3 ريالات في المنطقة الشرقية. وبأحجام طلبات هذه المجموعة، تلغي رسوم التوصيل الإضافية معظم تخفيض العمولة، بل إن العقد الجديد في الخبر أغلى من القديم.',
+      what: 'انخفضت العمولة من 21% إلى 19%، لكن الحد الأدنى البالغ 5 ريالات للطلب بقي، وارتفعت كل شريحة توصيل ريالًا واحدًا، و3 ريالات في المنطقة الشرقية. في الطلبات الصغيرة يلغي الحد الأدنى أثر النسبة الأقل، بينما يُدفع الريال الإضافي على كل طلب. وفي الخبر وحدها يكلّف التعديل ' + S.sar(-F('keeta_renewal', 'eastern_net')) + ' شهريًا.',
       todo: 'سعّر أي تعديل في العقد على طلبات الشهر الماضي قبل التوقيع: العمولة، وشرائح التوصيل، ورسوم المشتركين، ومن يتحمل الخصومات. وفاوض على شرائح التوصيل لا على العمولة المعلنة وحدها، ولكل منطقة على حدة.',
       cap: 'أثر عقد كيتا الجديد على طلبات نوفمبر (ريال)'
     }),
     chart: (id) => {
-      const L = S.lang === 'ar' ? ['العمولة الموفَّرة', 'رسوم توصيل إضافية', 'صافي التوفير'] : ['Commission saved', 'Extra delivery fees', 'Net saving'];
+      const L = S.lang === 'ar' ? ['العمولة الموفَّرة', 'رسوم توصيل إضافية', 'الصافي'] : ['Commission saved', 'Extra delivery fees', 'Net'];
       const v = [F('keeta_renewal', 'commission_saved'), -F('keeta_renewal', 'extra_delivery'), F('keeta_renewal', 'net_saving')];
       S.chart(id, {
         type: 'bar',
-        data: { labels: L, datasets: [{ data: v, backgroundColor: [ACCENT, LOSS, INK], barThickness: 26 }] },
+        data: { labels: L, datasets: [{ data: v, backgroundColor: [ACCENT, LOSS, F('keeta_renewal', 'net_saving') < 0 ? LOSS : INK], barThickness: 26 }] },
         options: { indexAxis: 'y', interaction: { mode: 'nearest', intersect: true },
           scales: { x: { ticks: { callback: (x) => S.fmt(x) } }, y: { grid: { display: false } } },
           plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => S.sar(c.raw) } } } }
@@ -315,7 +369,7 @@ const SIM = {
   en: {
     tag: 'Keeta delivery tiers · simulator',
     h: 'Keep the drink on the menu. Never give it away free.',
-    lead: 'On Keeta, the delivery fee the restaurant pays rises with the basket: 35, 45, 60 and 75 riyals are thresholds. About a third of orders with a drink cross one only because of the drink, and the whole order moves to a more expensive tier. Is the drink still worth selling?',
+    lead: 'On Keeta, the delivery fee the restaurant pays rises with the basket: 30, 45, 60 and 75 riyals are thresholds. About a quarter of orders with a drink cross one only because of the drink, and the whole order moves to a more expensive tier. Is the drink still worth selling?',
     price: 'Drink price compared with today’s menu', comm: 'Commission',
     presets: ['Free (promo)', 'Half price', 'Today', '+20%'],
     month: 'Based on', pushed: 'orders where the drink moved the basket up a tier',
@@ -326,7 +380,7 @@ const SIM = {
   ar: {
     tag: 'شرائح التوصيل في كيتا · محاكي',
     h: 'أبقِ المشروب في القائمة، ولا تقدّمه مجانًا.',
-    lead: 'في كيتا ترتفع رسوم التوصيل على المطعم مع قيمة السلة، وحدود الشرائح هي 35 و45 و60 و75 ريالًا. نحو ثلث الطلبات التي تحتوي على مشروب تتجاوز حدًّا بسبب المشروب وحده، فينتقل الطلب كله إلى شريحة أغلى. فهل ما زال بيع المشروب مجديًا؟',
+    lead: 'في كيتا ترتفع رسوم التوصيل على المطعم مع قيمة السلة، وحدود الشرائح هي 30 و45 و60 و75 ريالًا. نحو ربع الطلبات التي تحتوي على مشروب تتجاوز حدًّا بسبب المشروب وحده، فينتقل الطلب كله إلى شريحة أغلى. فهل ما زال بيع المشروب مجديًا؟',
     price: 'سعر المشروب مقارنةً بسعر القائمة الحالي', comm: 'العمولة',
     presets: ['مجانًا (عرض)', 'نصف السعر', 'السعر الحالي', '+20%'],
     month: 'بناءً على', pushed: 'طلبًا نقلها المشروب إلى شريحة أعلى',
@@ -347,7 +401,7 @@ function simHTML() {
         <input type="range" id="simPrice" min="0" max="150" step="5" value="100"></label>
       <div class="presets" role="group">${[0, 50, 100, 120].map((v, i) => `<button type="button" data-v="${v}">${s.presets[i]}</button>`).join('')}</div>
       <label><span class="row"><span>${s.comm}</span><output id="simCommOut"></output></span>
-        <input type="range" id="simComm" min="0" max="30" step="0.5" value="15"></label>
+        <input type="range" id="simComm" min="0" max="30" step="0.5" value="19"></label>
       <div id="simResult"></div>
     </div></div></section>`;
 }
@@ -357,7 +411,7 @@ function simRender() {
   const sel = document.getElementById('simMonth');
   if (!sel) return;
   if (!sel.dataset.init) { sel.value = sel.options[sel.options.length - 1].value; sel.dataset.init = '1'; }
-  const rows = (D.delivery_tiers || []).filter((r) => r.month === sel.value);
+  const rows = (D.delivery_tiers || []).filter((r) => r.month === sel.value && r.platform === 'Keeta');
   const pushed = sum(rows, (r) => r.pushed_up_by_drink), extra = sum(rows, (r) => r.extra_delivery_cost);
   const rev0 = sum(rows, (r) => r.pushed_drink_revenue), cost = sum(rows, (r) => r.pushed_drink_cost);
   const p = +document.getElementById('simPrice').value / 100, c = +document.getElementById('simComm').value / 100;

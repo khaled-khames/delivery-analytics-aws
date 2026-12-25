@@ -1,21 +1,35 @@
 -- Drink add-on vs delivery tier: how often does a drink push the basket into a higher
 -- (more expensive) delivery tier on tier-based apps, and is the drink still worth it?
--- Tier steps are the same in every region and contract (+2, +1, +1, +1 SAR), only the base differs.
+-- Keeta tiers start at 30 / 45 / 60 / 75 SAR (fees 7, 9, 11, 13, 15; Eastern region starts at 5).
+-- HungerStation tiers start at 35 / 45 / 60 / 75 SAR (fees 7, 8, 9, 10, 11). A renewal shifts every
+-- tier by the same amount, so the step between two tiers does not change.
 WITH t AS (
   SELECT
     o.*,
-    CASE WHEN gross_sales < 35 THEN 1 WHEN gross_sales < 45 THEN 2 WHEN gross_sales < 60 THEN 3
-         WHEN gross_sales < 75 THEN 4 ELSE 5 END                              AS tier_with_drink,
-    CASE WHEN basket_without_drinks < 35 THEN 1 WHEN basket_without_drinks < 45 THEN 2
-         WHEN basket_without_drinks < 60 THEN 3 WHEN basket_without_drinks < 75 THEN 4 ELSE 5 END AS tier_without_drink
+    CASE WHEN gross_sales < (CASE WHEN platform = 'Keeta' THEN 30 ELSE 35 END) THEN 1
+         WHEN gross_sales < 45 THEN 2 WHEN gross_sales < 60 THEN 3 WHEN gross_sales < 75 THEN 4 ELSE 5 END AS tier_with_drink,
+    CASE WHEN basket_without_drinks < (CASE WHEN platform = 'Keeta' THEN 30 ELSE 35 END) THEN 1
+         WHEN basket_without_drinks < 45 THEN 2 WHEN basket_without_drinks < 60 THEN 3
+         WHEN basket_without_drinks < 75 THEN 4 ELSE 5 END                                         AS tier_without_drink
   FROM orders o
-  WHERE status = 'delivered' AND delivery_tier <> 'flat' AND NOT is_event_order
+  WHERE status = 'delivered' AND delivery_tier NOT IN ('flat', 'included') AND NOT is_event_order
+),
+steps AS (
+  SELECT t.*,
+    CASE WHEN platform = 'Keeta' AND city = 'Khobar' THEN 0 ELSE 1 END AS central
+  FROM t
 ),
 fee AS (
-  SELECT t.*,
-    (CASE tier_with_drink    WHEN 1 THEN 0 WHEN 2 THEN 2 WHEN 3 THEN 3 WHEN 4 THEN 4 ELSE 5 END)
-  - (CASE tier_without_drink WHEN 1 THEN 0 WHEN 2 THEN 2 WHEN 3 THEN 3 WHEN 4 THEN 4 ELSE 5 END) AS extra_fee
-  FROM t
+  SELECT s.*,
+    (CASE WHEN platform = 'HungerStation'
+          THEN (CASE tier_with_drink WHEN 1 THEN 0 WHEN 2 THEN 1 WHEN 3 THEN 2 WHEN 4 THEN 3 ELSE 4 END)
+          ELSE (CASE tier_with_drink WHEN 1 THEN 0 WHEN 2 THEN 2 WHEN 3 THEN 4 WHEN 4 THEN 6 ELSE 8 END)
+               + (CASE WHEN central = 0 AND tier_with_drink > 1 THEN 2 ELSE 0 END) END)
+  - (CASE WHEN platform = 'HungerStation'
+          THEN (CASE tier_without_drink WHEN 1 THEN 0 WHEN 2 THEN 1 WHEN 3 THEN 2 WHEN 4 THEN 3 ELSE 4 END)
+          ELSE (CASE tier_without_drink WHEN 1 THEN 0 WHEN 2 THEN 2 WHEN 3 THEN 4 WHEN 4 THEN 6 ELSE 8 END)
+               + (CASE WHEN central = 0 AND tier_without_drink > 1 THEN 2 ELSE 0 END) END) AS extra_fee
+  FROM steps s
 ),
 drinks AS (
   SELECT order_id,

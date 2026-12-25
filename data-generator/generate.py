@@ -313,13 +313,16 @@ def generate(rng: np.random.Generator):
                         if promo:
                             discount = round(min(gross * 0.30, 45.0), 2)
                         elif not event and rng.random() < platform.discount_prob:
-                            discount = round(min(gross * float(rng.choice([0.10, 0.15, 0.20, 0.25])), 40.0), 2)
+                            discount = round(min(gross * float(rng.choice(platform.discount_rates)),
+                                                 platform.discount_cap), 2)
                         disc_rest = round(discount * platform.restaurant_discount_share, 2)
                         disc_plat = round(discount - disc_rest, 2)
                         net = round(gross - discount, 2)
 
                         commission_rate = contract.cloud_brand_commission if brand.is_cloud_brand else contract.commission
                         fee, tier = delivery_contribution(platform, contract, branch.region, gross)
+                        if brand_name in contract.inclusive_brands:   # all-in rate already covers delivery
+                            commission_rate, fee, tier = contract.inclusive_commission, 0.0, "included"
                         sub_fee = platform.subscriber_restaurant_fee if is_sub else 0.0
 
                         # cancellation
@@ -388,12 +391,25 @@ def generate(rng: np.random.Generator):
 
                         if cancelled:
                             net_sales = commission = fee_charged = sub_fee_charged = 0.0
+                            pay_fee = fixed_fee = other_fee = mkt_fee = fees_vat = 0.0
                             payout = -penalty
                         else:
                             net_sales = net
-                            commission = round(net * commission_rate, 2)
+                            base = net / 1.15 if contract.commission_on_ex_vat else net
+                            commission = round(max(base * commission_rate, contract.min_commission), 2)
                             fee_charged, sub_fee_charged = fee, sub_fee
-                            payout = round(net - commission - fee - sub_fee - comp + recovered, 2)
+                            pay_fee = round(net * contract.payment_fee_rate, 2)
+                            fixed_fee = contract.fixed_fee
+                            other_fee = round(net * contract.other_fee_rate, 2)
+                            mkt_fee = round(net * contract.marketing_rate, 2)
+                            if contract.vat_on_fees == "all":
+                                fees_vat = round(0.15 * (commission + fee + pay_fee + fixed_fee + other_fee), 2)
+                            elif contract.vat_on_fees == "payment":
+                                fees_vat = round(0.15 * pay_fee, 2)
+                            else:
+                                fees_vat = 0.0
+                            payout = round(net - commission - fee - sub_fee - pay_fee - fixed_fee - other_fee
+                                           - mkt_fee - fees_vat - comp + recovered, 2)
 
                         oid = f"ORD-{order_seq:07d}"
                         orders.append({
@@ -425,6 +441,11 @@ def generate(rng: np.random.Generator):
                             "delivery_tier": tier,
                             "delivery_contribution": fee_charged,
                             "subscriber_delivery_fee": sub_fee_charged,
+                            "payment_fee": pay_fee,
+                            "fixed_fee": fixed_fee,
+                            "other_fees": other_fee,
+                            "marketing_fee": mkt_fee,
+                            "vat_on_fees": fees_vat,
                             "cancellation_penalty": penalty,
                             "compensation_amount": comp,
                             "compensation_reason": comp_reason,
@@ -581,6 +602,14 @@ def build_dims() -> dict[str, pd.DataFrame]:
         "appeal_recovery": p.appeal_recovery, "accepts_cloud_brands": p.accepts_cloud_brands,
     } for p in C.PLATFORMS])
     contracts = []
+
+    def terms(c):
+        return {"commission_on_ex_vat": c.commission_on_ex_vat, "min_commission": c.min_commission,
+                "payment_fee_rate": c.payment_fee_rate, "fixed_fee": c.fixed_fee,
+                "other_fee_rate": c.other_fee_rate, "marketing_rate": c.marketing_rate,
+                "vat_on_fees": c.vat_on_fees, "inclusive_brands": ", ".join(c.inclusive_brands) or None,
+                "inclusive_commission": c.inclusive_commission or None}
+
     for p in C.PLATFORMS:
         for c in p.contracts:
             if c.tiers:
@@ -589,13 +618,13 @@ def build_dims() -> dict[str, pd.DataFrame]:
                         "platform": p.name, "valid_from": c.valid_from.isoformat(), "region": region,
                         "commission": c.commission, "cloud_brand_commission": c.cloud_brand_commission,
                         "delivery_model": "tiers",
-                        "tiers": "; ".join(f"{lb:.0f}+:{fee:.0f}" for lb, fee in tiers),
+                        "tiers": "; ".join(f"{lb:.0f}+:{fee:.0f}" for lb, fee in tiers), **terms(c),
                     })
             else:
                 contracts.append({
                     "platform": p.name, "valid_from": c.valid_from.isoformat(), "region": "All",
                     "commission": c.commission, "cloud_brand_commission": c.cloud_brand_commission,
-                    "delivery_model": "flat", "tiers": f"flat:{c.flat_delivery_fee:.0f}",
+                    "delivery_model": "flat", "tiers": f"flat:{c.flat_delivery_fee:.2f}", **terms(c),
                 })
     listings = pd.DataFrame([{
         "brand": b, "platform": p, "live_since": d.isoformat() if d else None,

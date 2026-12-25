@@ -72,17 +72,28 @@ BRANCH_BY_NAME = {b.name: b for b in BRANCHES}
 
 # Restaurant delivery contribution by basket value (SAR), per region.
 # (lower_bound_inclusive, fee). Orders below the first bound pay the first fee.
-TIERS_STANDARD = [(0, 6.0), (35, 8.0), (45, 9.0), (60, 10.0), (75, 11.0)]
-TIERS_EASTERN = [(0, 4.0), (35, 6.0), (45, 7.0), (60, 8.0), (75, 9.0)]
+TIERS_STANDARD = [(0, 7.0), (30, 9.0), (45, 11.0), (60, 13.0), (75, 15.0)]
+TIERS_EASTERN = [(0, 5.0), (30, 9.0), (45, 11.0), (60, 13.0), (75, 15.0)]
+# HungerStation: basket tiers (VAT included); subscribers' free delivery adds a fixed amount on top
+TIERS_HS = [(0, 7.0), (35, 8.0), (45, 9.0), (60, 10.0), (75, 11.0)]
 
 
 @dataclass(frozen=True)
 class Contract:
     valid_from: date
     commission: float                    # % of sales after discount
-    cloud_brand_commission: float        # some apps charge shadow brands more
+    cloud_brand_commission: float        # some apps charge shadow brands differently
     tiers: dict[str, list[tuple[float, float]]]  # region -> tiers ; empty -> flat fee
     flat_delivery_fee: float = 0.0
+    commission_on_ex_vat: bool = False   # commission charged on the price before 15% VAT
+    min_commission: float = 0.0          # per-order minimum commission (SAR)
+    payment_fee_rate: float = 0.0        # online payment / bank fee, % of sales after discount
+    fixed_fee: float = 0.0               # fixed service fee per order (SAR)
+    other_fee_rate: float = 0.0          # operational fees and order adjustments, % of sales
+    marketing_rate: float = 0.0          # ads and sponsored placement, % of sales
+    vat_on_fees: str = "none"            # "none", "payment" or "all": 15% VAT added on the app's fees
+    inclusive_brands: tuple[str, ...] = ()  # brands on an all-in rate that already covers delivery
+    inclusive_commission: float = 0.0
 
 
 @dataclass(frozen=True)
@@ -101,6 +112,8 @@ class Platform:
     appeal_recovery: str                 # "full" or "net_of_commission"
     accepts_cloud_brands: bool
     contracts: list[Contract] = field(default_factory=list)
+    discount_rates: tuple[float, ...] = (0.10, 0.15, 0.20, 0.25)
+    discount_cap: float = 40.0
 
     def contract_on(self, d: date) -> Contract:
         current = self.contracts[0]
@@ -116,29 +129,42 @@ def _shift(tiers, add):
 
 PLATFORMS = [
     Platform(
-        "HungerStation", 0.34, 0.28, 0.35, 0.6, "Plus", 0.45, 3.0, 7, 4, 0.40, "net_of_commission", True,
-        [Contract(date(2026, 1, 1), 0.22, 0.22, {}, flat_delivery_fee=3.0)],
+        "HungerStation", 0.34, 0.28, 0.60, 0.85, "Plus", 0.45, 3.5, 7, 4, 0.40, "net_of_commission", True,
+        [Contract(date(2026, 1, 1), 0.22, 0.19, {"Central": TIERS_HS, "Eastern": TIERS_HS},
+                  commission_on_ex_vat=True, payment_fee_rate=0.025, other_fee_rate=0.03,
+                  marketing_rate=0.065)],
+        discount_rates=(0.20, 0.25, 0.30), discount_cap=45.0,
     ),
     Platform(
-        # contract renewed on 1 Nov: lower commission, but every delivery tier +1 SAR
-        "Keeta", 0.18, 0.30, 0.45, 0.5, None, 0.0, 0.0, 7, 3, 0.55, "full", False,
+        # contract renewed on 1 Nov: lower commission, but every delivery tier +1 SAR (+3 in the Eastern region)
+        "Keeta", 0.18, 0.30, 0.85, 1.0, None, 0.0, 0.0, 7, 3, 0.55, "full", False,
         [
-            Contract(date(2026, 1, 1), 0.17, 0.17, {"Central": TIERS_STANDARD, "Eastern": TIERS_EASTERN}),
-            Contract(date(2026, 11, 1), 0.15, 0.15,
-                     {"Central": _shift(TIERS_STANDARD, 1.0), "Eastern": _shift(TIERS_EASTERN, 3.0)}),
+            Contract(date(2026, 1, 1), 0.21, 0.21, {"Central": TIERS_STANDARD, "Eastern": TIERS_EASTERN},
+                     min_commission=5.0, payment_fee_rate=0.0275, marketing_rate=0.003),
+            Contract(date(2026, 11, 1), 0.19, 0.19,
+                     {"Central": _shift(TIERS_STANDARD, 1.0), "Eastern": _shift(TIERS_EASTERN, 3.0)},
+                     min_commission=5.0, payment_fee_rate=0.0275, marketing_rate=0.003),
         ],
+        discount_rates=(0.25, 0.30, 0.35), discount_cap=50.0,
     ),
     Platform(
-        "Jahez", 0.25, 0.21, 0.30, 0.6, "Jahez Plus", 0.25, 2.0, 14, 5, 0.30, "net_of_commission", True,
-        [Contract(date(2026, 1, 1), 0.20, 0.23, {}, flat_delivery_fee=2.0)],
+        # two deals on the same app: the pizza brand pays an all-in 27% that covers delivery,
+        # the other brands pay 17% plus 12 SAR delivery per order
+        "Jahez", 0.25, 0.21, 0.15, 0.5, "Jahez Plus", 0.25, 0.0, 14, 5, 0.30, "net_of_commission", True,
+        [Contract(date(2026, 1, 1), 0.17, 0.17, {}, flat_delivery_fee=12.0, payment_fee_rate=0.02,
+                  vat_on_fees="payment", inclusive_brands=("Crust & Co.",), inclusive_commission=0.27)],
+        discount_rates=(0.10, 0.15),
     ),
     Platform(
-        "Ninja", 0.08, 0.10, 0.25, 0.7, None, 0.0, 0.0, 30, 10, 0.50, "full", True,
-        [Contract(date(2026, 1, 1), 0.15, 0.15, {}, flat_delivery_fee=0.0)],
+        "Ninja", 0.08, 0.10, 0.15, 0.5, None, 0.0, 0.0, 30, 10, 0.50, "full", True,
+        [Contract(date(2026, 1, 1), 0.15, 0.15, {}, commission_on_ex_vat=True, fixed_fee=7.5,
+                  payment_fee_rate=0.025, vat_on_fees="all")],
+        discount_rates=(0.10, 0.15),
     ),
     Platform(
-        "The Chefz", 0.15, 0.11, 0.30, 0.5, None, 0.0, 0.0, 30, 12, 0.25, "net_of_commission", True,
-        [Contract(date(2026, 1, 1), 0.23, 0.25, {}, flat_delivery_fee=4.0)],
+        "The Chefz", 0.15, 0.11, 0.15, 0.5, None, 0.0, 0.0, 30, 12, 0.25, "net_of_commission", True,
+        [Contract(date(2026, 1, 1), 0.12, 0.12, {}, flat_delivery_fee=7.0, payment_fee_rate=0.025)],
+        discount_rates=(0.10, 0.15),
     ),
 ]
 PLATFORM_BY_NAME = {p.name: p for p in PLATFORMS}

@@ -3,15 +3,26 @@
 WITH
 d AS (SELECT * FROM orders WHERE status = 'delivered' AND NOT is_event_order),
 
--- 1) Keeta renewal on 1 Nov: commission 17% -> 15%, every delivery tier +1 SAR (+3 in the Eastern region)
+-- 1) Keeta renewal on 1 Nov: commission 21% -> 19% (5 SAR minimum kept), every delivery tier +1 SAR (+3 in the Eastern region)
 keeta AS (
   SELECT
-    sum(net_sales * 0.17 - commission_amount)                       AS commission_saved,
+    sum(greatest(net_sales * 0.21, 5.0) - commission_amount)        AS commission_saved,
     sum(CASE WHEN city = 'Khobar' THEN 3 ELSE 1 END)                AS extra_delivery,
-    sum(CASE WHEN city = 'Khobar' THEN net_sales * 0.17 - commission_amount ELSE 0 END)
+    sum(CASE WHEN city = 'Khobar' THEN greatest(net_sales * 0.21, 5.0) - commission_amount ELSE 0 END)
       - sum(CASE WHEN city = 'Khobar' THEN 3 ELSE 0 END)            AS eastern_net,
     sum(net_sales)                                                  AS keeta_sales
   FROM d WHERE platform = 'Keeta' AND business_date >= '2026-11-01'
+),
+
+-- 1b) Same app, two deals: Jahez all-in 27% (pizza brand) vs 17% + 12 SAR delivery (other brands)
+jahez_deal AS (
+  SELECT
+    100.0 * sum(CASE WHEN brand = 'Crust & Co.' THEN commission_amount + delivery_contribution + payment_fee + vat_on_fees END)
+          / sum(CASE WHEN brand = 'Crust & Co.' THEN net_sales END)                                    AS allin_pct,
+    100.0 * sum(CASE WHEN brand <> 'Crust & Co.' THEN commission_amount + delivery_contribution + payment_fee + vat_on_fees END)
+          / sum(CASE WHEN brand <> 'Crust & Co.' THEN net_sales END)                                   AS split_pct,
+    avg(CASE WHEN brand <> 'Crust & Co.' THEN net_sales END)                                           AS split_aov
+  FROM d WHERE platform = 'Jahez' AND business_date >= '2026-11-01'
 ),
 
 -- 2) Malqa closes ~1 hour early from 1 Oct: late-night (23:00-02:59) orders disappear
@@ -122,7 +133,10 @@ jahez AS (
   FROM d WHERE platform = 'Jahez'
 )
 
-SELECT 'keeta_renewal' AS finding, 'commission_saved' AS metric, round(commission_saved, 2) AS value FROM keeta
+SELECT 'jahez_deals' AS finding, 'allin_pct' AS metric, round(allin_pct, 2) AS value FROM jahez_deal
+UNION ALL SELECT 'jahez_deals', 'split_pct', round(split_pct, 2) FROM jahez_deal
+UNION ALL SELECT 'jahez_deals', 'split_aov', round(split_aov, 2) FROM jahez_deal
+UNION ALL SELECT 'keeta_renewal', 'commission_saved', round(commission_saved, 2) AS value FROM keeta
 UNION ALL SELECT 'keeta_renewal', 'extra_delivery',   round(extra_delivery, 2) FROM keeta
 UNION ALL SELECT 'keeta_renewal', 'net_saving',       round(commission_saved - extra_delivery, 2) FROM keeta
 UNION ALL SELECT 'keeta_renewal', 'eastern_net',      round(eastern_net, 2) FROM keeta

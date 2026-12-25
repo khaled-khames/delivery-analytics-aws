@@ -1,9 +1,10 @@
-platform,valid_from,region,commission,cloud_brand_commission,delivery_model,tiers
-HungerStation,2026-01-01,All,0.22,0.22,flat,flat:3
-Keeta,2026-01-01,Central,0.17,0.17,tiers,0+:6; 35+:8; 45+:9; 60+:10; 75+:11
-Keeta,2026-01-01,Eastern,0.17,0.17,tiers,0+:4; 35+:6; 45+:7; 60+:8; 75+:9
-Keeta,2026-11-01,Central,0.15,0.15,tiers,0+:7; 35+:9; 45+:10; 60+:11; 75+:12
-Keeta,2026-11-01,Eastern,0.15,0.15,tiers,0+:7; 35+:9; 45+:10; 60+:11; 75+:12
-Jahez,2026-01-01,All,0.2,0.23,flat,flat:2
-Ninja,2026-01-01,All,0.15,0.15,flat,flat:0
-The Chefz,2026-01-01,All,0.23,0.25,flat,flat:4
+platform,valid_from,region,commission,cloud_brand_commission,delivery_model,tiers,commission_on_ex_vat,min_commission,payment_fee_rate,fixed_fee,other_fee_rate,marketing_rate,vat_on_fees,inclusive_brands,inclusive_commission
+HungerStation,2026-01-01,Central,0.22,0.19,tiers,0+:7; 35+:8; 45+:9; 60+:10; 75+:11,True,0.0,0.025,0.0,0.03,0.065,none,,
+HungerStation,2026-01-01,Eastern,0.22,0.19,tiers,0+:7; 35+:8; 45+:9; 60+:10; 75+:11,True,0.0,0.025,0.0,0.03,0.065,none,,
+Keeta,2026-01-01,Central,0.21,0.21,tiers,0+:7; 30+:9; 45+:11; 60+:13; 75+:15,False,5.0,0.0275,0.0,0.0,0.003,none,,
+Keeta,2026-01-01,Eastern,0.21,0.21,tiers,0+:5; 30+:9; 45+:11; 60+:13; 75+:15,False,5.0,0.0275,0.0,0.0,0.003,none,,
+Keeta,2026-11-01,Central,0.19,0.19,tiers,0+:8; 30+:10; 45+:12; 60+:14; 75+:16,False,5.0,0.0275,0.0,0.0,0.003,none,,
+Keeta,2026-11-01,Eastern,0.19,0.19,tiers,0+:8; 30+:12; 45+:14; 60+:16; 75+:18,False,5.0,0.0275,0.0,0.0,0.003,none,,
+Jahez,2026-01-01,All,0.17,0.17,flat,flat:12.00,False,0.0,0.02,0.0,0.0,0.0,payment,Crust & Co.,0.27
+Ninja,2026-01-01,All,0.15,0.15,flat,flat:0.00,True,0.0,0.025,7.5,0.0,0.0,all,,
+The Chefz,2026-01-01,All,0.12,0.12,flat,flat:7.00,False,0.0,0.025,0.0,0.0,0.0,none,,

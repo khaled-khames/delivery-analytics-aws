@@ -27,11 +27,11 @@ const T = {
     s_sales: 'Sales', n_sales: 'Months are compared on daily averages, so a 30-day month is never “worse” than a 31-day one. Net sales are after all discounts.',
     c_daily: 'Daily net sales (SAR) and 7-day average', c_platform_month: 'Avg daily net sales by app (SAR)',
     ev: ['14 Sep · Narjis branch outage: zero orders', '23 Sep · National Day peak', '27 Oct · POS integration down at Aziziyah', '1 Nov · Keeta contract renewed', '19–22 Nov · White Friday promo, Smash House on Keeta'],
-    s_cost: 'What each app really costs', n_cost: 'Commission is only part of the bill. Delivery contribution, subscriber (free-delivery) fees, restaurant-funded discounts and compensations are added, all as a percentage of net sales after discount.',
+    s_cost: 'What each app really costs', n_cost: 'Commission is only part of the bill. Everything the app deducts is added: delivery, subscribers’ free delivery, fixed per-order fees, payment and other fees, ads, VAT on the fees and compensations net of appeals, all as a percentage of net sales after discount. Restaurant-funded discounts are shown separately in the KPI and are not included here.',
     capCost: (m) => `Cost breakdown by app, ${m} (% of net sales)`, c_cost_trend: 'Total cost % by month',
-    commission: 'Commission', delivery: 'Delivery', subscriber: 'Subscriber fee', discount: 'Restaurant-funded discount', comp: 'Compensations', total: 'Total',
-    fKeeta: (a, b) => `<b>Finding:</b> Keeta's renewal on 1 Nov cut commission from 17% to 15%, but added +1 SAR to every delivery tier (+3 SAR in the Eastern region). Commission plus delivery went from ${a}% of net sales (Oct) to ${b}% (Nov): the extra delivery fees cancel the commission cut.`,
-    s_sim: 'Simulator: is the drink add-on worth it?', n_sim: 'On tier-based apps the delivery fee the restaurant pays rises with basket value. A cheap drink can push a basket over a threshold (35 / 45 / 60 / 75 SAR) and the whole order moves to a more expensive tier. Only Keeta uses tiers in this dataset.',
+    commission: 'Commission', delivery: 'Delivery', subscriber: 'Subscribers’ delivery', fixed: 'Fixed fee per order', payother: 'Payment & other fees', ads: 'Ads', vatfees: 'VAT on fees', discount: 'Restaurant-funded discount', comp: 'Compensations', total: 'Total',
+    fKeeta: (a, b) => `<b>Finding:</b> Keeta's renewal on 1 Nov cut commission from 21% to 19% (the 5 SAR minimum per order stayed), but added +1 SAR to every delivery tier (+3 SAR in the Eastern region). Commission plus delivery went from ${a}% of net sales (Oct) to ${b}% (Nov): the extra delivery fees more than cancel the commission cut.`,
+    s_sim: 'Simulator: is the drink add-on worth it?', n_sim: 'On tier-based apps the delivery fee the restaurant pays rises with basket value. A cheap drink can push a basket over a threshold (Keeta: 30 / 45 / 60 / 75 SAR) and the whole order moves to a more expensive tier. Keeta and HungerStation use tiers in this dataset.',
     sim_month: 'Month', sim_price: 'Drink price vs current menu', sim_comm: 'Commission rate',
     sim_hint: '0% = drinks given free as a promotion. Assumes the same orders would still cross the threshold.',
     pushed: 'Orders pushed up a tier by the drink', extra: 'Extra delivery fees (SAR)', rev: 'Drink revenue (SAR)',
@@ -68,11 +68,11 @@ const T = {
     s_sales: 'المبيعات', n_sales: 'تُقارَن الأشهر بالمتوسط اليومي، حتى لا يبدو شهر من 30 يومًا أسوأ من شهر من 31 يومًا. صافي المبيعات بعد جميع الخصومات.',
     c_daily: 'صافي المبيعات اليومي (ريال) ومتوسط 7 أيام', c_platform_month: 'متوسط صافي المبيعات اليومي حسب التطبيق (ريال)',
     ev: ['14 سبتمبر · توقف فرع النرجس: صفر طلبات', '23 سبتمبر · ذروة اليوم الوطني', '27 أكتوبر · تعطل الربط مع نظام الكاشير في العزيزية', '1 نوفمبر · تجديد عقد كيتا', '19–22 نوفمبر · عرض الجمعة البيضاء لسماش هاوس على كيتا'],
-    s_cost: 'التكلفة الحقيقية لكل تطبيق', n_cost: 'العمولة جزء من الفاتورة فقط؛ تُضاف مساهمة التوصيل، ورسوم المشتركين (التوصيل المجاني)، والخصومات التي يتحملها المطعم، والتعويضات. وكلها نسبة من صافي المبيعات بعد الخصم.',
+    s_cost: 'التكلفة الحقيقية لكل تطبيق', n_cost: 'العمولة جزء من الفاتورة فقط؛ يُضاف كل ما يخصمه التطبيق: التوصيل، والتوصيل المجاني للمشتركين، والرسوم الثابتة لكل طلب، ورسوم الدفع والتشغيل، والإعلانات، والضريبة على الرسوم، والتعويضات بعد ما استُرد بالاعتراض. وكلها نسبة من صافي المبيعات بعد الخصم. أما الخصومات التي يموّلها المطعم فلا تدخل هنا.',
     capCost: (m) => `تفصيل التكلفة حسب التطبيق، ${m} (% من صافي المبيعات)`, c_cost_trend: 'إجمالي التكلفة % حسب الشهر',
-    commission: 'العمولة', delivery: 'التوصيل', subscriber: 'رسوم المشتركين', discount: 'خصم على المطعم', comp: 'التعويضات', total: 'الإجمالي',
-    fKeeta: (a, b) => `<b>الملاحظة:</b> خفّض تجديد عقد كيتا في 1 نوفمبر العمولة من 17% إلى 15%، لكنه أضاف ريالًا لكل شريحة توصيل (و3 ريالات في المنطقة الشرقية). وانتقلت العمولة مع التوصيل من ${a}% من صافي المبيعات (أكتوبر) إلى ${b}% (نوفمبر)؛ أي إن رسوم التوصيل الإضافية ألغت تخفيض العمولة.`,
-    s_sim: 'محاكي: هل يستحق المشروب الإضافي؟', n_sim: 'في التطبيقات التي تعتمد شرائح التوصيل، ترتفع رسوم التوصيل على المطعم مع قيمة السلة. قد يدفع مشروب رخيص السلة فوق حدٍّ (35 / 45 / 60 / 75 ريالًا) فينتقل الطلب كله إلى شريحة أغلى. كيتا هو التطبيق الوحيد بالشرائح في هذه البيانات.',
+    commission: 'العمولة', delivery: 'التوصيل', subscriber: 'توصيل المشتركين', fixed: 'رسوم ثابتة لكل طلب', payother: 'رسوم الدفع والتشغيل', ads: 'إعلانات', vatfees: 'ضريبة على الرسوم', discount: 'خصم على المطعم', comp: 'التعويضات', total: 'الإجمالي',
+    fKeeta: (a, b) => `<b>الملاحظة:</b> خفّض تجديد عقد كيتا في 1 نوفمبر العمولة من 21% إلى 19% (وبقي الحد الأدنى 5 ريالات للطلب)، لكنه أضاف ريالًا لكل شريحة توصيل (و3 ريالات في المنطقة الشرقية). وانتقلت العمولة مع التوصيل من ${a}% من صافي المبيعات (أكتوبر) إلى ${b}% (نوفمبر)؛ أي إن رسوم التوصيل الإضافية تجاوزت تخفيض العمولة.`,
+    s_sim: 'محاكي: هل يستحق المشروب الإضافي؟', n_sim: 'في التطبيقات التي تعتمد شرائح التوصيل، ترتفع رسوم التوصيل على المطعم مع قيمة السلة. قد يدفع مشروب رخيص السلة فوق حدٍّ (في كيتا: 30 / 45 / 60 / 75 ريالًا) فينتقل الطلب كله إلى شريحة أغلى. يعتمد كيتا وهنقرستيشن الشرائح في هذه البيانات.',
     sim_month: 'الشهر', sim_price: 'سعر المشروب مقارنةً بسعر القائمة', sim_comm: 'نسبة العمولة',
     sim_hint: '0% يعني تقديم المشروب مجانًا ضمن عرض. يفترض المحاكي أن الطلبات نفسها ستتجاوز الحد.',
     pushed: 'طلبات انتقلت لشريحة أعلى بسبب المشروب', extra: 'رسوم توصيل إضافية (ريال)', rev: 'إيراد المشروبات (ريال)',
@@ -159,7 +159,7 @@ function monthTotals(m) {
   const days = rows[0].days_in_month;
   const orders = sum(rows, (r) => r.delivered_orders), sales = sum(rows, (r) => r.net_sales);
   const pc = D.platform_costs.filter((r) => r.month === m);
-  const cost = sum(pc, (r) => r.net_sales * r.total_cost_pct) / (sum(pc, (r) => r.net_sales) || 1);
+  const cost = sum(pc, (r) => r.net_sales * r.app_cost_pct) / (sum(pc, (r) => r.net_sales) || 1);
   return { orders: orders / days, sales: sales / days, aov: sales / orders, cost };
 }
 
@@ -213,7 +213,8 @@ function renderCosts() {
   el('capCost').textContent = t('capCost')(mLabel(m));
   const rows = PLATFORMS.map((p) => D.platform_costs.find((r) => r.month === m && r.platform === p)).filter(Boolean);
   const parts = [['commission', 'commission_pct', '#257de0'], ['delivery', 'delivery_pct', '#f47230'], ['subscriber', 'subscriber_fee_pct', '#00b894'],
-    ['discount', 'restaurant_discount_pct', '#f2a600'], ['comp', 'net_compensation_pct', '#ee7fac']];
+    ['fixed', 'fixed_fee_pct', '#8a6d3b'], ['payother', 'payment_other_pct', '#5b5bd6'], ['ads', 'marketing_pct', '#f2a600'],
+    ['vatfees', 'vat_on_fees_pct', '#7d8b98'], ['comp', 'net_compensation_pct', '#ee7fac']];
   chart('chCost', {
     type: 'bar',
     data: { labels: rows.map((r) => nm(r.platform)), datasets: parts.map(([k, f, c]) => ({ label: t(k), backgroundColor: c, data: rows.map((r) => r[f]) })) },
@@ -224,7 +225,7 @@ function renderCosts() {
   chart('chCostTrend', {
     type: 'line',
     data: { labels: ms.map(mLabel), datasets: PLATFORMS.map((p) => ({ label: nm(p), borderColor: PCOLOR[p], backgroundColor: PCOLOR[p], pointRadius: 3,
-      data: ms.map((mm) => (D.platform_costs.find((r) => r.month === mm && r.platform === p) || {}).total_cost_pct ?? null) })) },
+      data: ms.map((mm) => (D.platform_costs.find((r) => r.month === mm && r.platform === p) || {}).app_cost_pct ?? null) })) },
     options: { scales: { y: { ticks: { callback: (v) => v + '%' } }, x: { grid: { display: false } } } }
   });
   const k = (mm) => { const r = D.platform_costs.find((x) => x.month === mm && x.platform === 'Keeta'); return r ? r.commission_pct + r.delivery_pct : null; };
