@@ -29,7 +29,7 @@ const T = {
       ['Guard rails on cost', 'The Athena workgroup refuses any query scanning more than 1 GB, query results expire after 7 days, and an AWS Budget alert sits on the account.', 'A legitimately huge query would need the limit raised.', 'That is a deliberate decision, not an accident on the bill.'],
       ['Private bucket behind CloudFront', 'The site bucket blocks all public access. CloudFront reads it through Origin Access Control and adds HTTPS and security headers. KPI files bypass the cache so a refresh shows at once.', 'One more service to configure.', 'It is in the same template, so it is still one command.'],
       ['The same SQL runs locally', 'Every model is plain SQL that runs unchanged on Athena and on DuckDB. Queries are developed and tested on a laptop in seconds, with no AWS account.', 'Only functions that exist in both engines can be used.', 'Dates are compared as text, and hours are read from the timestamp string.'],
-      ['Synthetic data with known answers', 'The generator injects 17 real-world scenarios on purpose: an early-closing branch, a price that never reached the POS, a late settlement. A validation script proves each one is visible in the data. It is the analytics equivalent of a test suite.', 'Synthetic data is cleaner than real exports.', 'Real exports would add a cleaning layer before the same models.'],
+      ['Synthetic data with known answers', 'The generator injects 17 real-world scenarios on purpose: an early-closing branch, a price that never reached the POS, a late settlement. A validation script proves each one is visible in the data. It is the analytics equivalent of a test suite.', 'Synthetic data is cleaner than real exports.', 'Real exports add a collection and cleaning layer before the same models (see below).'],
     ],
     trade: 'Trade-off', answer: 'Answer',
     costTitle: 'What it costs to run',
@@ -44,10 +44,20 @@ const T = {
       ['Orders after midnight belong to the previous business day,', ' as they do on the restaurant’s shift.'],
       ['Every scenario has a check that must show it,', ' and the check runs before anything is published.'],
     ],
+    realTitle: 'With a real restaurant’s data',
+    realLead: 'The SQL models, the pages and the AWS stack stay the same. The generator is replaced by a layer that collects, cleans and checks real data every day, and in practice that layer is most of the work.',
+    real: [
+      ['Collect from every source', 'The POS through its API with a read-only token. The delivery apps through scheduled reports, an aggregator such as Deliverect, or a headless browser (Playwright) that downloads the order, invoice and settlement reports from each partner portal, with a manual upload as a fallback. Bank statements to confirm what was actually paid.'],
+      ['Keep the contracts as data', 'A dated table of every app’s terms per brand: commission and whether it is charged before or after VAT, minimums, delivery tiers, fixed and payment fees. Every order is priced against the contract in force that day, so any overcharge shows up line by line.'],
+      ['One shape for every app', 'Each app names the same thing differently. A small adapter per source maps its report to the columns used here, maps branch and brand names to the POS, and links each app order to its POS order by order number. Raw files are kept untouched, so a fixed adapter can rebuild history.'],
+      ['Check the data before any number', 'Did every report arrive and cover every day? Do order counts match between the app and the POS? Did a portal change its report layout? If a check fails, the run stops and says why, instead of publishing wrong numbers.'],
+      ['Alerts, not dashboards', 'Every morning the checks run and only problems are sent, by email or Telegram: fees above the contract, a late or short settlement, a branch closing early, a jump in compensations at one kitchen.'],
+      ['Security and privacy', 'Credentials in AWS Secrets Manager. Customer names and phone numbers are dropped or hashed before storage, in line with the PDPL, because the analysis never needs them. A login in front of the dashboard, with each role seeing only its own data.'],
+      ['What it costs', 'For a group of a dozen branches, roughly USD 10–20 a month, mostly the small server that runs the browser jobs. Athena, Lambda and S3 stay at a few cents.'],
+    ],
     scaleTitle: 'What changes at 100× the size',
     scaleLead: 'The design holds. These are the steps that would come next with real data and a real group of 100+ branches.',
     scale: [
-      ['Real ingestion', 'Replace the generator with daily exports from each app portal and the POS, landed in S3 by a scheduled job or an API pull.'],
       ['A cleaning layer', 'A Glue job or Athena CTAS step that de-duplicates, standardises branch and item names, and writes compacted Parquet.'],
       ['Incremental refresh', 'Recompute only the months that changed, and store results with Apache Iceberg tables for safe updates.'],
       ['Orchestration and alerts', 'Step Functions to run ingest → clean → models in order, and an alert (email, Slack or WhatsApp) the moment a check finds a problem.'],
@@ -100,10 +110,20 @@ const T = {
       ['الطلبات بعد منتصف الليل تتبع يوم العمل السابق،', ' كما في ورديات المطعم.'],
       ['لكل سيناريو فحص يجب أن يُظهره،', ' ويعمل الفحص قبل نشر أي شيء.'],
     ],
+    realTitle: 'لو كانت البيانات لمطعم حقيقي',
+    realLead: 'تبقى نماذج SQL والصفحات وبنية AWS كما هي، ويحل محل المولّد طبقة تجمع البيانات الحقيقية وتوحّدها وتفحصها كل يوم. وهذه الطبقة في الواقع هي معظم العمل.',
+    real: [
+      ['الجمع من كل المصادر', 'نظام الكاشير عبر واجهته البرمجية بمفتاح للقراءة فقط. وتطبيقات التوصيل عبر التقارير المجدولة، أو منصة تجميع مثل Deliverect، أو متصفح آلي (Playwright) ينزّل تقارير الطلبات والفواتير والتسويات من بوابة كل شريك، مع الرفع اليدوي حلًّا احتياطيًا. وكشف الحساب البنكي للتأكد مما دُفع فعلًا.'],
+      ['العقود بيانات لا ملفات', 'جدول مؤرَّخ بشروط كل تطبيق لكل علامة: العمولة وهل تُحسب قبل الضريبة أو بعدها، والحد الأدنى، وشرائح التوصيل، والرسوم الثابتة ورسوم الدفع. ويُحسب كل طلب على العقد الساري يومها، فيظهر أي خصم زائد طلبًا طلبًا.'],
+      ['شكل واحد لكل التطبيقات', 'يسمّي كل تطبيق الشيء نفسه باسم مختلف. لذلك يحوّل محوّل صغير لكل مصدر تقريره إلى الأعمدة المستخدمة هنا، ويربط أسماء الفروع والعلامات بأسمائها في الكاشير، ويربط كل طلب في التطبيق بطلبه في الكاشير برقم الطلب. وتُحفظ الملفات الخام كما هي، فإذا صُحِّح محوّل أُعيد بناء التاريخ كله.'],
+      ['فحص البيانات قبل أي رقم', 'هل وصل كل تقرير وغطّى كل الأيام؟ هل يتطابق عدد الطلبات بين التطبيق والكاشير؟ هل غيّرت بوابة شكل تقريرها؟ إذا فشل فحص توقف التشغيل وذكر السبب، بدل نشر أرقام خاطئة.'],
+      ['تنبيهات لا لوحات فقط', 'تعمل الفحوصات كل صباح ولا يُرسل إلا ما فيه مشكلة، بالبريد أو تيليجرام: رسوم أعلى من العقد، وتسوية متأخرة أو ناقصة، وفرع يغلق مبكرًا، وقفزة في تعويضات مطبخ معيّن.'],
+      ['الأمان والخصوصية', 'كلمات المرور والمفاتيح في AWS Secrets Manager. وتُحذف أسماء العملاء وأرقامهم أو تُشفَّر قبل التخزين التزامًا بنظام حماية البيانات الشخصية، لأن التحليل لا يحتاجها أصلًا. وتسجيل دخول أمام اللوحة، يرى فيه كل دور بياناته فقط.'],
+      ['التكلفة', 'لمجموعة من نحو عشرة فروع، قرابة 10 إلى 20 دولارًا شهريًا، معظمها للخادم الصغير الذي يشغّل مهام المتصفح. أما Athena وLambda وS3 فتبقى ببضعة سنتات.'],
+    ],
     scaleTitle: 'ما الذي يتغير عند حجم أكبر بمئة مرة',
     scaleLead: 'يبقى التصميم صالحًا، وهذه هي الخطوات التالية مع بيانات حقيقية ومجموعة تضم أكثر من 100 فرع.',
     scale: [
-      ['استقبال البيانات الحقيقية', 'استبدال المولّد بتصدير يومي من بوابة كل تطبيق ومن نظام الكاشير، يصل إلى S3 عبر مهمة مجدولة أو سحب من واجهة برمجية.'],
       ['طبقة تنظيف', 'مهمة Glue أو خطوة CTAS في Athena تزيل التكرار، وتوحّد أسماء الفروع والأصناف، وتكتب ملفات Parquet مضغوطة.'],
       ['تحديث تدريجي', 'إعادة حساب الأشهر التي تغيّرت فقط، وحفظ النتائج في جداول Apache Iceberg لتحديثها بأمان.'],
       ['تنسيق التشغيل والتنبيهات', 'استخدام Step Functions لتشغيل الاستقبال ثم التنظيف ثم النماذج بالترتيب، وإرسال تنبيه (بريد أو Slack أو واتساب) فور اكتشاف أي فحص لمشكلة.'],
@@ -140,6 +160,7 @@ function render() {
     `<tr${i === L.costRows.length - 1 ? ' class="total"' : ''}><td>${S.esc(n)}</td><td class="muted" style="white-space:normal">${S.esc(f(S.fmt(mb, 1)))}</td><td class="n" dir="ltr">${amounts[i]}</td></tr>`).join('') + '</tbody>';
 
   document.getElementById('checks').innerHTML = L.checks.map(([b, r]) => `<li><b>${S.esc(b)}</b>${S.esc(r)}</li>`).join('');
+  document.getElementById('real').innerHTML = L.real.map(([b, r]) => `<li><b>${S.esc(b)}</b>${S.esc(r)}</li>`).join('');
   document.getElementById('scale').innerHTML = L.scale.map(([b, r]) => `<li><b>${S.esc(b)}</b>${S.esc(r)}</li>`).join('');
   document.title = S.lang === 'ar' ? 'كيف بُني: تحليلات تطبيقات التوصيل على AWS' : 'How it’s built: serverless delivery-app analytics on AWS';
   S.freshness(D.manifest);
