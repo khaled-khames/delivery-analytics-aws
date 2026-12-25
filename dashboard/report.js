@@ -20,7 +20,7 @@ const costRange = (k) => { const v = COST_APPS.map((p) => PC(p)[k]).filter((x) =
 const T = {
   en: {
     title: (v) => `${v} slipped through in six months. The monthly sales report never showed it.`,
-    sub: 'A fictional restaurant group, built from real delivery-app operations: 4 brands, 7 branches, 5 apps and about 122,000 orders from June to November 2026. Sales looked steady every month, while money leaked out in places a monthly total cannot show.',
+    sub: 'A fictional restaurant group, built from real delivery-app operations: 4 brands, 7 branches, 5 apps and about 121,000 orders from June to November 2026. Sales looked steady every month, while money leaked out in places a monthly total cannot show.',
     capTopline: 'What management saw: average daily net sales, by month (SAR)',
     capLeak: 'What the weekly checks found',
     total: 'Total',
@@ -33,7 +33,7 @@ const T = {
   },
   ar: {
     title: (v) => `${v} تسرّبت خلال ستة أشهر، ولم يظهر منها شيء في تقرير المبيعات الشهري.`,
-    sub: 'مجموعة مطاعم افتراضية مبنية على تشغيل حقيقي لتطبيقات التوصيل: 4 علامات و7 فروع و5 تطبيقات ونحو 122 ألف طلب من يونيو إلى نوفمبر 2026. بدت المبيعات مستقرة كل شهر، في حين كانت الأموال تتسرّب من مواضع لا يكشفها الإجمالي الشهري.',
+    sub: 'مجموعة مطاعم افتراضية مبنية على تشغيل حقيقي لتطبيقات التوصيل: 4 علامات و7 فروع و5 تطبيقات ونحو 121 ألف طلب من يونيو إلى نوفمبر 2026. بدت المبيعات مستقرة كل شهر، في حين كانت الأموال تتسرّب من مواضع لا يكشفها الإجمالي الشهري.',
     capTopline: 'ما رأته الإدارة: متوسط صافي المبيعات اليومي حسب الشهر (ريال)',
     capLeak: 'ما كشفته الفحوصات الأسبوعية',
     total: 'الإجمالي',
